@@ -84,12 +84,12 @@
       },
       "versions": [
         {
-          "version": "1.1.0",
-          "publishTimestamp": 1795714033,
+          "version": "1.1.1",
+          "publishTimestamp": 1795715174,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
+            "commit": "fc07a875e08c60256e9eaed05958f78a37eb475a",
             "path": "packages/aitunnel-models"
           },
           "engines": {}
@@ -130,11 +130,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1795714033,
+          "publishTimestamp": 1795715174,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
+            "commit": "fc07a875e08c60256e9eaed05958f78a37eb475a",
             "path": "packages/textru-unique"
           },
           "engines": {}
@@ -176,11 +176,11 @@
       "versions": [
         {
           "version": "0.1.8-ru.1",
-          "publishTimestamp": 1795714033,
+          "publishTimestamp": 1795715174,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
+            "commit": "fc07a875e08c60256e9eaed05958f78a37eb475a",
             "path": "packages/pause-ru"
           },
           "engines": {}
@@ -217,11 +217,11 @@
       "versions": [
         {
           "version": "0.2.0",
-          "publishTimestamp": 1795714033,
+          "publishTimestamp": 1795715174,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
+            "commit": "fc07a875e08c60256e9eaed05958f78a37eb475a",
             "path": "packages/tool-turbo"
           },
           "engines": {}
