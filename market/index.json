@@ -59,8 +59,8 @@
         "ru": "Модели AITunnel"
       },
       "description": {
-        "en": "Adds AITunnel's OpenAI-compatible gateway as five model sections: text, architecture, design, images and video.",
-        "ru": "Подключает шлюз AITunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео."
+        "en": "Adds AITunnel's OpenAI-compatible gateway as five model sections: text, architecture, design, images and video. A settings card links to the AITunnel key page (author referral link, disclosed).",
+        "ru": "Подключает шлюз AITunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа AITunnel (реферальная ссылка автора, с пометкой)."
       },
       "author": "DSH Plugins contributors",
       "homepage": "https://github.com/maburykh-gif/dsh-plugins",
@@ -84,12 +84,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1794493525,
+          "version": "1.1.0",
+          "publishTimestamp": 1795714033,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "204d7c0331907af7829491c669e7a0fa602e6642",
+            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
             "path": "packages/aitunnel-models"
           },
           "engines": {}
@@ -130,11 +130,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1794493525,
+          "publishTimestamp": 1795714033,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "204d7c0331907af7829491c669e7a0fa602e6642",
+            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
             "path": "packages/textru-unique"
           },
           "engines": {}
@@ -176,11 +176,11 @@
       "versions": [
         {
           "version": "0.1.8-ru.1",
-          "publishTimestamp": 1794493525,
+          "publishTimestamp": 1795714033,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "204d7c0331907af7829491c669e7a0fa602e6642",
+            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
             "path": "packages/pause-ru"
           },
           "engines": {}
@@ -217,11 +217,11 @@
       "versions": [
         {
           "version": "0.2.0",
-          "publishTimestamp": 1794493525,
+          "publishTimestamp": 1795714033,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "204d7c0331907af7829491c669e7a0fa602e6642",
+            "commit": "5d284c92f8c5ce9526af2bb602c4bf1ac67ab068",
             "path": "packages/tool-turbo"
           },
           "engines": {}

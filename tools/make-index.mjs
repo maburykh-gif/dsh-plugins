@@ -6,7 +6,7 @@
 // Без --commit берёт HEAD текущего репозитория, без --repo оставляет плейсхолдер.
 
 import { execFileSync } from 'node:child_process'
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const args = process.argv.slice(2)
@@ -16,6 +16,11 @@ function arg(name, fallback) {
 }
 
 const root = join(import.meta.dirname, '..')
+
+/** Version of a package from its own package.json, so the index never drifts from the code. */
+function packageVersion(dir) {
+  return JSON.parse(readFileSync(join(root, dir, 'package.json'), 'utf8')).version
+}
 const repo = arg('repo', 'https://gitlab.com/YOUR-GROUP/dsh-plugins')
 let commit = arg('commit', '')
 if (!commit) {
@@ -64,8 +69,8 @@ const index = {
         ru: 'Модели AITunnel',
       },
       description: {
-        en: "Adds AITunnel's OpenAI-compatible gateway as five model sections: text, architecture, design, images and video.",
-        ru: 'Подключает шлюз AITunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео.',
+        en: "Adds AITunnel's OpenAI-compatible gateway as five model sections: text, architecture, design, images and video. A settings card links to the AITunnel key page (author referral link, disclosed).",
+        ru: 'Подключает шлюз AITunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа AITunnel (реферальная ссылка автора, с пометкой).',
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -78,7 +83,7 @@ const index = {
       },
       versions: [
         {
-          version: '1.0.0',
+          version: packageVersion('packages/aitunnel-models'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/aitunnel-models' },
           engines: {},
@@ -106,7 +111,7 @@ const index = {
       },
       versions: [
         {
-          version: '1.0.0',
+          version: packageVersion('packages/textru-unique'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/textru-unique' },
           engines: {},
@@ -134,7 +139,7 @@ const index = {
       },
       versions: [
         {
-          version: '0.1.8-ru.1',
+          version: packageVersion('packages/pause-ru'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/pause-ru' },
           engines: {},
@@ -162,7 +167,7 @@ const index = {
       },
       versions: [
         {
-          version: '0.2.0',
+          version: packageVersion('packages/tool-turbo'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/tool-turbo' },
           engines: {},
