@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI Hubs model routes",
+    "description": "Seven AI API hubs as model-picker sections (Polza, GenAPI, ChadGPT, BotHub, provod.ai, GPTunnel), with a settings card of key/referral links and slash-command shortcodes per section."
+  }
+}
