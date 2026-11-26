@@ -356,7 +356,7 @@ window.__ModuleLoader__.load({
 		/** Plugin name shown in diagnostics. */
 		const name = "chadgpt-models";
 		/** Settings slot plus the Host remote that reads and writes the provider list. */
-		const inject = ["slots", "remote.settings"];
+		const inject = ["slots", "remote", "remote.settings"];
 
 		/**
 		 * Register the ChadGPT settings section.
