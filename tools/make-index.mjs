@@ -41,12 +41,12 @@ const now = Math.floor(Date.now() / 1000)
 const index = {
   format: 1,
   title: {
-    en: 'DSH plugins: AITunnel, text.ru, Russian pause and tool turbo',
-    ru: 'Плагины DSH: AITunnel, text.ru, пауза и turbo',
+    en: 'DSH plugins: AITunnel, text.ru and Russian pause',
+    ru: 'Плагины DSH: AITunnel, text.ru и пауза',
   },
   description: {
-    en: 'Four bundles for DeepSeek Harness: AITunnel model routes, text.ru uniqueness checks, a Russian-language pause gate for the composer, and adaptive reasoning effort for tool rounds.',
-    ru: 'Четыре бандла для DeepSeek Harness: маршруты моделей AITunnel, проверка уникальности через text.ru, русская пауза во время ответа агента и адаптивное усилие размышления для раундов инструментов.',
+    en: 'Three bundles for DeepSeek Harness: AITunnel model routes, text.ru uniqueness checks, and a Russian-language pause gate for the composer.',
+    ru: 'Три бандла для DeepSeek Harness: маршруты моделей AITunnel, проверка уникальности через text.ru и русская пауза во время ответа агента.',
   },
   metadata: {
     categories: {
@@ -142,34 +142,6 @@ const index = {
           version: packageVersion('packages/pause-ru'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/pause-ru' },
-          engines: {},
-        },
-      ],
-    },
-    {
-      name: '@dsh-plugins/tool-turbo',
-      title: {
-        en: 'Adaptive reasoning effort',
-        ru: 'Адаптивное усилие размышления',
-      },
-      description: {
-        en: 'Lowers the reasoning effort of cheap tool rounds and raises it for heavy ones, so tool-driven work finishes faster. Port of dsh-tool-turbo to DSH 0.2.2 (MIT).',
-        ru: 'Понижает усилие размышления на дешёвых раундах инструментов и повышает на тяжёлых, чтобы работа с инструментами шла быстрее. Порт dsh-tool-turbo на DSH 0.2.2 (MIT).',
-      },
-      author: 'Electricitysheep (upstream dsh-tool-turbo); порт — maburykh-gif',
-      homepage: repo,
-      repository: { url: repo, directory: 'packages/tool-turbo' },
-      metadata: {
-        category: 'performance',
-        keywords: ['reasoning-effort', 'turbo', 'latency', 'port'],
-        labels: [],
-        sortKeys: {},
-      },
-      versions: [
-        {
-          version: packageVersion('packages/tool-turbo'),
-          publishTimestamp: now,
-          source: { type: 'git', url: repo, commit, path: 'packages/tool-turbo' },
           engines: {},
         },
       ],
