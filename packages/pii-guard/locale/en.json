@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RU PII guard",
+    "description": "Masks Russian personal data and secrets in model requests and restores the originals in the response, so the provider sees placeholders while the agent, tools and session log keep real values."
+  }
+}

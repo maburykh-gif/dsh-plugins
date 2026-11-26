@@ -1,0 +1,68 @@
+{
+  "name": "dsh-ru-pii-guard",
+  "version": "0.1.0",
+  "description": "Reversible masking of Russian personal data and secrets in DSH model requests: the provider sees placeholders, the agent, tools and session log keep real values.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.mjs",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "dsh": ">=0.2.2-rc.1 <0.4.0-0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "pii",
+    "redaction",
+    "privacy",
+    "russia",
+    "152-fz",
+    "snils",
+    "inn",
+    "secrets"
+  ],
+  "author": "maburykh-gif",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maburykh-gif/dsh-plugins.git",
+    "directory": "packages/pii-guard"
+  },
+  "dependencies": {
+    "undici": "7.30.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "homepage": "https://github.com/maburykh-gif/dsh-plugins",
+  "bugs": {
+    "url": "https://github.com/maburykh-gif/dsh-plugins/issues"
+  }
+}

@@ -14,6 +14,7 @@
 | [`packages/provod-models`](packages/provod-models) | шлюз provod.ai пятью разделами: тексты, архитектура, дизайн, изображения, видео |
 | [`packages/gptunnel-models`](packages/gptunnel-models) | шлюз GPTunnel пятью разделами: тексты, архитектура, дизайн, изображения, видео |
 | [`packages/textru-unique`](packages/textru-unique) | проверка уникальности через API text.ru: процент, источники, фрагменты под рерайт |
+| [`packages/pii-guard`](packages/pii-guard) | обратимое маскирование ПДн РФ и секретов в запросах к модели: провайдер видит плейсхолдеры, агент, инструменты и журнал сессии — настоящие значения |
 | [`packages/pause-ru`](packages/pause-ru) | пауза перед следующим шагом агента с русским интерфейсом — форк [dsh-pause](https://github.com/better-er/dsh-pause) (MIT) |
 
 ## Установка из исходников

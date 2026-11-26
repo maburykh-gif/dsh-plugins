@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RU PII guard">
+  <defs>
+    <clipPath id="shield-clip">
+      <path d="M32 4 L55 12 V31 C55 45 45 55 32 60 C19 55 9 45 9 31 V12 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#eef2f8"/>
+  <g clip-path="url(#shield-clip)">
+    <rect x="6" y="0" width="52" height="24" fill="#ffffff"/>
+    <rect x="6" y="24" width="52" height="14" fill="#0039a6"/>
+    <rect x="6" y="38" width="52" height="26" fill="#d52b1e"/>
+  </g>
+  <path d="M32 4 L55 12 V31 C55 45 45 55 32 60 C19 55 9 45 9 31 V12 Z"
+        fill="none" stroke="#0039a6" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

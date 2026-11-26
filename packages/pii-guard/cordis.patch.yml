@@ -1,0 +1,91 @@
+# dsh-ru-pii-guard bundle patch: mounts the reverse-masking plugin into a dsh
+# profile composition. It inserts one Host row; the plugin installs an
+# undici.Dispatcher layer that masks Russian personal data and secrets in
+# outgoing model requests and restores the originals in the response.
+#
+# Install: Settings -> Plugins in the Web UI, `dsh plugin add dsh-ru-pii-guard`,
+# or `plugin_manager` with `action: install_bundle` and the package directory.
+#
+# Values below are the documented defaults (src/config.mjs `defaults`). A patch
+# row replaces the whole `config` object of the row, so uncomment and keep only
+# what differs from the defaults when overriding in the profile's own
+# cordis.patch.yml.
+- insert:
+    - id: ru-pii-guard
+      name: dsh-ru-pii-guard
+      config:
+        # Master switch. false (or mode: off) mounts nothing: no dispatcher,
+        # no key, no audit files.
+        enabled: true
+        # enforce - mask the request and restore the response;
+        # audit   - count matches and write the journal, but send the original
+        #           request and leave the response untouched;
+        # off     - same as enabled: false.
+        mode: enforce
+        # true: a masking failure blocks the request instead of sending it
+        # unmasked (recommended). false: log the failure and pass the request
+        # through unchanged.
+        failClosed: true
+        # Secret detectors ignore shorter values.
+        minSecretLength: 8
+        # Append a system note telling the model not to rewrite placeholders.
+        promptHint: true
+        # Restore originals in the model response. false keeps placeholders.
+        restore: true
+        # Plugin data directory. Empty -> <DSH_HOME>/pii-guard (key file and audit).
+        dir: ''
+
+        # Per-category switches for Russian identifiers. Set a key to false to
+        # stop masking that category; src/core/types.mjs owns the full list.
+        pii:
+          snils: true
+          inn: true
+          ogrn: true
+          ogrnip: true
+          kpp: true
+          bik: true
+          account: true
+          passport: true
+          oms: true
+          phone: true
+          email: true
+          card: true
+          birthdate: true
+          address: true
+          fio: true
+
+        # Secret detectors. cookies is off by default: Cookie headers are noisy
+        # and often break provider requests when masked.
+        secrets:
+          apiKeys: true
+          tokens: true
+          passwords: true
+          privateKeys: true
+          secrets: true
+          cookies: false
+
+        # Values and regular expressions that must never be masked. Patterns are
+        # JavaScript regex sources (uncompiled strings); malformed entries are
+        # dropped with a warning.
+        allowlist:
+          values: []
+          patterns: []
+          # - 'example\\.invalid'
+          # - '/^test-\\d+$/i'
+
+        # Extra literal terms to mask (category TERM), e.g. project names.
+        dictionary: []
+        # - 'Project Aurora'
+
+        # Hosts whose model traffic is left untouched, e.g. a local relay.
+        excludeHosts: []
+        # - 'localhost'
+
+        # Audit journal: <audit.dir or data dir>/audit/YYYY-MM-DD.jsonl.
+        # Entries carry category/placeholder/rule/valueFp (HMAC), never originals.
+        audit:
+          enabled: true
+          # Delete journal files older than this many days (0 = keep forever).
+          retentionDays: 90
+          # Empty -> <data dir>/audit
+          dir: ''

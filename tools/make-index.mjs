@@ -41,12 +41,12 @@ const now = Math.floor(Date.now() / 1000)
 const index = {
   format: 1,
   title: {
-    en: 'DSH plugins: AI hubs, text.ru and Russian pause',
-    ru: 'Плагины DSH: AI-хабы, text.ru и пауза',
+    en: 'DSH plugins: AI hubs, text.ru, RU PII guard and Russian pause',
+    ru: 'Плагины DSH: AI-хабы, text.ru, защита ПДн и пауза',
   },
   description: {
-    en: 'Bundles for DeepSeek Harness: model routes for eight AI hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), text.ru uniqueness checks, and a Russian-language pause gate for the composer.',
-    ru: 'Бандлы для DeepSeek Harness: маршруты моделей для восьми AI-хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), проверка уникальности через text.ru и русская пауза во время ответа агента.',
+    en: 'Bundles for DeepSeek Harness: model routes for eight AI hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), text.ru uniqueness checks, a reversible Russian PII and secrets masking gateway, and a Russian-language pause gate for the composer.',
+    ru: 'Бандлы для DeepSeek Harness: маршруты моделей для восьми AI-хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), проверка уникальности через text.ru, обратимое маскирование ПДн РФ и секретов и русская пауза во время ответа агента.',
   },
   metadata: {
     categories: {
@@ -54,6 +54,7 @@ const index = {
       seo: { title: { en: 'SEO and content', ru: 'SEO и контент' } },
       ui: { title: { en: 'Interface and usability', ru: 'Интерфейс и удобство' } },
       performance: { title: { en: 'Performance', ru: 'Производительность' } },
+      security: { title: { en: 'Security and privacy', ru: 'Безопасность и приватность' } },
     },
     labels: {
       'needs-api-key': { title: { en: 'Needs an API key', ru: 'Нужен ключ API' } },
@@ -338,6 +339,34 @@ const index = {
           version: packageVersion('packages/gptunnel-models'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/gptunnel-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: 'dsh-ru-pii-guard',
+      title: {
+        en: 'RU PII guard: reversible masking',
+        ru: 'Защита ПДн: обратимое маскирование',
+      },
+      description: {
+        en: 'Masks Russian personal data (SNILS, INN, OGRN/OGRNIP, KPP, BIK, account, passport, OMS, cards, +7 phones, emails, addresses, names) and secrets (API keys, JWT, PEM, passwords) in model requests at the transport layer, and restores the originals in the response: the provider sees placeholders while the agent, tools and session log keep real values. Fail-closed, an audit journal without originals, enforce/audit/off modes, per-category switches and a dictionary.',
+        ru: 'Маскирует ПДн РФ (СНИЛС, ИНН, ОГРН/ОГРНИП, КПП, БИК, р/с, паспорт, ОМС, карты, телефоны +7, email, адреса, ФИО) и секреты (API-ключи, JWT, PEM, пароли) в запросах к модели на уровне транспорта и восстанавливает оригиналы в ответе: провайдер видит плейсхолдеры, а агент, инструменты и журнал сессии — настоящие значения. Fail-closed, аудит без оригиналов, режимы enforce/audit/off, переключатели категорий и свой словарь.',
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/pii-guard' },
+      metadata: {
+        category: 'security',
+        keywords: ['pii', 'privacy', 'redaction', 'russian', 'snils', 'inn', 'secrets', 'dlp'],
+        labels: ['russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/pii-guard'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/pii-guard' },
           engines: {},
         },
       ],
