@@ -29,5 +29,13 @@
       "patch": "./cordis.patch.yml"
     }
   },
-  "homepage": "https://seofortuna.ru"
+  "homepage": "https://seofortuna.ru",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maburykh-gif/dsh-plugins.git",
+    "directory": "packages/textru-unique"
+  },
+  "bugs": {
+    "url": "https://github.com/maburykh-gif/dsh-plugins/issues"
+  }
 }
