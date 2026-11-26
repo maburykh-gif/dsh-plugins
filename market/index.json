@@ -85,11 +85,11 @@
       "versions": [
         {
           "version": "1.1.1",
-          "publishTimestamp": 1795715943,
+          "publishTimestamp": 1795715954,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "79afd6bf8a0fbefb208987356739415227249c3f",
+            "commit": "8fe49f615b3b4e0fb90316d6604a9d03b475dd0d",
             "path": "packages/aitunnel-models"
           },
           "engines": {}
@@ -130,11 +130,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1795715943,
+          "publishTimestamp": 1795715954,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "79afd6bf8a0fbefb208987356739415227249c3f",
+            "commit": "8fe49f615b3b4e0fb90316d6604a9d03b475dd0d",
             "path": "packages/textru-unique"
           },
           "engines": {}
@@ -176,11 +176,11 @@
       "versions": [
         {
           "version": "0.1.8-ru.1",
-          "publishTimestamp": 1795715943,
+          "publishTimestamp": 1795715954,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "79afd6bf8a0fbefb208987356739415227249c3f",
+            "commit": "8fe49f615b3b4e0fb90316d6604a9d03b475dd0d",
             "path": "packages/pause-ru"
           },
           "engines": {}
