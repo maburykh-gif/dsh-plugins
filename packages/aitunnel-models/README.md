@@ -62,3 +62,7 @@ you want; a matching override replaces the whole `config` object.
 ## License
 
 MIT.
+
+---
+
+Сделано в [SEO Fortuna](https://seofortuna.ru) — агентство SEO и AI-автоматизации; здесь же лежат остальные плагины DSH.

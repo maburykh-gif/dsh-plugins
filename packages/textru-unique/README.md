@@ -49,3 +49,7 @@ Agent: textru_unique({ text: "..." })
 ## License
 
 MIT.
+
+---
+
+Сделано в [SEO Fortuna](https://seofortuna.ru) — агентство SEO и AI-автоматизации; здесь же лежат остальные плагины DSH.

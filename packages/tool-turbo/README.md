@@ -89,3 +89,7 @@ node --check lib/index.js
 MIT. `Copyright (c) 2026 Electricitysheep` — оригинал; порт на 0.2.2 —
 maburykh-gif. Полный текст в [LICENSE](./LICENSE), детали изменений в
 [NOTICE](./NOTICE). Пакет публикуется под своим именем, как требует MIT.
+
+---
+
+Сделано в [SEO Fortuna](https://seofortuna.ru) — агентство SEO и AI-автоматизации; здесь же лежат остальные плагины DSH.

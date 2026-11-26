@@ -268,3 +268,7 @@ core: `src/engine.mjs`, `src/stream.mjs`, `src/dispatcher.mjs`; detectors:
 ## License
 
 MIT, Copyright (c) 2026 maburykh-gif. See [LICENSE](LICENSE).
+
+---
+
+Built by [SEO Fortuna](https://seofortuna.ru) — an SEO and AI automation agency; the other DSH plugins live here too.

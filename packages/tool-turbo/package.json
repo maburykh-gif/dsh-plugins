@@ -50,5 +50,6 @@
     "url": "git+https://github.com/maburykh-gif/dsh-plugins.git",
     "directory": "packages/tool-turbo"
   },
-  "author": "Electricitysheep (upstream dsh-tool-turbo); порт на 0.2.2 — maburykh-gif"
+  "author": "Electricitysheep (upstream dsh-tool-turbo); порт на 0.2.2 — maburykh-gif",
+  "homepage": "https://seofortuna.ru"
 }

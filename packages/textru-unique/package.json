@@ -4,7 +4,13 @@
   "description": "Text.ru uniqueness checks for DeepSeek Harness: submits text through the text.ru API, reports the score, sources and non-unique fragments",
   "type": "module",
   "license": "MIT",
-  "keywords": ["dsh-plugin", "textru", "uniqueness", "seo", "antiplagiat"],
+  "keywords": [
+    "dsh-plugin",
+    "textru",
+    "uniqueness",
+    "seo",
+    "antiplagiat"
+  ],
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -22,5 +28,6 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  }
+  },
+  "homepage": "https://seofortuna.ru"
 }

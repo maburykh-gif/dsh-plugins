@@ -81,3 +81,7 @@ plugins:
 MIT. `Copyright (c) 2026 betterer` — оригинал; русская локализация —
 maburykh-gif. Полный текст в [LICENSE](./LICENSE), детали в [NOTICE](./NOTICE).
 Форк опубликован под своим именем пакета, как требует MIT.
+
+---
+
+Сделано в [SEO Fortuna](https://seofortuna.ru) — агентство SEO и AI-автоматизации; здесь же лежат остальные плагины DSH.

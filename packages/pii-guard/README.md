@@ -259,3 +259,7 @@ node test/run-all.mjs    # из корня пакета; node --test в sandbox 
 ## Лицензия
 
 MIT, Copyright (c) 2026 maburykh-gif. См. [LICENSE](LICENSE).
+
+---
+
+Сделано в [SEO Fortuna](https://seofortuna.ru) — агентство SEO и AI-автоматизации; здесь же лежат остальные плагины DSH.

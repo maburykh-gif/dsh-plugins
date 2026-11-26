@@ -79,3 +79,7 @@ lists providers there keeps theirs — this bundle never overwrites a user confi
 ## License
 
 MIT.
+
+---
+
+Сделано в [SEO Fortuna](https://seofortuna.ru) — агентство SEO и AI-автоматизации; здесь же лежат остальные плагины DSH.

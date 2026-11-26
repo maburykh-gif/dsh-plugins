@@ -5,7 +5,14 @@
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
-  "keywords": ["dsh-plugin", "aitunnel", "llm", "models", "openai-compatible", "settings"],
+  "keywords": [
+    "dsh-plugin",
+    "aitunnel",
+    "llm",
+    "models",
+    "openai-compatible",
+    "settings"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
@@ -44,5 +51,6 @@
     "@deepseek-ai/dsh": "^0.2.2-rc.1",
     "@deepseek-ai/dsh-client-ui-settings": "^0.2.2-rc.1",
     "react": "^18.2.0"
-  }
+  },
+  "homepage": "https://seofortuna.ru"
 }
