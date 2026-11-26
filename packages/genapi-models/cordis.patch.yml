@@ -15,7 +15,7 @@
   config:
     providers:
       genapi-text:
-        displayName: "GenAPI · тексты"
+        displayName: "GenAPI · тексты [text]"
         api: openai-completions
         baseURL: "https://proxy.gen-api.ru/v1/"
         apiKeyEnv: GENAPI_API_KEY
@@ -56,7 +56,7 @@
             maxTokens: 131072
             input: [text, image]
       genapi-architect:
-        displayName: "GenAPI · архитектор"
+        displayName: "GenAPI · архитектор [arh]"
         api: openai-completions
         baseURL: "https://proxy.gen-api.ru/v1/"
         apiKeyEnv: GENAPI_API_KEY
@@ -87,7 +87,7 @@
             maxTokens: 65536
             input: [text, image]
       genapi-design:
-        displayName: "GenAPI · дизайн"
+        displayName: "GenAPI · дизайн [design]"
         api: openai-completions
         baseURL: "https://proxy.gen-api.ru/v1/"
         apiKeyEnv: GENAPI_API_KEY
@@ -117,10 +117,52 @@
             contextWindow: 500000
             maxTokens: 131072
             input: [text, image]
+      genapi-image:
+        displayName: "GenAPI · изображения [img]"
+        api: openai-completions
+        baseURL: "https://proxy.gen-api.ru/v1/"
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: "flux-2"
+            name: "Flux 2"
+            input: [text]
+          - id: "nano-banana-2"
+            name: "Nano Banana 2"
+            input: [text]
+          - id: "qwen-image-3"
+            name: "Qwen Image 3"
+            input: [text]
+          - id: "seedream-v4-5"
+            name: "Seedream 4.5"
+            input: [text]
+          - id: "imagen-4"
+            name: "Imagen 4"
+            input: [text]
+      genapi-video:
+        displayName: "GenAPI · видео [video]"
+        api: openai-completions
+        baseURL: "https://proxy.gen-api.ru/v1/"
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: "kling-video-v3"
+            name: "Kling Video V3"
+            input: [text]
+          - id: "seedance-2-5"
+            name: "Seedance 2.5"
+            input: [text]
+          - id: "runway-gen4"
+            name: "Runway Gen-4"
+            input: [text]
+          - id: "minimax-h3-max"
+            name: "MiniMax H3 Max"
+            input: [text]
+          - id: "luma-dream-machine-ray-2"
+            name: "Luma Dream Machine Ray 2"
+            input: [text]
 
-# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
-# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
-# декларативным бандлом.
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: genapi-models
       name: '@dsh-plugins/genapi-models'

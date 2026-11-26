@@ -1,10 +1,11 @@
 /**
  * @dsh-plugins/chadgpt-models — host half.
  *
- * The bundle patch in `cordis.patch.yml` inserts a dedicated llm-pi-ai instance
- * with the ChadGPT routes; this module exists so the bundle has a plugin row
- * that can carry the client half — a settings card with the key page and the
- * author's referral link. It registers no services and changes no requests.
+ * The bundle patch in `cordis.patch.yml` declares the ChadGPT routes on the
+ * shared `llm-pi-ai` plugin; this module exists so the bundle has a plugin row
+ * that can carry the client half — a settings card with the key page, the
+ * author's referral link, editable section shortcodes and a builder for
+ * user-defined sections. It registers no services and changes no requests.
  */
 
 /** Entry id of this plugin in the profile. */

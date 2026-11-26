@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ChadGPT models",
-    "description": "Adds ChadGPT as 3 model sections. A settings card links to the ChadGPT key page (author referral link, disclosed)."
+    "description": "Adds ChadGPT as 3 model sections, with editable section shortcodes and a builder for user-defined sections. A settings card links to the ChadGPT key page (author referral link, disclosed)."
   }
 }

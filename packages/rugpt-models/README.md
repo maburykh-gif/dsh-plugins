@@ -1,7 +1,7 @@
 # ruGPT model routes
 
-Bundle for DeepSeek Harness that adds **ruGPT** (https://rugpt.io/api/openai/v1/, OpenAI-compatible)
-to the model picker as 3 sections instead of one long list:
+Bundle for DeepSeek Harness that adds **ruGPT** (https://rugpt.io/api/openai/v1/, OpenAI-compatible) to the model picker
+as 3 sections, with editable shortcodes and a builder for your own sections:
 
 | Section | Purpose |
 |---|---|
@@ -19,36 +19,45 @@ to the model picker as 3 sections instead of one long list:
 
 
 
+## Settings → ruGPT
+
+The settings card does three things:
+
+- **Key and referral.** Links to the key page and to the author's referral link, with a plain
+  disclosure; a neutral documentation link is offered next to it.
+- **Section shortcodes.** Every built-in section gets a short label shown in the model picker, e.g.
+  `ruGPT · тексты [text]`. Edit a code and press
+  **Сохранить шорткоды** — the label is written to the profile's `llm-pi-ai` settings layer.
+- **Your own sections.** Pick any model of ruGPT, give the section a name and a shortcode,
+  optionally set the context window and output cap and mark it as accepting images. The section is
+  created as a normal OpenAI-compatible provider route `rugpt-custom-<code>`, so it appears in
+  the model picker next to the built-in ones. **Удалить** removes it again.
+
+Custom sections are stored in the profile settings document of `llm-pi-ai`, not in this package: they
+survive plugin upgrades and are visible in the Models page.
+
 ## Ключ и реферальная ссылка
 
 Ключ создаётся в панели ruGPT: **https://rugpt.io?ref=b689dc95-2a2b-4e98-b0f7-0580448c1fcc**
 
-Это **реферальная ссылка автора плагина**: вам цена та же, автор получает бонус от
-сервиса. Если реферальная ссылка не нужна — нейтральная страница:
+Это **реферальная ссылка автора плагина**: вам цена та же, автор получает бонус от сервиса. Если
+реферальная ссылка не нужна — нейтральная документация:
 https://rugpt.io/api/openai/v1/models
 
-Та же ссылка с дисклеймером и подсказкой «если хотите помочь разработчику плагина»
-показана в **Настройки → ruGPT** — отдельным разделом, без автопереходов, попапов
-и таймеров: это обычная ссылка, по которой нужно кликнуть самому.
-
-Ключ при этом вводится на странице «Модели» в карточке провайдера и хранится в профиле
-как `RUGPT_API_KEY`; в этом пакете и в файлах конфигурации ключа нет.
+Ключ вводится на странице «Модели» в карточке провайдера и хранится в профиле как `RUGPT_API_KEY`;
+в этом пакете и в файлах конфигурации ключа нет.
 
 ## Configuration
 
-The bundle declares its routes on the shared `llm-pi-ai` plugin, the same way the AITunnel
-bundle does. A bundle layer applies **before** the profile's own `cordis.patch.yml`, so a user
-who already lists providers there keeps theirs — this bundle never overwrites a user
-configuration.
+The bundle declares its routes on the shared `llm-pi-ai` plugin, the same way the AITunnel bundle
+does. A bundle layer applies **before** the profile's own `cordis.patch.yml`, so a user who already
+lists providers there keeps theirs — this bundle never overwrites a user configuration.
 
-Each section is a separate provider route. To keep only some sections, override the
-`llm-pi-ai` row in your profile patch with the complete `config` you want; a matching override
-replaces the whole `config` object.
-
-> Several hub bundles installed at once all target the same `llm-pi-ai` row, and the last
-> bundle layer wins. To run more than one hub at the same time, list the desired providers in
-> the profile's own `cordis.patch.yml` — the profile patch is applied after every bundle layer
-> and therefore takes precedence.
+> Several hub bundles installed at once all target the same `llm-pi-ai` row, and the last bundle
+> layer wins. To run more than one hub at the same time, list the desired providers in the profile's
+> own `cordis.patch.yml` — the profile patch is applied after every bundle layer and therefore takes
+> precedence. The user-defined sections from this card are written on top of that and work in either
+> case.
 
 ## Requirements
 
@@ -57,9 +66,10 @@ replaces the whole `config` object.
 
 ## Notes
 
-- Model ids come from the provider's `GET https://rugpt.io/api/openai/v1/models` catalog checked on
-  26 ноября 2026. Capacities are taken from the provider catalog where published; otherwise a
-  conservative family value is used.
+- Model ids come from the provider's `GET https://rugpt.io/api/openai/v1/models` catalog checked on 26 ноября 2026.
+  Capacities are taken from the provider catalog where published; otherwise a conservative family
+  value is used.
+- Section shortcodes are searchable labels in the picker, not an automatic request router.
 - Model availability and pricing are the provider's; nothing here is free.
 
 ## Notes

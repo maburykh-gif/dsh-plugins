@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GPTunnel models",
+    "description": "Adds GPTunnel as 5 model sections, with editable section shortcodes and a builder for user-defined sections. A settings card links to the GPTunnel key page (author referral link, disclosed)."
+  }
+}

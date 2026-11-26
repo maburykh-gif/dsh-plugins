@@ -15,7 +15,7 @@
   config:
     providers:
       bothub-text:
-        displayName: "BotHub · тексты"
+        displayName: "BotHub · тексты [text]"
         api: openai-completions
         baseURL: "https://openai.bothub.chat/v1/"
         apiKeyEnv: BOTHUB_API_KEY
@@ -51,7 +51,7 @@
             maxTokens: 131072
             input: [text, image]
       bothub-architect:
-        displayName: "BotHub · архитектор"
+        displayName: "BotHub · архитектор [arh]"
         api: openai-completions
         baseURL: "https://openai.bothub.chat/v1/"
         apiKeyEnv: BOTHUB_API_KEY
@@ -82,7 +82,7 @@
             maxTokens: 131072
             input: [text, image]
       bothub-design:
-        displayName: "BotHub · дизайн"
+        displayName: "BotHub · дизайн [design]"
         api: openai-completions
         baseURL: "https://openai.bothub.chat/v1/"
         apiKeyEnv: BOTHUB_API_KEY
@@ -108,7 +108,7 @@
             maxTokens: 131072
             input: [text, image]
       bothub-image:
-        displayName: "BotHub · изображения"
+        displayName: "BotHub · изображения [img]"
         api: openai-completions
         baseURL: "https://openai.bothub.chat/v1/"
         apiKeyEnv: BOTHUB_API_KEY
@@ -128,10 +128,34 @@
           - id: "seedream-5-0-pro"
             name: "Seedream 5.0 Pro"
             input: [text]
+      bothub-video:
+        displayName: "BotHub · видео [video]"
+        api: openai-completions
+        baseURL: "https://openai.bothub.chat/v1/"
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: "veo-3.1"
+            name: "Veo 3.1"
+            input: [text]
+          - id: "veo-3.1-fast"
+            name: "Veo 3.1 Fast"
+            input: [text]
+          - id: "kling-v3-video"
+            name: "Kling V3 Video"
+            input: [text]
+          - id: "seedance-2.5"
+            name: "Seedance 2.5"
+            input: [text]
+          - id: "wan-3.0"
+            name: "Wan 3.0"
+            input: [text]
+          - id: "grok-imagine-video-1.5"
+            name: "Grok Imagine Video 1.5"
+            input: [text]
 
-# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
-# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
-# декларативным бандлом.
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: bothub-models
       name: '@dsh-plugins/bothub-models'

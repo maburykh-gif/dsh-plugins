@@ -15,7 +15,7 @@
   config:
     providers:
       polza-text:
-        displayName: "Polza · тексты"
+        displayName: "Polza · тексты [text]"
         api: openai-completions
         baseURL: "https://polza.ai/api/v1/"
         apiKeyEnv: POLZA_AI_API_KEY
@@ -56,7 +56,7 @@
             maxTokens: 131072
             input: [text, image]
       polza-architect:
-        displayName: "Polza · архитектор"
+        displayName: "Polza · архитектор [arh]"
         api: openai-completions
         baseURL: "https://polza.ai/api/v1/"
         apiKeyEnv: POLZA_AI_API_KEY
@@ -87,7 +87,7 @@
             maxTokens: 131072
             input: [text]
       polza-design:
-        displayName: "Polza · дизайн"
+        displayName: "Polza · дизайн [design]"
         api: openai-completions
         baseURL: "https://polza.ai/api/v1/"
         apiKeyEnv: POLZA_AI_API_KEY
@@ -118,7 +118,7 @@
             maxTokens: 131072
             input: [text, image]
       polza-image:
-        displayName: "Polza · изображения"
+        displayName: "Polza · изображения [img]"
         api: openai-completions
         baseURL: "https://polza.ai/api/v1/"
         apiKeyEnv: POLZA_AI_API_KEY
@@ -139,7 +139,7 @@
             name: "Qwen Image 3 Pro"
             input: [text]
       polza-video:
-        displayName: "Polza · видео"
+        displayName: "Polza · видео [video]"
         api: openai-completions
         baseURL: "https://polza.ai/api/v1/"
         apiKeyEnv: POLZA_AI_API_KEY
@@ -160,9 +160,9 @@
             name: "Wan 3.0"
             input: [text]
 
-# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
-# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
-# декларативным бандлом.
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: polza-models
       name: '@dsh-plugins/polza-models'

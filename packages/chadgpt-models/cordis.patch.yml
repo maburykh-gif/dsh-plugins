@@ -15,7 +15,7 @@
   config:
     providers:
       chadgpt-text:
-        displayName: "ChadGPT · тексты"
+        displayName: "ChadGPT · тексты [text]"
         api: openai-completions
         baseURL: "https://chadgpt.ru/api/v1/"
         apiKeyEnv: CHADGPT_API_KEY
@@ -61,7 +61,7 @@
             maxTokens: 131072
             input: [text, image]
       chadgpt-architect:
-        displayName: "ChadGPT · архитектор"
+        displayName: "ChadGPT · архитектор [arh]"
         api: openai-completions
         baseURL: "https://chadgpt.ru/api/v1/"
         apiKeyEnv: CHADGPT_API_KEY
@@ -92,7 +92,7 @@
             maxTokens: 131072
             input: [text]
       chadgpt-design:
-        displayName: "ChadGPT · дизайн"
+        displayName: "ChadGPT · дизайн [design]"
         api: openai-completions
         baseURL: "https://chadgpt.ru/api/v1/"
         apiKeyEnv: CHADGPT_API_KEY
@@ -123,9 +123,9 @@
             maxTokens: 131072
             input: [text, image]
 
-# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
-# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
-# декларативным бандлом.
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: chadgpt-models
       name: '@dsh-plugins/chadgpt-models'

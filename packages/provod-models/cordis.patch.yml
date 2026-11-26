@@ -15,7 +15,7 @@
   config:
     providers:
       provod-text:
-        displayName: "provod · тексты"
+        displayName: "provod · тексты [text]"
         api: openai-completions
         baseURL: "https://api.provod.ai/v1/"
         apiKeyEnv: PROVOD_API_KEY
@@ -51,7 +51,7 @@
             maxTokens: 131072
             input: [text, image]
       provod-architect:
-        displayName: "provod · архитектор"
+        displayName: "provod · архитектор [arh]"
         api: openai-completions
         baseURL: "https://api.provod.ai/v1/"
         apiKeyEnv: PROVOD_API_KEY
@@ -82,7 +82,7 @@
             maxTokens: 131072
             input: [text]
       provod-design:
-        displayName: "provod · дизайн"
+        displayName: "provod · дизайн [design]"
         api: openai-completions
         baseURL: "https://api.provod.ai/v1/"
         apiKeyEnv: PROVOD_API_KEY
@@ -108,7 +108,7 @@
             maxTokens: 131072
             input: [text, image]
       provod-image:
-        displayName: "provod · изображения"
+        displayName: "provod · изображения [img]"
         api: openai-completions
         baseURL: "https://api.provod.ai/v1/"
         apiKeyEnv: PROVOD_API_KEY
@@ -129,7 +129,7 @@
             name: "Qwen Image 3 Pro"
             input: [text]
       provod-video:
-        displayName: "provod · видео"
+        displayName: "provod · видео [video]"
         api: openai-completions
         baseURL: "https://api.provod.ai/v1/"
         apiKeyEnv: PROVOD_API_KEY
@@ -150,9 +150,9 @@
             name: "Wan 3.0"
             input: [text]
 
-# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
-# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
-# декларативным бандлом.
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: provod-models
       name: '@dsh-plugins/provod-models'

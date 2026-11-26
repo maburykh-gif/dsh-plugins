@@ -45,8 +45,8 @@ const index = {
     ru: 'Плагины DSH: AI-хабы, text.ru и пауза',
   },
   description: {
-    en: 'Bundles for DeepSeek Harness: model routes for seven AI hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai), text.ru uniqueness checks, and a Russian-language pause gate for the composer.',
-    ru: 'Бандлы для DeepSeek Harness: маршруты моделей для семи AI-хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai), проверка уникальности через text.ru и русская пауза во время ответа агента.',
+    en: 'Bundles for DeepSeek Harness: model routes for eight AI hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), text.ru uniqueness checks, and a Russian-language pause gate for the composer.',
+    ru: 'Бандлы для DeepSeek Harness: маршруты моделей для восьми AI-хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), проверка уникальности через text.ru и русская пауза во время ответа агента.',
   },
   metadata: {
     categories: {
@@ -153,7 +153,7 @@ const index = {
         ru: "Модели Polza.ai",
       },
       description: {
-        en: "Adds Polza.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. A settings card links to the Polza.ai key page (author referral link, disclosed).",
+        en: "Adds Polza.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. Editable section shortcodes and a builder for user-defined sections. A settings card links to the Polza.ai key page (author referral link, disclosed).",
         ru: "Подключает шлюз Polza.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа Polza.ai (реферальная ссылка автора, с пометкой).",
       },
       author: 'DSH Plugins contributors',
@@ -181,7 +181,7 @@ const index = {
         ru: "Модели GenAPI",
       },
       description: {
-        en: "Adds GenAPI's OpenAI-compatible chat gateway as text, architecture and design sections. A settings card links to the GenAPI key page (author referral link, disclosed).",
+        en: "Adds GenAPI's OpenAI-compatible chat gateway as text, architecture and design sections. Editable section shortcodes and a builder for user-defined sections. A settings card links to the GenAPI key page (author referral link, disclosed).",
         ru: "Подключает чат-шлюз GenAPI разделами тексты, архитектура и дизайн. В настройках — карточка со ссылкой на страницу ключа GenAPI (реферальная ссылка автора, с пометкой).",
       },
       author: 'DSH Plugins contributors',
@@ -209,7 +209,7 @@ const index = {
         ru: "Модели ruGPT",
       },
       description: {
-        en: "Adds the ruGPT OpenAI-compatible gateway as text, architecture and design sections. A settings card links to the ruGPT panel (author referral link, disclosed).",
+        en: "Adds the ruGPT OpenAI-compatible gateway as text, architecture and design sections. Editable section shortcodes and a builder for user-defined sections. A settings card links to the ruGPT panel (author referral link, disclosed).",
         ru: "Подключает OpenAI-совместимый шлюз ruGPT разделами тексты, архитектура и дизайн. В настройках — карточка со ссылкой в панель ruGPT (реферальная ссылка автора, с пометкой).",
       },
       author: 'DSH Plugins contributors',
@@ -237,7 +237,7 @@ const index = {
         ru: "Модели ChadGPT",
       },
       description: {
-        en: "Adds ChadGPT's OpenAI-compatible token API as text, architecture and design sections, separate from its chat subscription. A settings card links to the key page (author referral link, disclosed).",
+        en: "Adds ChadGPT's OpenAI-compatible token API as text, architecture and design sections, separate from its chat subscription. Editable section shortcodes and a builder for user-defined sections. A settings card links to the key page (author referral link, disclosed).",
         ru: "Подключает OpenAI-совместимый токенный API ChadGPT разделами тексты, архитектура и дизайн — отдельно от подписки на чат. В настройках — карточка со ссылкой на страницу ключа (реферальная ссылка автора, с пометкой).",
       },
       author: 'DSH Plugins contributors',
@@ -265,7 +265,7 @@ const index = {
         ru: "Модели BotHub",
       },
       description: {
-        en: "Adds BotHub's OpenAI-compatible gateway in four model sections: text, architecture, design and images. A settings card links to the BotHub developer page (author referral link, disclosed).",
+        en: "Adds BotHub's OpenAI-compatible gateway in four model sections: text, architecture, design and images. Editable section shortcodes and a builder for user-defined sections. A settings card links to the BotHub developer page (author referral link, disclosed).",
         ru: "Подключает шлюз BotHub четырьмя разделами моделей: тексты, архитектура, дизайн и изображения. В настройках — карточка со ссылкой на страницу для разработчиков BotHub (реферальная ссылка автора, с пометкой).",
       },
       author: 'DSH Plugins contributors',
@@ -293,7 +293,7 @@ const index = {
         ru: "Модели provod.ai",
       },
       description: {
-        en: "Adds provod.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. A settings card links to the provod.ai key page (author referral link, disclosed).",
+        en: "Adds provod.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. Editable section shortcodes and a builder for user-defined sections. A settings card links to the provod.ai key page (author referral link, disclosed).",
         ru: "Подключает шлюз provod.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа provod.ai (реферальная ссылка автора, с пометкой).",
       },
       author: 'DSH Plugins contributors',
@@ -310,6 +310,34 @@ const index = {
           version: packageVersion('packages/provod-models'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/provod-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/gptunnel-models',
+      title: {
+        en: "GPTunnel model routes",
+        ru: "Модели GPTunnel",
+      },
+      description: {
+        en: "Adds GPTunnel's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. Editable section shortcodes and a builder for user-defined sections. A settings card links to the GPTunnel key page (author referral link, disclosed).",
+        ru: "Подключает шлюз GPTunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. Шорткоды разделов и конструктор своих разделов. В настройках — карточка со ссылкой на страницу ключа GPTunnel (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/gptunnel-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ['gptunnel', 'llm', 'models', 'openai-compatible', 'providers'],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/gptunnel-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/gptunnel-models' },
           engines: {},
         },
       ],

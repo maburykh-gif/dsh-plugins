@@ -1,0 +1,173 @@
+# GPTunnel: маршруты GPTunnel на общем llm-pi-ai, как у AITunnel-бандла.
+#
+# Ключ не хранится здесь: apiKeyEnv ссылается на GPTUNNEL_API_KEY в хранилище
+# учётных данных профиля ($DSH_HOME/.credentials.yaml).
+#
+# Важно: слой бандла применяется раньше пользовательского патча профиля.
+# Если в cordis.patch.yml профиля уже объявлен llm-pi-ai со своими providers,
+# побеждает пользовательский конфиг — этот бандл ничего не перезапишет.
+#
+# Несколько хаб-бандлов одновременно переопределяют одну и ту же строку
+# llm-pi-ai: применяется последний. Чтобы держать несколько хабов сразу,
+# перечислите их провайдеров в cordis.patch.yml профиля (он главнее бандлов).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      gptunnel-text:
+        displayName: "GPTunnel · тексты [text]"
+        api: openai-completions
+        baseURL: "https://gptunnel.ru/v1/"
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: "gpt-6.2-astra"
+            name: "GPT-6.2 Astra"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-5.5-sonnet"
+            name: "Claude 5.5 Sonnet"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-3.8-flash"
+            name: "Gemini 3.8 Flash"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+          - id: "deepseek-v4-flash"
+            name: "DeepSeek V4 Flash"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "qwen3.8-max"
+            name: "Qwen3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 64000
+            input: [text, image]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "kimi-k3"
+            name: "Kimi K3"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+      gptunnel-architect:
+        displayName: "GPTunnel · архитектор [arh]"
+        api: openai-completions
+        baseURL: "https://gptunnel.ru/v1/"
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: "gpt-6.2-sol"
+            name: "GPT-6.2 Sol"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-4-carbon"
+            name: "Gemini 4 Carbon"
+            contextWindow: 1048576
+            maxTokens: 32768
+            input: [text, image]
+          - id: "deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "glm-5.3"
+            name: "GLM 5.3"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+      gptunnel-design:
+        displayName: "GPTunnel · дизайн [design]"
+        api: openai-completions
+        baseURL: "https://gptunnel.ru/v1/"
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: "claude-5.5-sonnet"
+            name: "Claude 5.5 Sonnet"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gpt-4o"
+            name: "GPT-4o"
+            contextWindow: 128000
+            maxTokens: 4096
+            input: [text, image]
+          - id: "gemini-3.8-flash"
+            name: "Gemini 3.8 Flash"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+          - id: "deepseek-v4-flash-vision"
+            name: "DeepSeek V4 Flash Vision"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "qwen3.8-max"
+            name: "Qwen3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 64000
+            input: [text, image]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+      gptunnel-image:
+        displayName: "GPTunnel · изображения [img]"
+        api: openai-completions
+        baseURL: "https://gptunnel.ru/v1/"
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: "flux-3-image"
+            name: "FLUX 3 Image"
+            input: [text]
+          - id: "gpt-image-2.6-sunburst"
+            name: "GPT Image 2.6 Sunburst"
+            input: [text]
+          - id: "google-imagen-4"
+            name: "Google Imagen 4"
+            input: [text]
+          - id: "nano-banana-2-1"
+            name: "Nano Banana 2.1"
+            input: [text]
+          - id: "seedream-5.5"
+            name: "Seedream 5.5"
+            input: [text]
+      gptunnel-video:
+        displayName: "GPTunnel · видео [video]"
+        api: openai-completions
+        baseURL: "https://gptunnel.ru/v1/"
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: "glabs-veo-3-1-fast"
+            name: "Veo 3.1 Fast"
+            input: [text]
+          - id: "kling-v2-1-master"
+            name: "Kling 2.1 Master"
+            input: [text]
+          - id: "seedance-2-5"
+            name: "Seedance 2.5"
+            input: [text]
+          - id: "wan-3.0"
+            name: "Wan 3.0"
+            input: [text]
+          - id: "gemini-omni-1.2-flash"
+            name: "Gemini Omni 1.2 Flash"
+            input: [text]
+
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
+- insert:
+    - id: gptunnel-models
+      name: '@dsh-plugins/gptunnel-models'

@@ -15,7 +15,7 @@
   config:
     providers:
       rugpt-text:
-        displayName: "ruGPT · тексты"
+        displayName: "ruGPT · тексты [text]"
         api: openai-completions
         baseURL: "https://rugpt.io/api/openai/v1/"
         apiKeyEnv: RUGPT_API_KEY
@@ -56,7 +56,7 @@
             maxTokens: 16384
             input: [text]
       rugpt-architect:
-        displayName: "ruGPT · архитектор"
+        displayName: "ruGPT · архитектор [arh]"
         api: openai-completions
         baseURL: "https://rugpt.io/api/openai/v1/"
         apiKeyEnv: RUGPT_API_KEY
@@ -82,7 +82,7 @@
             maxTokens: 32768
             input: [text]
       rugpt-design:
-        displayName: "ruGPT · дизайн"
+        displayName: "ruGPT · дизайн [design]"
         api: openai-completions
         baseURL: "https://rugpt.io/api/openai/v1/"
         apiKeyEnv: RUGPT_API_KEY
@@ -113,9 +113,9 @@
             maxTokens: 131072
             input: [text, image]
 
-# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
-# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
-# декларативным бандлом.
+# Клиентская половина: раздел в настройках, ссылка на ключ и реферальная ссылка,
+# шорткоды и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: rugpt-models
       name: '@dsh-plugins/rugpt-models'

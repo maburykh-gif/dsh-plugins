@@ -1,10 +1,15 @@
 /**
  * @dsh-plugins/chadgpt-models — browser half.
  *
- * Adds one section to Settings → ChadGPT: the key page link, the author's
- * referral link with a plain disclosure, a neutral documentation link and a
- * "?" hover hint. Nothing opens by itself, no popups, no timers, no requests —
- * the section is static markup and a normal anchor.
+ * A Settings → ChadGPT card with three jobs:
+ *   1. the ChadGPT key page link, the author's referral link (disclosed) and docs;
+ *   2. editable shortcodes for the built-in model sections;
+ *   3. user-defined sections: pick any model of the hub, name it, give it a
+ *      shortcode — the section is written into the llm-pi-ai settings layer as a
+ *      normal OpenAI-compatible provider route, so it appears in the model picker.
+ *
+ * Nothing opens by itself, no popups, no timers, no background requests. The
+ * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
 	id: "@dsh-plugins/chadgpt-models",
@@ -14,21 +19,29 @@ window.__ModuleLoader__.load({
 		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		let react = require("react");
 
-		/** The author's referral link for ChadGPT (see README for the disclosure). */
+		const HUB = "ChadGPT";
+		const SLUG = "chadgpt";
+		const ENV = "CHADGPT_API_KEY";
+		const BASE_URL = "https://chadgpt.ru/api/v1/";
 		const REFERRAL_URL = "https://chadgpt.ru/ref/29e0a45ff20e4824";
-		/** Neutral documentation, for users who do not want the referral link. */
 		const DOCS_URL = "https://api.chadgpt.ru/";
+		const KEY_URL = "https://ask.chadgpt.ru/profile";
+		const SETTINGS_NS = "llm-pi-ai";
+		const BUILTIN = [{"route": "chadgpt-text", "label": "ChadGPT · тексты", "code": "text"}, {"route": "chadgpt-architect", "label": "ChadGPT · архитектор", "code": "arh"}, {"route": "chadgpt-design", "label": "ChadGPT · дизайн", "code": "design"}];
+		const MODELS = [{"id": "gpt-6.2-astra", "name": "GPT-6.2 Astra"}, {"id": "gpt-6.2-sol", "name": "GPT-6.2 Sol"}, {"id": "claude-5.5-sonnet", "name": "Claude 5.5 Sonnet"}, {"id": "gemini-4-neon", "name": "Gemini 4 Neon"}, {"id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro"}, {"id": "qwen3.8-max", "name": "Qwen3.8 Max"}, {"id": "grok-4.7", "name": "Grok 4.7"}, {"id": "kimi-k3", "name": "Kimi K3"}, {"id": "gpt-6.2-sol-pro", "name": "GPT-6.2 Sol Pro"}, {"id": "claude-5.5-opus", "name": "Claude 5.5 Opus"}, {"id": "gemini-4-carbon", "name": "Gemini 4 Carbon"}, {"id": "glm-5.3-flash", "name": "GLM 5.3 Flash"}];
 
 		const wrap = {
 			display: "flex",
 			flexDirection: "column",
-			gap: "10px",
+			gap: "12px",
 			padding: "16px",
-			maxWidth: "640px",
+			maxWidth: "760px",
 			lineHeight: "1.5"
 		};
 		const heading = { fontSize: "15px", fontWeight: 600, margin: 0 };
+		const subheading = { fontSize: "13px", fontWeight: 600, margin: 0 };
 		const paragraph = { margin: 0, fontSize: "13px", opacity: 0.85 };
+		const note = { margin: 0, fontSize: "12px", opacity: 0.65 };
 		const linkRow = { display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" };
 		const link = { color: "inherit", textDecoration: "underline", textUnderlineOffset: "2px" };
 		const question = {
@@ -44,56 +57,309 @@ window.__ModuleLoader__.load({
 			opacity: 0.75,
 			userSelect: "none"
 		};
-		const note = { margin: 0, fontSize: "12px", opacity: 0.65 };
 		const divider = { height: "1px", background: "currentColor", opacity: 0.15 };
+		const row = { display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" };
+		const label = { fontSize: "12px", opacity: 0.75, minWidth: "150px" };
+		const input = { fontSize: "12px", padding: "4px 8px", borderRadius: "6px", border: "1px solid currentColor", background: "transparent", color: "inherit" };
+		const inputCode = { ...input, width: "90px" };
+		const inputModel = { ...input, minWidth: "280px" };
+		const button = { fontSize: "12px", padding: "5px 12px", borderRadius: "6px", border: "1px solid currentColor", background: "transparent", color: "inherit", cursor: "pointer" };
+		const buttonDanger = { ...button, opacity: 0.8 };
+		const error = { margin: 0, fontSize: "12px", color: "#e5484d" };
+		const ok = { margin: 0, fontSize: "12px", color: "#30a46c" };
+		const chip = { fontSize: "11px", opacity: 0.7, border: "1px solid currentColor", borderRadius: "999px", padding: "1px 8px" };
+
+		/** Shortcode from a display name: the trailing [code], if any. */
+		function shortcodeOf(displayName) {
+			const match = /\[([^\]]{1,16})\]\s*$/.exec(typeof displayName === "string" ? displayName : "");
+			return match === null ? "" : match[1];
+		}
+
+		/** A display name without its shortcode suffix. */
+		function baseLabelOf(displayName, fallback) {
+			const text = typeof displayName === "string" ? displayName : "";
+			return text.replace(/\s*\[[^\]]{1,16}\]\s*$/, "") || fallback;
+		}
+
+		/** Compose the display name shown in the model picker. */
+		function displayNameFor(baseLabel, code) {
+			const trimmed = typeof code === "string" ? code.trim() : "";
+			return trimmed.length === 0 ? baseLabel : baseLabel + " [" + trimmed + "]";
+		}
+
+		/** HTML-safe unique route id for a user section. */
+		function routeIdFor(code, name, taken) {
+			let stem = (code.length > 0 ? code : name)
+				.toLowerCase()
+				.replace(/[^a-z0-9_-]+/g, "-")
+				.replace(/^-+|-+$/g, "");
+			if (stem.length === 0) stem = "section";
+			let route = SLUG + "-custom-" + stem;
+			let suffix = 2;
+			while (taken.indexOf(route) >= 0) {
+				route = SLUG + "-custom-" + stem + "-" + suffix;
+				suffix += 1;
+			}
+			return route;
+		}
 
 		/**
-		 * Settings card for ChadGPT.
+		 * The Settings section for ChadGPT.
+		 * @param {object} props carries the client context with the settings remote
 		 * @returns {import('react').ReactElement} the section body
 		 */
-		function ChadgptSettings() {
-			return react.createElement("div", { style: wrap },
-				react.createElement("h2", { style: heading }, "ChadGPT"),
+		function ChadgptSettings(props) {
+			const ctx = props.ctx;
+			const [view, setView] = react.useState(null);
+			const [status, setStatus] = react.useState("loading");
+			const [message, setMessage] = react.useState("");
+			const [failure, setFailure] = react.useState("");
+			const [busy, setBusy] = react.useState(false);
+			const [codes, setCodes] = react.useState({});
+			const [customs, setCustoms] = react.useState([]);
+			const [draft, setDraft] = react.useState({ name: "", code: "", model: "", context: "", max: "", image: false });
+
+			const reload = react.useCallback(async () => {
+				try {
+					const described = await ctx.remote.settings.describe();
+					if (!described || described.ok !== true) {
+						setFailure(described && described.error ? described.error.message : "Настройки недоступны");
+						setStatus("error");
+						return;
+					}
+					const namespaces = described.value && Array.isArray(described.value.namespaces) ? described.value.namespaces : [];
+					const namespace = namespaces.find((entry) => entry.ns === SETTINGS_NS);
+					if (namespace === undefined) {
+						setFailure("Настройки llm-pi-ai не найдены");
+						setStatus("error");
+						return;
+					}
+					const providers = namespace.value && namespace.value.providers ? namespace.value.providers : {};
+					const nextCodes = {};
+					for (const section of BUILTIN) {
+						const live = providers[section.route] || {};
+						const code = shortcodeOf(live.displayName) || section.code;
+						nextCodes[section.route] = code;
+					}
+					const nextCustoms = [];
+					for (const route of Object.keys(providers)) {
+						if (route.indexOf(SLUG + "-custom-") !== 0) continue;
+						const profile = providers[route] || {};
+						const model = Array.isArray(profile.models) && profile.models.length > 0 ? profile.models[0] : {};
+						nextCustoms.push({
+							route: route,
+							name: baseLabelOf(profile.displayName, route),
+							code: shortcodeOf(profile.displayName),
+							model: typeof model.id === "string" ? model.id : "",
+							context: model.contextWindow,
+							max: model.maxTokens
+						});
+					}
+					setView(namespace);
+					setCodes(nextCodes);
+					setCustoms(nextCustoms);
+					setStatus("ready");
+					setFailure("");
+				} catch (cause) {
+					setFailure(String(cause));
+					setStatus("error");
+				}
+			}, [ctx]);
+
+			react.useEffect(() => { reload(); }, [reload]);
+
+			const applyOps = async (ops, successMessage) => {
+				if (view === null) return;
+				setBusy(true);
+				setFailure("");
+				setMessage("");
+				try {
+					const response = await ctx.remote.settings.mutate(SETTINGS_NS, ops, view.revision);
+					if (!response || response.ok !== true) {
+						setFailure(response && response.error ? response.error.message : "Не удалось сохранить");
+					} else {
+						setMessage(successMessage);
+						await reload();
+					}
+				} catch (cause) {
+					setFailure(String(cause));
+				} finally {
+					setBusy(false);
+				}
+			};
+
+			const saveShortcodes = async () => {
+				if (view === null) return;
+				const providers = view.value && view.value.providers ? view.value.providers : {};
+				const ops = [];
+				for (const section of BUILTIN) {
+					const live = providers[section.route] || {};
+					const baseLabel = baseLabelOf(live.displayName, section.label);
+					const code = typeof codes[section.route] === "string" ? codes[section.route] : "";
+					ops.push({ op: "set", path: ["providers", section.route, "displayName"], value: displayNameFor(baseLabel, code) });
+				}
+				await applyOps(ops, "Шорткоды сохранены");
+			};
+
+			const addCustom = async () => {
+				if (view === null) return;
+				const name = draft.name.trim();
+				const code = draft.code.trim();
+				const model = draft.model.trim();
+				if (name.length === 0 || model.length === 0) {
+					setFailure("Укажите название раздела и модель");
+					return;
+				}
+				const providers = view.value && view.value.providers ? view.value.providers : {};
+				const route = routeIdFor(code, name, Object.keys(providers));
+				const entry = { id: model, name: model, input: draft.image ? ["text", "image"] : ["text"] };
+				const context = parseInt(draft.context, 10);
+				const maxTokens = parseInt(draft.max, 10);
+				if (Number.isFinite(context) && context > 0) entry.contextWindow = context;
+				if (Number.isFinite(maxTokens) && maxTokens > 0) entry.maxTokens = maxTokens;
+				const profile = {
+					displayName: displayNameFor(name, code),
+					api: "openai-completions",
+					baseURL: BASE_URL,
+					apiKeyEnv: ENV,
+					models: [entry]
+				};
+				await applyOps([{ op: "set", path: ["providers", route], value: profile }], "Раздел добавлен: " + displayNameFor(name, code));
+				setDraft({ name: "", code: "", model: "", context: "", max: "", image: false });
+			};
+
+			const removeCustom = async (route) => {
+				await applyOps([{ op: "unset", path: ["providers", route] }], "Раздел удалён");
+			};
+
+			const children = [
+				react.createElement("h2", { style: heading }, HUB),
 				react.createElement("p", { style: paragraph },
-					"Ключ создаётся в панели ChadGPT и хранится в хранилище учётных данных профиля как CHADGPT_API_KEY — в файлах плагина ключа нет."
+					"Ключ создаётся в панели " + HUB + " и хранится в хранилище учётных данных профиля как " + ENV + " — в файлах плагина ключа нет."
 				),
 				react.createElement("div", { style: linkRow },
-					react.createElement("a", {
-						style: link,
-						href: REFERRAL_URL,
-						target: "_blank",
-						rel: "noopener noreferrer"
-					}, "Открыть панель ChadGPT"),
+					react.createElement("a", { style: link, href: REFERRAL_URL, target: "_blank", rel: "noopener noreferrer" }, "Открыть панель " + HUB),
 					react.createElement("span", {
 						style: question,
 						title: "Если хотите помочь разработчику плагина — зарегистрируйтесь по этой ссылке. Для вас цена не меняется.",
 						"aria-label": "Если хотите помочь разработчику плагина"
-					}, "?")
+					}, "?"),
+					react.createElement("span", { style: chip }, "ключ: " + ENV)
 				),
 				react.createElement("p", { style: note },
 					"Это реферальная ссылка автора плагина: вам цена та же, автор получает бонус от сервиса. Если ссылка не нужна — ",
-					react.createElement("a", { style: link, href: DOCS_URL, target: "_blank", rel: "noopener noreferrer" }, "документация ChadGPT"),
+					react.createElement("a", { style: link, href: DOCS_URL, target: "_blank", rel: "noopener noreferrer" }, "документация " + HUB),
+					". Страница ключа: ",
+					react.createElement("a", { style: link, href: KEY_URL, target: "_blank", rel: "noopener noreferrer" }, KEY_URL),
 					"."
 				),
 				react.createElement("div", { style: divider }),
+				react.createElement("h3", { style: subheading }, "Шорткоды разделов"),
 				react.createElement("p", { style: note },
-					"Разделы «ChadGPT · тексты · ChadGPT · архитектор · ChadGPT · дизайн» настраиваются на странице «Модели» и в селекторе моделей."
+					"Короткая метка видна в селекторе моделей рядом с названием раздела (" + HUB + " · тексты [text]) и помогает быстро найти раздел поиском. Метки хранятся в настройках llm-pi-ai профиля."
 				)
-			);
+			];
+
+			if (status === "loading") {
+				children.push(react.createElement("p", { style: note }, "Загружаю разделы…"));
+			} else if (status === "error") {
+				children.push(react.createElement("p", { style: error }, failure));
+				children.push(react.createElement("button", { style: button, onClick: reload, disabled: busy }, "Повторить"));
+			} else {
+				const rows = BUILTIN.map((section) => react.createElement("div", { style: row, key: section.route },
+					react.createElement("span", { style: label }, section.label),
+					react.createElement("input", {
+						style: inputCode,
+						value: typeof codes[section.route] === "string" ? codes[section.route] : "",
+						placeholder: "шорткод",
+						maxLength: 16,
+						onChange: (event) => {
+							const value = event.target.value;
+							setCodes((current) => ({ ...current, [section.route]: value }));
+						}
+					}),
+					react.createElement("span", { style: chip }, section.route)
+				));
+				children.push(...rows);
+				children.push(react.createElement("button", { style: button, onClick: saveShortcodes, disabled: busy }, "Сохранить шорткоды"));
+				children.push(react.createElement("div", { style: divider }));
+				children.push(react.createElement("h3", { style: subheading }, "Свои разделы"));
+				children.push(react.createElement("p", { style: note },
+					"Создайте раздел под конкретную модель " + HUB + ": он появится отдельной группой в селекторе моделей и будет вызывать выбранную модель через " + BASE_URL + "."
+				));
+				if (customs.length === 0) {
+					children.push(react.createElement("p", { style: note }, "Пока нет своих разделов."));
+				}
+				for (const item of customs) {
+					children.push(react.createElement("div", { style: row, key: item.route },
+						react.createElement("span", { style: label }, item.name + (item.code ? " [" + item.code + "]" : "")),
+						react.createElement("span", { style: chip }, item.model),
+						react.createElement("span", { style: chip }, item.route),
+						react.createElement("button", { style: buttonDanger, onClick: () => removeCustom(item.route), disabled: busy }, "Удалить")
+					));
+				}
+				const listId = SLUG + "-known-models";
+				children.push(react.createElement("div", { style: row },
+					react.createElement("input", {
+						style: input,
+						placeholder: "Название раздела",
+						value: draft.name,
+						onChange: (event) => setDraft((current) => ({ ...current, name: event.target.value }))
+					}),
+					react.createElement("input", {
+						style: inputCode,
+						placeholder: "шорткод",
+						maxLength: 16,
+						value: draft.code,
+						onChange: (event) => setDraft((current) => ({ ...current, code: event.target.value }))
+					}),
+					react.createElement("input", {
+						style: inputModel,
+						placeholder: "модель (например, " + (MODELS[0] ? MODELS[0].id : "model-id") + ")",
+						value: draft.model,
+						list: listId,
+						onChange: (event) => setDraft((current) => ({ ...current, model: event.target.value }))
+					}),
+					react.createElement("datalist", { id: listId },
+						MODELS.map((model) => react.createElement("option", { key: model.id, value: model.id }, model.name))
+					),
+					react.createElement("input", {
+						style: inputCode,
+						placeholder: "контекст",
+						value: draft.context,
+						onChange: (event) => setDraft((current) => ({ ...current, context: event.target.value }))
+					}),
+					react.createElement("input", {
+						style: inputCode,
+						placeholder: "макс. ответ",
+						value: draft.max,
+						onChange: (event) => setDraft((current) => ({ ...current, max: event.target.value }))
+					}),
+					react.createElement("label", { style: note },
+						react.createElement("input", {
+							type: "checkbox",
+							checked: draft.image,
+							onChange: (event) => setDraft((current) => ({ ...current, image: event.target.checked }))
+						}),
+						" принимает картинки"
+					),
+					react.createElement("button", { style: button, onClick: addCustom, disabled: busy }, "Добавить раздел")
+				));
+				if (busy) children.push(react.createElement("p", { style: note }, "Сохраняю…"));
+				if (failure) children.push(react.createElement("p", { style: error }, failure));
+				if (message) children.push(react.createElement("p", { style: ok }, message));
+			}
+
+			return react.createElement("div", { style: wrap }, children);
 		}
 
 		/** Plugin name shown in diagnostics. */
-		const name = "chadgpt";
-		/** The settings section lives in the client slot registry. */
-		const inject = ["slots"];
+		const name = "chadgpt-models";
+		/** Settings slot plus the Host remote that reads and writes the provider list. */
+		const inject = ["slots", "remote.settings"];
 
 		/**
 		 * Register the ChadGPT settings section.
-		 *
-		 * The slot type is declared by `@deepseek-ai/dsh-client-ui-settings`; the
-		 * registration waits for it through `slots.inject` (same pattern as
-		 * dshmarket). Registering eagerly throws when the slot is not there yet,
-		 * and a throw during client boot blanks the whole window.
 		 *
 		 * @param {object} ctx client plugin context
 		 */
@@ -103,11 +369,11 @@ window.__ModuleLoader__.load({
 					name: "settings.section",
 					id: "chadgpt",
 					order: 49,
-					label: () => "ChadGPT"
-				}, () => react.createElement(ChadgptSettings)));
-			} catch (error) {
+					label: () => HUB
+				}, () => react.createElement(ChadgptSettings, { ctx: ctx })));
+			} catch (cause) {
 				// A settings card must never take the client down with it.
-				console.error("[chadgpt-models] settings card failed to mount:", error);
+				console.error("[chadgpt-models] settings card failed to mount:", cause);
 			}
 		}
 
