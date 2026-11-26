@@ -1,11 +1,17 @@
-# DSH plugins: AITunnel, text.ru и пауза
+# DSH plugins: AI-хабы, text.ru и пауза
 
-Три бандла для [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) в одном
+Девять бандлов для [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) в одном
 репозитории, плюс индекс маркета, чтобы их можно было ставить из интерфейса.
 
 | Пакет | Что делает |
 |---|---|
 | [`packages/aitunnel-models`](packages/aitunnel-models) | шлюз AITunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения, видео |
+| [`packages/polza-models`](packages/polza-models) | шлюз Polza.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения, видео |
+| [`packages/genapi-models`](packages/genapi-models) | чат-шлюз GenAPI тремя разделами: тексты, архитектура, дизайн |
+| [`packages/rugpt-models`](packages/rugpt-models) | шлюз ruGPT тремя разделами: тексты, архитектура, дизайн |
+| [`packages/chadgpt-models`](packages/chadgpt-models) | API ChadGPT тремя разделами: тексты, архитектура, дизайн |
+| [`packages/bothub-models`](packages/bothub-models) | шлюз BotHub четырьмя разделами: тексты, архитектура, дизайн, изображения |
+| [`packages/provod-models`](packages/provod-models) | шлюз provod.ai пятью разделами: тексты, архитектура, дизайн, изображения, видео |
 | [`packages/textru-unique`](packages/textru-unique) | проверка уникальности через API text.ru: процент, источники, фрагменты под рерайт |
 | [`packages/pause-ru`](packages/pause-ru) | пауза перед следующим шагом агента с русским интерфейсом — форк [dsh-pause](https://github.com/better-er/dsh-pause) (MIT) |
 
@@ -13,11 +19,31 @@
 
 ```powershell
 # из папки пакета — через plugin_manager в вашем профиле
-# target: абсолютный путь к packages\aitunnel-models
+# target: абсолютный путь к packages\<пакет>
 ```
 
-Ключи не входят в репозиторий: AITunnel читает `AITUNNEL_API_KEY`, text.ru — `TEXT_RU_KEY`
-из хранилища учётных данных профиля.
+Ключи не входят в репозиторий: каждый бандл читает свой `apiKeyEnv` из хранилища учётных
+данных профиля:
+
+| Пакет | Переменная |
+|---|---|
+| AITunnel | `AITUNNEL_API_KEY` |
+| Polza.ai | `POLZA_AI_API_KEY` |
+| GenAPI | `GENAPI_API_KEY` |
+| ruGPT | `RUGPT_API_KEY` |
+| ChadGPT | `CHADGPT_API_KEY` |
+| BotHub | `BOTHUB_API_KEY` |
+| provod.ai | `PROVOD_API_KEY` |
+| text.ru | `TEXT_RU_KEY` |
+
+## Несколько хабов одновременно
+
+Каждый хаб-бандл объявляет свои маршруты на общем плагине `llm-pi-ai` — так же, как это
+делает AITunnel. Слой бандла применяется раньше пользовательского патча профиля, поэтому
+`cordis.patch.yml` профиля всегда главнее и может держать маршруты сразу нескольких хабов
+(они не конфликтуют: имена провайдеров уникальны). Если установить несколько хаб-бандлов без
+профильного патча, применятся маршруты только последнего бандла — это ограничение слоёв DSH,
+а не пакетов.
 
 ## Публикация индекса маркета
 
@@ -41,7 +67,7 @@ https://raw.githubusercontent.com/<user>/<repo>/main/market/index.json
 ```
 
 4. В DSH: **Настройки → Плагины → Discover → Add index** (или `plugin_market`), вставить этот
-адрес. После этого плагины видны в каталоге и ставятся в один клик.
+   адрес. После этого плагины видны в каталоге и ставятся в один клик.
 
 Без доступа к git-хостингу можно собрать всё локально: `.\publish.ps1 -SkipPush` создаст коммиты и
 индекс, а отправить их вы сможете любым удобным способом.
@@ -56,7 +82,10 @@ https://raw.githubusercontent.com/<user>/<repo>/main/market/index.json
 
 ## Что проверено
 
-- Все три бандла установлены в профиль и активируются без диагностик.
+- Каталоги моделей и способы авторизации шести хабов проверены живыми запросами
+  `GET /v1/models` с ключами владельца профиля (26.11.2026); модель-идентификаторы в
+  бандлах сверены с ответами API.
+- Все девять бандлов установлены в профиль и активируются без диагностик.
 - `textru_unique` и `textru_balance` вызывались на живом API: проверка вернула процент,
   источники и фрагменты; баланс — остаток символов.
 - `pause-ru`: хостовая половина активна (`include:pause-ru`, `fiberPhase: active`), бандлы

@@ -1,0 +1,158 @@
+# provod.ai: маршруты provod.ai на общем llm-pi-ai, как у AITunnel-бандла.
+#
+# Ключ не хранится здесь: apiKeyEnv ссылается на PROVOD_API_KEY в хранилище
+# учётных данных профиля ($DSH_HOME/.credentials.yaml).
+#
+# Важно: слой бандла применяется раньше пользовательского патча профиля.
+# Если в cordis.patch.yml профиля уже объявлен llm-pi-ai со своими providers,
+# побеждает пользовательский конфиг — этот бандл ничего не перезапишет.
+#
+# Несколько хаб-бандлов одновременно переопределяют одну и ту же строку
+# llm-pi-ai: применяется последний. Чтобы держать несколько хабов сразу,
+# перечислите их провайдеров в cordis.patch.yml профиля (он главнее бандлов).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      provod-text:
+        displayName: "provod · тексты"
+        api: openai-completions
+        baseURL: "https://api.provod.ai/v1/"
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: "gpt-5.5"
+            name: "GPT-5.5"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-sonnet-5.5"
+            name: "Claude Sonnet 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek-v4.1-flash"
+            name: "DeepSeek V4.1 Flash"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "qwen4-max"
+            name: "Qwen4 Max"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+      provod-architect:
+        displayName: "provod · архитектор"
+        api: openai-completions
+        baseURL: "https://api.provod.ai/v1/"
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: "gpt-5.5-pro"
+            name: "GPT-5.5 Pro"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-4-carbon"
+            name: "Gemini 4 Carbon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "glm-5.3"
+            name: "GLM 5.3"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+      provod-design:
+        displayName: "provod · дизайн"
+        api: openai-completions
+        baseURL: "https://api.provod.ai/v1/"
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: "claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gpt-5.5"
+            name: "GPT-5.5"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "qwen4-max"
+            name: "Qwen4 Max"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+      provod-image:
+        displayName: "provod · изображения"
+        api: openai-completions
+        baseURL: "https://api.provod.ai/v1/"
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: "black-forest-labs/flux-3-image"
+            name: "FLUX 3 Image"
+            input: [text]
+          - id: "gpt-image-2.5-sunburst"
+            name: "GPT Image 2.5 Sunburst"
+            input: [text]
+          - id: "gpt-image-2.5-flare"
+            name: "GPT Image 2.5 Flare"
+            input: [text]
+          - id: "gemini-3.1-flash-image"
+            name: "Nano Banana 2"
+            input: [text]
+          - id: "qwen/qwen-image-3-pro"
+            name: "Qwen Image 3 Pro"
+            input: [text]
+      provod-video:
+        displayName: "provod · видео"
+        api: openai-completions
+        baseURL: "https://api.provod.ai/v1/"
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: "veo-3.1"
+            name: "Veo 3.1"
+            input: [text]
+          - id: "veo-3.1-fast"
+            name: "Veo 3.1 Fast"
+            input: [text]
+          - id: "kling-v3.0-pro"
+            name: "Kling Video 3.0 Pro"
+            input: [text]
+          - id: "seedance-2.5"
+            name: "Seedance 2.5"
+            input: [text]
+          - id: "wan-3.0"
+            name: "Wan 3.0"
+            input: [text]
+
+# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
+# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
+# декларативным бандлом.
+- insert:
+    - id: provod-models
+      name: '@dsh-plugins/provod-models'

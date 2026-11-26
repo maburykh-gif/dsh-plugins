@@ -1,0 +1,137 @@
+# BotHub: маршруты BotHub на общем llm-pi-ai, как у AITunnel-бандла.
+#
+# Ключ не хранится здесь: apiKeyEnv ссылается на BOTHUB_API_KEY в хранилище
+# учётных данных профиля ($DSH_HOME/.credentials.yaml).
+#
+# Важно: слой бандла применяется раньше пользовательского патча профиля.
+# Если в cordis.patch.yml профиля уже объявлен llm-pi-ai со своими providers,
+# побеждает пользовательский конфиг — этот бандл ничего не перезапишет.
+#
+# Несколько хаб-бандлов одновременно переопределяют одну и ту же строку
+# llm-pi-ai: применяется последний. Чтобы держать несколько хабов сразу,
+# перечислите их провайдеров в cordis.patch.yml профиля (он главнее бандлов).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      bothub-text:
+        displayName: "BotHub · тексты"
+        api: openai-completions
+        baseURL: "https://openai.bothub.chat/v1/"
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: "claude-sonnet-5.5"
+            name: "Claude Sonnet 5.5"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gpt-6.2-astra"
+            name: "GPT-6.2 Astra"
+            contextWindow: 1050000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gpt-5.6-luna"
+            name: "GPT-5.6 Luna"
+            contextWindow: 1050000
+            maxTokens: 131072
+            input: [text, image]
+      bothub-architect:
+        displayName: "BotHub · архитектор"
+        api: openai-completions
+        baseURL: "https://openai.bothub.chat/v1/"
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: "gpt-6.2-sol-pro"
+            name: "GPT-6.2 Sol Pro"
+            contextWindow: 1050000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gemini-4-carbon"
+            name: "Gemini 4 Carbon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "gpt-5.4-pro"
+            name: "GPT-5.4 Pro"
+            contextWindow: 1050000
+            maxTokens: 131072
+            input: [text, image]
+      bothub-design:
+        displayName: "BotHub · дизайн"
+        api: openai-completions
+        baseURL: "https://openai.bothub.chat/v1/"
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: "claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gpt-6.2-sol"
+            name: "GPT-6.2 Sol"
+            contextWindow: 1050000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+      bothub-image:
+        displayName: "BotHub · изображения"
+        api: openai-completions
+        baseURL: "https://openai.bothub.chat/v1/"
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: "flux-2-max"
+            name: "FLUX 2 Max"
+            input: [text]
+          - id: "gpt-image-2.6"
+            name: "GPT Image 2.6"
+            input: [text]
+          - id: "gemini-nano-banana-2.1"
+            name: "Nano Banana 2.1"
+            input: [text]
+          - id: "qwen-image-3-pro"
+            name: "Qwen Image 3 Pro"
+            input: [text]
+          - id: "seedream-5-0-pro"
+            name: "Seedream 5.0 Pro"
+            input: [text]
+
+# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
+# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
+# декларативным бандлом.
+- insert:
+    - id: bothub-models
+      name: '@dsh-plugins/bothub-models'

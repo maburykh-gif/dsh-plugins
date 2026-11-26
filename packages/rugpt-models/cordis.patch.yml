@@ -1,0 +1,121 @@
+# ruGPT: маршруты ruGPT на общем llm-pi-ai, как у AITunnel-бандла.
+#
+# Ключ не хранится здесь: apiKeyEnv ссылается на RUGPT_API_KEY в хранилище
+# учётных данных профиля ($DSH_HOME/.credentials.yaml).
+#
+# Важно: слой бандла применяется раньше пользовательского патча профиля.
+# Если в cordis.patch.yml профиля уже объявлен llm-pi-ai со своими providers,
+# побеждает пользовательский конфиг — этот бандл ничего не перезапишет.
+#
+# Несколько хаб-бандлов одновременно переопределяют одну и ту же строку
+# llm-pi-ai: применяется последний. Чтобы держать несколько хабов сразу,
+# перечислите их провайдеров в cordis.patch.yml профиля (он главнее бандлов).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      rugpt-text:
+        displayName: "ruGPT · тексты"
+        api: openai-completions
+        baseURL: "https://rugpt.io/api/openai/v1/"
+        apiKeyEnv: RUGPT_API_KEY
+        models:
+          - id: "gpt-6.2-astra"
+            name: "GPT-6.2 Astra"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gpt-6.2-sol"
+            name: "GPT-6.2 Sol"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-sonnet-5-5"
+            name: "Claude Sonnet 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-3.6-flash"
+            name: "Gemini 3.6 Flash"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+          - id: "qwen3.8-max"
+            name: "Qwen3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek-chat"
+            name: "DeepSeek Chat"
+            contextWindow: 128000
+            maxTokens: 16384
+            input: [text]
+      rugpt-architect:
+        displayName: "ruGPT · архитектор"
+        api: openai-completions
+        baseURL: "https://rugpt.io/api/openai/v1/"
+        apiKeyEnv: RUGPT_API_KEY
+        models:
+          - id: "gpt-6.2-sol"
+            name: "GPT-6.2 Sol"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gpt-6.1-terra"
+            name: "GPT-6.1 Terra"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-opus-5-5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "deepseek-reasoner"
+            name: "DeepSeek Reasoner"
+            contextWindow: 128000
+            maxTokens: 32768
+            input: [text]
+      rugpt-design:
+        displayName: "ruGPT · дизайн"
+        api: openai-completions
+        baseURL: "https://rugpt.io/api/openai/v1/"
+        apiKeyEnv: RUGPT_API_KEY
+        models:
+          - id: "claude-opus-5-5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-4-carbon"
+            name: "Gemini 4 Carbon"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+          - id: "qwen3.8-max"
+            name: "Qwen3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "gemini-3.1-pro"
+            name: "Gemini 3.1 Pro"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+          - id: "grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+
+# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
+# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
+# декларативным бандлом.
+- insert:
+    - id: rugpt-models
+      name: '@dsh-plugins/rugpt-models'

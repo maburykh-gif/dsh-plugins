@@ -1,0 +1,168 @@
+# Polza.ai: маршруты Polza.ai на общем llm-pi-ai, как у AITunnel-бандла.
+#
+# Ключ не хранится здесь: apiKeyEnv ссылается на POLZA_AI_API_KEY в хранилище
+# учётных данных профиля ($DSH_HOME/.credentials.yaml).
+#
+# Важно: слой бандла применяется раньше пользовательского патча профиля.
+# Если в cordis.patch.yml профиля уже объявлен llm-pi-ai со своими providers,
+# побеждает пользовательский конфиг — этот бандл ничего не перезапишет.
+#
+# Несколько хаб-бандлов одновременно переопределяют одну и ту же строку
+# llm-pi-ai: применяется последний. Чтобы держать несколько хабов сразу,
+# перечислите их провайдеров в cordis.patch.yml профиля (он главнее бандлов).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      polza-text:
+        displayName: "Polza · тексты"
+        api: openai-completions
+        baseURL: "https://polza.ai/api/v1/"
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: "anthropic/claude-sonnet-5.5"
+            name: "Claude Sonnet 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "openai/gpt-6.2-astra"
+            name: "GPT-6.2 Astra"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "google/gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek/deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "qwen/qwen4-max"
+            name: "Qwen4 Max"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "moonshotai/kimi-k3"
+            name: "Kimi K3"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "x-ai/grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+      polza-architect:
+        displayName: "Polza · архитектор"
+        api: openai-completions
+        baseURL: "https://polza.ai/api/v1/"
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: "openai/gpt-6.2-sol-pro"
+            name: "GPT-6.2 Sol Pro"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "anthropic/claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "google/gemini-4-carbon"
+            name: "Gemini 4 Carbon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "deepseek/deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+          - id: "z-ai/glm-5.3"
+            name: "GLM 5.3"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text]
+      polza-design:
+        displayName: "Polza · дизайн"
+        api: openai-completions
+        baseURL: "https://polza.ai/api/v1/"
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: "anthropic/claude-opus-5.5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "openai/gpt-6.2-sol"
+            name: "GPT-6.2 Sol"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "google/gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 131072
+            input: [text, image]
+          - id: "qwen/qwen3.8-max"
+            name: "Qwen3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "x-ai/grok-4.7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+      polza-image:
+        displayName: "Polza · изображения"
+        api: openai-completions
+        baseURL: "https://polza.ai/api/v1/"
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: "black-forest-labs/flux-3-image"
+            name: "FLUX 3 Image"
+            input: [text]
+          - id: "openai/gpt-image-2.6-sunburst"
+            name: "GPT Image 2.6 Sunburst"
+            input: [text]
+          - id: "google/gemini-nano-banana-2.1"
+            name: "Nano Banana 2.1"
+            input: [text]
+          - id: "bytedance/seedream-5-5"
+            name: "Seedream 5.5"
+            input: [text]
+          - id: "qwen/image-3-pro"
+            name: "Qwen Image 3 Pro"
+            input: [text]
+      polza-video:
+        displayName: "Polza · видео"
+        api: openai-completions
+        baseURL: "https://polza.ai/api/v1/"
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: "kling-4.0/video"
+            name: "Kling 4.0"
+            input: [text]
+          - id: "google/gemini-omni-1.2-flash"
+            name: "Gemini Omni 1.2 Flash"
+            input: [text]
+          - id: "kling-4.0/flash-video"
+            name: "Kling 4.0 Flash"
+            input: [text]
+          - id: "bytedance/seedance-2-5"
+            name: "Seedance 2.5"
+            input: [text]
+          - id: "alibaba/wan-3.0"
+            name: "Wan 3.0"
+            input: [text]
+
+# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
+# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
+# декларативным бандлом.
+- insert:
+    - id: polza-models
+      name: '@dsh-plugins/polza-models'

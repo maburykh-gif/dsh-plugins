@@ -1,0 +1,126 @@
+# GenAPI: маршруты GenAPI на общем llm-pi-ai, как у AITunnel-бандла.
+#
+# Ключ не хранится здесь: apiKeyEnv ссылается на GENAPI_API_KEY в хранилище
+# учётных данных профиля ($DSH_HOME/.credentials.yaml).
+#
+# Важно: слой бандла применяется раньше пользовательского патча профиля.
+# Если в cordis.patch.yml профиля уже объявлен llm-pi-ai со своими providers,
+# побеждает пользовательский конфиг — этот бандл ничего не перезапишет.
+#
+# Несколько хаб-бандлов одновременно переопределяют одну и ту же строку
+# llm-pi-ai: применяется последний. Чтобы держать несколько хабов сразу,
+# перечислите их провайдеров в cordis.patch.yml профиля (он главнее бандлов).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      genapi-text:
+        displayName: "GenAPI · тексты"
+        api: openai-completions
+        baseURL: "https://proxy.gen-api.ru/v1/"
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: "claude-sonnet-5-5"
+            name: "Claude Sonnet 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gpt-5-6-luna"
+            name: "GPT-5.6 Luna"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-3-8-flash"
+            name: "Gemini 3.8 Flash"
+            contextWindow: 1000000
+            maxTokens: 65000
+            input: [text, image]
+          - id: "deepseek-v4-flash"
+            name: "DeepSeek V4 Flash"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text]
+          - id: "qwen-3-8-max"
+            name: "Qwen 3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 65536
+            input: [text, image]
+          - id: "grok-4-7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+          - id: "kimi-k3"
+            name: "Kimi K3"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text, image]
+      genapi-architect:
+        displayName: "GenAPI · архитектор"
+        api: openai-completions
+        baseURL: "https://proxy.gen-api.ru/v1/"
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: "gpt-5-6-sol-pro"
+            name: "GPT-5.6 Sol Pro"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "claude-opus-5-5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "deepseek-v4-pro"
+            name: "DeepSeek V4 Pro"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: [text]
+          - id: "gpt-5.4"
+            name: "GPT-5.4"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-3-1-pro"
+            name: "Gemini 3.1 Pro"
+            contextWindow: 1000000
+            maxTokens: 65536
+            input: [text, image]
+      genapi-design:
+        displayName: "GenAPI · дизайн"
+        api: openai-completions
+        baseURL: "https://proxy.gen-api.ru/v1/"
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: "claude-opus-5-5"
+            name: "Claude Opus 5.5"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "gemini-3-8-flash"
+            name: "Gemini 3.8 Flash"
+            contextWindow: 1000000
+            maxTokens: 65000
+            input: [text, image]
+          - id: "qwen-3-8-max"
+            name: "Qwen 3.8 Max"
+            contextWindow: 1000000
+            maxTokens: 65536
+            input: [text, image]
+          - id: "gpt-5.4"
+            name: "GPT-5.4"
+            contextWindow: 1000000
+            maxTokens: 128000
+            input: [text, image]
+          - id: "grok-4-7"
+            name: "Grok 4.7"
+            contextWindow: 500000
+            maxTokens: 131072
+            input: [text, image]
+
+# Клиентская половина: раздел в настройках со ссылкой на страницу ключа
+# и реферальной ссылкой автора. Без этой строки пакет остаётся чисто
+# декларативным бандлом.
+- insert:
+    - id: genapi-models
+      name: '@dsh-plugins/genapi-models'

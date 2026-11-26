@@ -41,12 +41,12 @@ const now = Math.floor(Date.now() / 1000)
 const index = {
   format: 1,
   title: {
-    en: 'DSH plugins: AITunnel, text.ru and Russian pause',
-    ru: 'Плагины DSH: AITunnel, text.ru и пауза',
+    en: 'DSH plugins: AI hubs, text.ru and Russian pause',
+    ru: 'Плагины DSH: AI-хабы, text.ru и пауза',
   },
   description: {
-    en: 'Three bundles for DeepSeek Harness: AITunnel model routes, text.ru uniqueness checks, and a Russian-language pause gate for the composer.',
-    ru: 'Три бандла для DeepSeek Harness: маршруты моделей AITunnel, проверка уникальности через text.ru и русская пауза во время ответа агента.',
+    en: 'Bundles for DeepSeek Harness: model routes for seven AI hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai), text.ru uniqueness checks, and a Russian-language pause gate for the composer.',
+    ru: 'Бандлы для DeepSeek Harness: маршруты моделей для семи AI-хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai), проверка уникальности через text.ru и русская пауза во время ответа агента.',
   },
   metadata: {
     categories: {
@@ -142,6 +142,174 @@ const index = {
           version: packageVersion('packages/pause-ru'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/pause-ru' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/polza-models',
+      title: {
+        en: "Polza.ai model routes",
+        ru: "Модели Polza.ai",
+      },
+      description: {
+        en: "Adds Polza.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. A settings card links to the Polza.ai key page (author referral link, disclosed).",
+        ru: "Подключает шлюз Polza.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа Polza.ai (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/polza-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ["polza", "llm", "models", "openai-compatible", "providers"],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/polza-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/polza-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/genapi-models',
+      title: {
+        en: "GenAPI model routes",
+        ru: "Модели GenAPI",
+      },
+      description: {
+        en: "Adds GenAPI's OpenAI-compatible chat gateway as text, architecture and design sections. A settings card links to the GenAPI key page (author referral link, disclosed).",
+        ru: "Подключает чат-шлюз GenAPI разделами тексты, архитектура и дизайн. В настройках — карточка со ссылкой на страницу ключа GenAPI (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/genapi-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ["genapi", "gen-api", "llm", "models", "openai-compatible", "providers"],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/genapi-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/genapi-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/rugpt-models',
+      title: {
+        en: "ruGPT model routes",
+        ru: "Модели ruGPT",
+      },
+      description: {
+        en: "Adds the ruGPT OpenAI-compatible gateway as text, architecture and design sections. A settings card links to the ruGPT panel (author referral link, disclosed).",
+        ru: "Подключает OpenAI-совместимый шлюз ruGPT разделами тексты, архитектура и дизайн. В настройках — карточка со ссылкой в панель ruGPT (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/rugpt-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ["rugpt", "ru-gpt", "llm", "models", "openai-compatible", "providers"],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/rugpt-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/rugpt-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/chadgpt-models',
+      title: {
+        en: "ChadGPT model routes",
+        ru: "Модели ChadGPT",
+      },
+      description: {
+        en: "Adds ChadGPT's OpenAI-compatible token API as text, architecture and design sections, separate from its chat subscription. A settings card links to the key page (author referral link, disclosed).",
+        ru: "Подключает OpenAI-совместимый токенный API ChadGPT разделами тексты, архитектура и дизайн — отдельно от подписки на чат. В настройках — карточка со ссылкой на страницу ключа (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/chadgpt-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ["chadgpt", "chad", "llm", "models", "openai-compatible", "providers"],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/chadgpt-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/chadgpt-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/bothub-models',
+      title: {
+        en: "BotHub model routes",
+        ru: "Модели BotHub",
+      },
+      description: {
+        en: "Adds BotHub's OpenAI-compatible gateway in four model sections: text, architecture, design and images. A settings card links to the BotHub developer page (author referral link, disclosed).",
+        ru: "Подключает шлюз BotHub четырьмя разделами моделей: тексты, архитектура, дизайн и изображения. В настройках — карточка со ссылкой на страницу для разработчиков BotHub (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/bothub-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ["bothub", "bot-hub", "llm", "models", "openai-compatible", "providers"],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/bothub-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/bothub-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: '@dsh-plugins/provod-models',
+      title: {
+        en: "provod.ai model routes",
+        ru: "Модели provod.ai",
+      },
+      description: {
+        en: "Adds provod.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. A settings card links to the provod.ai key page (author referral link, disclosed).",
+        ru: "Подключает шлюз provod.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа provod.ai (реферальная ссылка автора, с пометкой).",
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/provod-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ["provod", "provod-ai", "llm", "models", "openai-compatible", "providers"],
+        labels: ['needs-api-key', 'russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/provod-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/provod-models' },
           engines: {},
         },
       ],
