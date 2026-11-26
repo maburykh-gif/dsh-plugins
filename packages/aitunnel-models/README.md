@@ -23,6 +23,21 @@ Image and video sections are catalogs only: the chat engine serves text dialogs,
 one of those models in chat produces no answer. Generate images and video with your own script
 or a companion tool.
 
+## Ключ и реферальная ссылка
+
+Ключ создаётся в панели AITunnel: **https://aitunnel.ru/?r=1286**
+
+Это **реферальная ссылка автора плагина**: вам цена та же, автор получает бонус от
+сервиса. Если реферальная ссылка не нужна — нейтральная документация:
+https://aitunnel.ru/docs/keys
+
+Та же ссылка с дисклеймером и подсказкой «если хотите помочь разработчику плагина»
+показана в **Настройки → AITunnel** — отдельным разделом, без автопереходов, попапов
+и таймеров: это обычная ссылка, по которой нужно кликнуть самому.
+
+Ключ при этом вводится на странице «Модели» в карточке провайдера и хранится в профиле
+как `AITUNNEL_API_KEY`; в этом пакете и в файлах конфигурации ключа нет.
+
 ## Configuration
 
 The bundle declares `llm-pi-ai` with `providers`. A bundle layer applies **before** the
