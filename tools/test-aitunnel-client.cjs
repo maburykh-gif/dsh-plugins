@@ -38,7 +38,12 @@ console.log('exports:', Object.keys(mod).sort().join(','));
 console.log('name:', mod.name, '| inject:', JSON.stringify(mod.inject));
 
 let registration;
-const ctx = { slots: { register(options, render) { registration = { options, render }; return () => {}; } } };
+const ctx = {
+  slots: {
+    register(options, render) { registration = { options, render }; return () => {}; },
+    inject(name, register) { register(); return () => {}; }
+  }
+};
 mod.apply(ctx);
 if (!registration) throw new Error('apply() registered nothing');
 console.log('slot:', registration.options.name, '| id:', registration.options.id,

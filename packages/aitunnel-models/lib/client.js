@@ -89,15 +89,26 @@ window.__ModuleLoader__.load({
 
 		/**
 		 * Register the AITunnel settings section.
+		 *
+		 * The slot type is declared by `@deepseek-ai/dsh-client-ui-settings`; the
+		 * registration waits for it through `slots.inject` (same pattern as
+		 * dshmarket). Registering eagerly throws when the slot is not there yet,
+		 * and a throw during client boot blanks the whole window.
+		 *
 		 * @param {object} ctx client plugin context
 		 */
 		function apply(ctx) {
-			ctx.slots.register({
-				name: "settings.section",
-				id: "aitunnel",
-				order: 45,
-				label: () => "AITunnel"
-			}, () => react.createElement(AitunnelSettings));
+			try {
+				ctx.slots.inject("settings.section", () => ctx.slots.register({
+					name: "settings.section",
+					id: "aitunnel",
+					order: 45,
+					label: () => "AITunnel"
+				}, () => react.createElement(AitunnelSettings)));
+			} catch (error) {
+				// A settings card must never take the client down with it.
+				console.error("[aitunnel-models] settings card failed to mount:", error);
+			}
 		}
 
 		exports.AitunnelSettings = AitunnelSettings;
