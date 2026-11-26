@@ -69,7 +69,7 @@ plugins:
 | | dsh-pause 0.1.8 | pause-ru |
 |---|---|---|
 | Язык UI | китайский | русский |
-| Пакет / bundle id | `dsh-pause` | `@dsh-plugins/pause-ru` / `pause-ru` |
+| Пакет / bundle id | `dsh-pause` | `dsh-pause-ru` / `pause-ru` |
 | RPC-канал | `/dsh-pause` | `/pause-ru` |
 | peerDependencies | `^0.2.0-rc.2` | `^0.2.2-rc.1` |
 

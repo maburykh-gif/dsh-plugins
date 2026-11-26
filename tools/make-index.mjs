@@ -64,7 +64,7 @@ const index = {
   },
   plugins: [
     {
-      name: '@dsh-plugins/aitunnel-models',
+      name: 'dsh-aitunnel-models',
       title: {
         en: 'AITunnel model routes',
         ru: 'Модели AITunnel',
@@ -92,7 +92,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/textru-unique',
+      name: 'dsh-textru-unique',
       title: {
         en: 'Text.ru uniqueness',
         ru: 'Проверка уникальности text.ru',
@@ -120,7 +120,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/pause-ru',
+      name: 'dsh-pause-ru',
       title: {
         en: 'Pause gate, Russian UI',
         ru: 'Пауза с русским интерфейсом',
@@ -148,7 +148,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/polza-models',
+      name: 'dsh-polza-models',
       title: {
         en: "Polza.ai model routes",
         ru: "Модели Polza.ai",
@@ -176,7 +176,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/genapi-models',
+      name: 'dsh-genapi-models',
       title: {
         en: "GenAPI model routes",
         ru: "Модели GenAPI",
@@ -204,7 +204,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/rugpt-models',
+      name: 'dsh-rugpt-models',
       title: {
         en: "ruGPT model routes",
         ru: "Модели ruGPT",
@@ -232,7 +232,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/chadgpt-models',
+      name: 'dsh-chadgpt-models',
       title: {
         en: "ChadGPT model routes",
         ru: "Модели ChadGPT",
@@ -260,7 +260,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/bothub-models',
+      name: 'dsh-bothub-models',
       title: {
         en: "BotHub model routes",
         ru: "Модели BotHub",
@@ -288,7 +288,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/provod-models',
+      name: 'dsh-provod-models',
       title: {
         en: "provod.ai model routes",
         ru: "Модели provod.ai",
@@ -316,7 +316,7 @@ const index = {
       ],
     },
     {
-      name: '@dsh-plugins/gptunnel-models',
+      name: 'dsh-gptunnel-models',
       title: {
         en: "GPTunnel model routes",
         ru: "Модели GPTunnel",

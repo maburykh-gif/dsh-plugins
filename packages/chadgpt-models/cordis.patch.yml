@@ -128,4 +128,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: chadgpt-models
-      name: '@dsh-plugins/chadgpt-models'
+      name: 'dsh-chadgpt-models'

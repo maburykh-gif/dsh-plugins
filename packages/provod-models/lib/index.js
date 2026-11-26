@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/provod-models — host half.
+ * dsh-provod-models — host half.
  *
  * The bundle patch in `cordis.patch.yml` declares the provod.ai routes on the
  * shared `llm-pi-ai` plugin; this module exists so the bundle has a plugin row

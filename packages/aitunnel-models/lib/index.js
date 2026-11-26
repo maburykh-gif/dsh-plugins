@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/aitunnel-models — host half.
+ * dsh-aitunnel-models — host half.
  *
  * The bundle patch in `cordis.patch.yml` declares the AITunnel routes on
  * `llm-pi-ai`; this module only exists so the bundle has a plugin row that can

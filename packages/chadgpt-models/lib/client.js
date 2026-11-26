@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/chadgpt-models — browser half.
+ * dsh-chadgpt-models — browser half.
  *
  * A Settings → ChadGPT card with three jobs:
  *   1. the ChadGPT key page link, the author's referral link (disclosed) and docs;
@@ -12,7 +12,7 @@
  * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/chadgpt-models",
+	id: "dsh-chadgpt-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

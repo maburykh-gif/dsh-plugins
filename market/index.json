@@ -59,7 +59,7 @@
   },
   "plugins": [
     {
-      "name": "@dsh-plugins/aitunnel-models",
+      "name": "dsh-aitunnel-models",
       "title": {
         "en": "AITunnel model routes",
         "ru": "Модели AITunnel"
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/textru-unique",
+      "name": "dsh-textru-unique",
       "title": {
         "en": "Text.ru uniqueness",
         "ru": "Проверка уникальности text.ru"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/pause-ru",
+      "name": "dsh-pause-ru",
       "title": {
         "en": "Pause gate, Russian UI",
         "ru": "Пауза с русским интерфейсом"
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/polza-models",
+      "name": "dsh-polza-models",
       "title": {
         "en": "Polza.ai model routes",
         "ru": "Модели Polza.ai"
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/genapi-models",
+      "name": "dsh-genapi-models",
       "title": {
         "en": "GenAPI model routes",
         "ru": "Модели GenAPI"
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/rugpt-models",
+      "name": "dsh-rugpt-models",
       "title": {
         "en": "ruGPT model routes",
         "ru": "Модели ruGPT"
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/chadgpt-models",
+      "name": "dsh-chadgpt-models",
       "title": {
         "en": "ChadGPT model routes",
         "ru": "Модели ChadGPT"
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/bothub-models",
+      "name": "dsh-bothub-models",
       "title": {
         "en": "BotHub model routes",
         "ru": "Модели BotHub"
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/provod-models",
+      "name": "dsh-provod-models",
       "title": {
         "en": "provod.ai model routes",
         "ru": "Модели provod.ai"
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "name": "@dsh-plugins/gptunnel-models",
+      "name": "dsh-gptunnel-models",
       "title": {
         "en": "GPTunnel model routes",
         "ru": "Модели GPTunnel"

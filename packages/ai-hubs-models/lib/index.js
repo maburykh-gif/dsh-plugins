@@ -6,7 +6,7 @@
  * section goes into the `ai-hubs-custom` adapter row in the profile patch; its
  * shortcode is added through the `extra` config, one `tag=provider/model` per line.
  *
- * @module @dsh-plugins/ai-hubs-models
+ * @module dsh-ai-hubs-models
  */
 import z from '@deepseek-ai/schemastery'
 

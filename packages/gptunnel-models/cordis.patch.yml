@@ -170,4 +170,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: gptunnel-models
-      name: '@dsh-plugins/gptunnel-models'
+      name: 'dsh-gptunnel-models'

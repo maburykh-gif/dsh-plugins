@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/pause-ru",
+	id: "dsh-pause-ru",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
 * вешает capture-phase keydown на document для своей карточки composer
 * и перехватывает голый Enter раньше Lexical.
 *
-* @module @dsh-plugins/pause-ru/client
+* @module dsh-pause-ru/client
 */
 		const DOUBLE_ENTER_MS = 600;
 		async function fetchStatus(rpc, sessionId) {
@@ -433,7 +433,7 @@ window.__ModuleLoader__.load({
 			const conversation = ctx.conversation;
 			ctx.slots.inject("conversation.input.right", () => ctx.slots.register({
 				name: "conversation.input.right",
-				id: "@dsh-plugins/pause-ru",
+				id: "dsh-pause-ru",
 				order: 30,
 				inject: () => ({
 					rpc: connection.rpc,

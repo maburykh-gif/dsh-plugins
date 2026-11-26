@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/polza-models — host half.
+ * dsh-polza-models — host half.
  *
  * The bundle patch in `cordis.patch.yml` declares the Polza.ai routes on the
  * shared `llm-pi-ai` plugin; this module exists so the bundle has a plugin row

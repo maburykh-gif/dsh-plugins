@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/genapi-models — browser half.
+ * dsh-genapi-models — browser half.
  *
  * A Settings → GenAPI card with three jobs:
  *   1. the GenAPI key page link, the author's referral link (disclosed) and docs;
@@ -12,7 +12,7 @@
  * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/genapi-models",
+	id: "dsh-genapi-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

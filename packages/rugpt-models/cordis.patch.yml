@@ -118,4 +118,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: rugpt-models
-      name: '@dsh-plugins/rugpt-models'
+      name: 'dsh-rugpt-models'

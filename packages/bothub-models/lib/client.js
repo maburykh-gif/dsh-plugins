@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/bothub-models — browser half.
+ * dsh-bothub-models — browser half.
  *
  * A Settings → BotHub card with three jobs:
  *   1. the BotHub key page link, the author's referral link (disclosed) and docs;
@@ -12,7 +12,7 @@
  * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/bothub-models",
+	id: "dsh-bothub-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

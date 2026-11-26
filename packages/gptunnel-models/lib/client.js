@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/gptunnel-models — browser half.
+ * dsh-gptunnel-models — browser half.
  *
  * A Settings → GPTunnel card with three jobs:
  *   1. the GPTunnel key page link, the author's referral link (disclosed) and docs;
@@ -12,7 +12,7 @@
  * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/gptunnel-models",
+	id: "dsh-gptunnel-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

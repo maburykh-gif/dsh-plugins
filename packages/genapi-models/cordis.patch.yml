@@ -165,4 +165,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: genapi-models
-      name: '@dsh-plugins/genapi-models'
+      name: 'dsh-genapi-models'

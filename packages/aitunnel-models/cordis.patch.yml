@@ -139,4 +139,4 @@
 # без этой строки пакет остаётся чисто декларативным бандлом.
 - insert:
     - id: aitunnel-models
-      name: '@dsh-plugins/aitunnel-models'
+      name: 'dsh-aitunnel-models'

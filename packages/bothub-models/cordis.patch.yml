@@ -158,4 +158,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: bothub-models
-      name: '@dsh-plugins/bothub-models'
+      name: 'dsh-bothub-models'

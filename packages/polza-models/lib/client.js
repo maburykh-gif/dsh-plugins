@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/polza-models — browser half.
+ * dsh-polza-models — browser half.
  *
  * A Settings → Polza.ai card with three jobs:
  *   1. the Polza.ai key page link, the author's referral link (disclosed) and docs;
@@ -12,7 +12,7 @@
  * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/polza-models",
+	id: "dsh-polza-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

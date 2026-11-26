@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/rugpt-models — host half.
+ * dsh-rugpt-models — host half.
  *
  * The bundle patch in `cordis.patch.yml` declares the ruGPT routes on the
  * shared `llm-pi-ai` plugin; this module exists so the bundle has a plugin row

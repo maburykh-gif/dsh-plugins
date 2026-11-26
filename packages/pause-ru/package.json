@@ -1,5 +1,5 @@
 {
-  "name": "@dsh-plugins/pause-ru",
+  "name": "dsh-pause-ru",
   "version": "0.1.8-ru.1",
   "type": "module",
   "main": "lib/index.js",

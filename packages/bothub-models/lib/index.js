@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/bothub-models — host half.
+ * dsh-bothub-models — host half.
  *
  * The bundle patch in `cordis.patch.yml` declares the BotHub routes on the
  * shared `llm-pi-ai` plugin; this module exists so the bundle has a plugin row

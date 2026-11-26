@@ -155,4 +155,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: provod-models
-      name: '@dsh-plugins/provod-models'
+      name: 'dsh-provod-models'

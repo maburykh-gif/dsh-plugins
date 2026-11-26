@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/aitunnel-models — browser half.
+ * dsh-aitunnel-models — browser half.
  *
  * Adds one section to Settings → AITunnel: the key page link, the author's
  * referral link with a plain disclosure, a neutral documentation link and a
@@ -7,7 +7,7 @@
  * the section is static markup and a normal anchor.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/aitunnel-models",
+	id: "dsh-aitunnel-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

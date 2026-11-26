@@ -1,5 +1,5 @@
 {
-  "name": "@dsh-plugins/polza-models",
+  "name": "dsh-polza-models",
   "version": "1.1.0",
   "description": "Polza.ai model routes for DeepSeek Harness: an OpenAI-compatible gateway in 5 sections, editable shortcodes, user-defined custom sections, plus a settings card with the Polza.ai key page (author referral link, disclosed)",
   "type": "module",

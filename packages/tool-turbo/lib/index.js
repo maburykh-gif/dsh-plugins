@@ -19,7 +19,7 @@
  * ответ) или завершается turn, возвращаем исходный выбор пользователя.
  * Смена только reasoningEffort не порождает уведомление о смене модели.
  *
- * @module @dsh-plugins/tool-turbo
+ * @module dsh-tool-turbo
  */
 import z from '@deepseek-ai/schemastery'
 import { decideTarget, pickEffort, strengthOf, toolCallsOf, trimWindow } from './effort-policy.js'

@@ -1105,4 +1105,4 @@
       config:
         providers: {}
     - id: ai-hubs-models
-      name: '@dsh-plugins/ai-hubs-models'
+      name: 'dsh-ai-hubs-models'

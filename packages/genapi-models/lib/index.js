@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/genapi-models — host half.
+ * dsh-genapi-models — host half.
  *
  * The bundle patch in `cordis.patch.yml` declares the GenAPI routes on the
  * shared `llm-pi-ai` plugin; this module exists so the bundle has a plugin row

@@ -4,7 +4,7 @@
  * timers, no auto-open, no requests.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/ai-hubs-models",
+	id: "dsh-ai-hubs-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;

@@ -1,5 +1,5 @@
 {
-  "name": "@dsh-plugins/ai-hubs-models",
+  "name": "dsh-ai-hubs-models",
   "version": "1.0.0",
   "description": "Seven AI API hubs for DeepSeek Harness: Polza, GenAPI, ChadGPT, BotHub, provod.ai, GPTunnel and ruGPT as model-picker sections, with a settings card (key + referral links) and slash-command shortcodes",
   "type": "module",

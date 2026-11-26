@@ -165,4 +165,4 @@
 # чисто декларативным бандлом.
 - insert:
     - id: polza-models
-      name: '@dsh-plugins/polza-models'
+      name: 'dsh-polza-models'

@@ -1,5 +1,5 @@
 /**
- * @dsh-plugins/provod-models — browser half.
+ * dsh-provod-models — browser half.
  *
  * A Settings → provod.ai card with three jobs:
  *   1. the provod.ai key page link, the author's referral link (disclosed) and docs;
@@ -12,7 +12,7 @@
  * only writes happen after an explicit button click.
  */
 window.__ModuleLoader__.load({
-	id: "@dsh-plugins/provod-models",
+	id: "dsh-provod-models",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
