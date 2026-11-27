@@ -1,9 +1,9 @@
-#!/usr/bin/env node
-// make-index.mjs — собирает market/index.json (формат 1) для четырёх плагинов.
+﻿#!/usr/bin/env node
+// make-index.mjs вЂ” СЃРѕР±РёСЂР°РµС‚ market/index.json (С„РѕСЂРјР°С‚ 1) РґР»СЏ С‡РµС‚С‹СЂС‘С… РїР»Р°РіРёРЅРѕРІ.
 //
 //   node tools/make-index.mjs --repo https://gitlab.com/group/repo --commit <40-hex>
 //
-// Без --commit берёт HEAD текущего репозитория, без --repo оставляет плейсхолдер.
+// Р‘РµР· --commit Р±РµСЂС‘С‚ HEAD С‚РµРєСѓС‰РµРіРѕ СЂРµРїРѕР·РёС‚РѕСЂРёСЏ, Р±РµР· --repo РѕСЃС‚Р°РІР»СЏРµС‚ РїР»РµР№СЃС…РѕР»РґРµСЂ.
 
 import { execFileSync } from 'node:child_process'
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
@@ -27,12 +27,12 @@ if (!commit) {
   try {
     commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
   } catch {
-    console.error('Не удалось прочитать HEAD: укажите --commit вручную.')
+    console.error('РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ HEAD: СѓРєР°Р¶РёС‚Рµ --commit РІСЂСѓС‡РЅСѓСЋ.')
     process.exit(1)
   }
 }
 if (!/^[0-9a-f]{40}$/.test(commit)) {
-  console.error(`Коммит должен быть 40 hex-символов, получено: ${commit}`)
+  console.error(`РљРѕРјРјРёС‚ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ 40 hex-СЃРёРјРІРѕР»РѕРІ, РїРѕР»СѓС‡РµРЅРѕ: ${commit}`)
   process.exit(1)
 }
 
@@ -42,24 +42,24 @@ const index = {
   format: 1,
   title: {
     en: 'DSH plugins: AI hubs, text.ru, RU PII guard and Russian pause',
-    ru: 'Плагины DSH: AI-хабы, text.ru, защита ПДн и пауза',
+    ru: 'РџР»Р°РіРёРЅС‹ DSH: AI-С…Р°Р±С‹, text.ru, Р·Р°С‰РёС‚Р° РџР”РЅ Рё РїР°СѓР·Р°',
   },
   description: {
     en: 'Bundles for DeepSeek Harness: model routes for eight AI hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), text.ru uniqueness checks, a reversible Russian PII and secrets masking gateway, and a Russian-language pause gate for the composer.',
-    ru: 'Бандлы для DeepSeek Harness: маршруты моделей для восьми AI-хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), проверка уникальности через text.ru, обратимое маскирование ПДн РФ и секретов и русская пауза во время ответа агента.',
+    ru: 'Р‘Р°РЅРґР»С‹ РґР»СЏ DeepSeek Harness: РјР°СЂС€СЂСѓС‚С‹ РјРѕРґРµР»РµР№ РґР»СЏ РІРѕСЃСЊРјРё AI-С…Р°Р±РѕРІ (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel), РїСЂРѕРІРµСЂРєР° СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚Рё С‡РµСЂРµР· text.ru, РѕР±СЂР°С‚РёРјРѕРµ РјР°СЃРєРёСЂРѕРІР°РЅРёРµ РџР”РЅ Р Р¤ Рё СЃРµРєСЂРµС‚РѕРІ Рё СЂСѓСЃСЃРєР°СЏ РїР°СѓР·Р° РІРѕ РІСЂРµРјСЏ РѕС‚РІРµС‚Р° Р°РіРµРЅС‚Р°.',
   },
   metadata: {
     categories: {
-      ai: { title: { en: 'AI and models', ru: 'ИИ и модели' } },
-      seo: { title: { en: 'SEO and content', ru: 'SEO и контент' } },
-      ui: { title: { en: 'Interface and usability', ru: 'Интерфейс и удобство' } },
-      performance: { title: { en: 'Performance', ru: 'Производительность' } },
-      security: { title: { en: 'Security and privacy', ru: 'Безопасность и приватность' } },
-      knowledge: { title: { en: 'Memory and knowledge', ru: 'Память и знания' } },
+      ai: { title: { en: 'AI and models', ru: 'РР Рё РјРѕРґРµР»Рё' } },
+      seo: { title: { en: 'SEO and content', ru: 'SEO Рё РєРѕРЅС‚РµРЅС‚' } },
+      ui: { title: { en: 'Interface and usability', ru: 'РРЅС‚РµСЂС„РµР№СЃ Рё СѓРґРѕР±СЃС‚РІРѕ' } },
+      performance: { title: { en: 'Performance', ru: 'РџСЂРѕРёР·РІРѕРґРёС‚РµР»СЊРЅРѕСЃС‚СЊ' } },
+      security: { title: { en: 'Security and privacy', ru: 'Р‘РµР·РѕРїР°СЃРЅРѕСЃС‚СЊ Рё РїСЂРёРІР°С‚РЅРѕСЃС‚СЊ' } },
+      knowledge: { title: { en: 'Memory and knowledge', ru: 'РџР°РјСЏС‚СЊ Рё Р·РЅР°РЅРёСЏ' } },
     },
     labels: {
-      'needs-api-key': { title: { en: 'Needs an API key', ru: 'Нужен ключ API' } },
-      russian: { title: { en: 'Russian-language', ru: 'Для русского языка' } },
+      'needs-api-key': { title: { en: 'Needs an API key', ru: 'РќСѓР¶РµРЅ РєР»СЋС‡ API' } },
+      russian: { title: { en: 'Russian-language', ru: 'Р”Р»СЏ СЂСѓСЃСЃРєРѕРіРѕ СЏР·С‹РєР°' } },
     },
     sortKeys: {},
   },
@@ -68,11 +68,11 @@ const index = {
       name: 'dsh-aitunnel-models',
       title: {
         en: 'AITunnel model routes',
-        ru: 'Модели AITunnel',
+        ru: 'РњРѕРґРµР»Рё AITunnel',
       },
       description: {
         en: "Adds AITunnel's OpenAI-compatible gateway as five model sections: text, architecture, design, images and video. A settings card links to the AITunnel key page (author referral link, disclosed).",
-        ru: 'Подключает шлюз AITunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа AITunnel (реферальная ссылка автора, с пометкой).',
+        ru: 'РџРѕРґРєР»СЋС‡Р°РµС‚ С€Р»СЋР· AITunnel РїСЏС‚СЊСЋ СЂР°Р·РґРµР»Р°РјРё РјРѕРґРµР»РµР№: С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР°, РґРёР·Р°Р№РЅ, РёР·РѕР±СЂР°Р¶РµРЅРёСЏ Рё РІРёРґРµРѕ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РєР»СЋС‡Р° AITunnel (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).',
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -96,11 +96,11 @@ const index = {
       name: 'dsh-textru-unique',
       title: {
         en: 'Text.ru uniqueness',
-        ru: 'Проверка уникальности text.ru',
+        ru: 'РџСЂРѕРІРµСЂРєР° СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚Рё text.ru',
       },
       description: {
         en: 'Checks text uniqueness through the text.ru API and returns the score, matching sources and the fragments that need a rewrite.',
-        ru: 'Проверяет уникальность через API text.ru и возвращает процент, источники и фрагменты, которые нужно переписать.',
+        ru: 'РџСЂРѕРІРµСЂСЏРµС‚ СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚СЊ С‡РµСЂРµР· API text.ru Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РїСЂРѕС†РµРЅС‚, РёСЃС‚РѕС‡РЅРёРєРё Рё С„СЂР°РіРјРµРЅС‚С‹, РєРѕС‚РѕСЂС‹Рµ РЅСѓР¶РЅРѕ РїРµСЂРµРїРёСЃР°С‚СЊ.',
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -124,11 +124,11 @@ const index = {
       name: 'dsh-pause-ru',
       title: {
         en: 'Pause gate, Russian UI',
-        ru: 'Пауза с русским интерфейсом',
+        ru: 'РџР°СѓР·Р° СЃ СЂСѓСЃСЃРєРёРј РёРЅС‚РµСЂС„РµР№СЃРѕРј',
       },
       description: {
         en: 'Pauses the agent before the next model request so you can type a steering note or just press Enter; all labels and errors are in Russian. Fork of dsh-pause (MIT).',
-        ru: 'Останавливает агента перед следующим запросом к модели, чтобы можно было дописать реплику или просто нажать Enter; все надписи и ошибки по-русски. Форк dsh-pause (MIT).',
+        ru: 'РћСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ Р°РіРµРЅС‚Р° РїРµСЂРµРґ СЃР»РµРґСѓСЋС‰РёРј Р·Р°РїСЂРѕСЃРѕРј Рє РјРѕРґРµР»Рё, С‡С‚РѕР±С‹ РјРѕР¶РЅРѕ Р±С‹Р»Рѕ РґРѕРїРёСЃР°С‚СЊ СЂРµРїР»РёРєСѓ РёР»Рё РїСЂРѕСЃС‚Рѕ РЅР°Р¶Р°С‚СЊ Enter; РІСЃРµ РЅР°РґРїРёСЃРё Рё РѕС€РёР±РєРё РїРѕ-СЂСѓСЃСЃРєРё. Р¤РѕСЂРє dsh-pause (MIT).',
       },
       author: 'maburykh-gif (fork of better-er/dsh-pause)',
       homepage: repo,
@@ -152,11 +152,11 @@ const index = {
       name: 'dsh-polza-models',
       title: {
         en: "Polza.ai model routes",
-        ru: "Модели Polza.ai",
+        ru: "РњРѕРґРµР»Рё Polza.ai",
       },
       description: {
         en: "Adds Polza.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. Editable section shortcodes and a builder for user-defined sections. A settings card links to the Polza.ai key page (author referral link, disclosed).",
-        ru: "Подключает шлюз Polza.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа Polza.ai (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ С€Р»СЋР· Polza.ai РїСЏС‚СЊСЋ СЂР°Р·РґРµР»Р°РјРё РјРѕРґРµР»РµР№: С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР°, РґРёР·Р°Р№РЅ, РёР·РѕР±СЂР°Р¶РµРЅРёСЏ Рё РІРёРґРµРѕ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РєР»СЋС‡Р° Polza.ai (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -180,11 +180,11 @@ const index = {
       name: 'dsh-genapi-models',
       title: {
         en: "GenAPI model routes",
-        ru: "Модели GenAPI",
+        ru: "РњРѕРґРµР»Рё GenAPI",
       },
       description: {
         en: "Adds GenAPI's OpenAI-compatible chat gateway as text, architecture and design sections. Editable section shortcodes and a builder for user-defined sections. A settings card links to the GenAPI key page (author referral link, disclosed).",
-        ru: "Подключает чат-шлюз GenAPI разделами тексты, архитектура и дизайн. В настройках — карточка со ссылкой на страницу ключа GenAPI (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ С‡Р°С‚-С€Р»СЋР· GenAPI СЂР°Р·РґРµР»Р°РјРё С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР° Рё РґРёР·Р°Р№РЅ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РєР»СЋС‡Р° GenAPI (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -208,11 +208,11 @@ const index = {
       name: 'dsh-rugpt-models',
       title: {
         en: "ruGPT model routes",
-        ru: "Модели ruGPT",
+        ru: "РњРѕРґРµР»Рё ruGPT",
       },
       description: {
         en: "Adds the ruGPT OpenAI-compatible gateway as text, architecture and design sections. Editable section shortcodes and a builder for user-defined sections. A settings card links to the ruGPT panel (author referral link, disclosed).",
-        ru: "Подключает OpenAI-совместимый шлюз ruGPT разделами тексты, архитектура и дизайн. В настройках — карточка со ссылкой в панель ruGPT (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ OpenAI-СЃРѕРІРјРµСЃС‚РёРјС‹Р№ С€Р»СЋР· ruGPT СЂР°Р·РґРµР»Р°РјРё С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР° Рё РґРёР·Р°Р№РЅ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РІ РїР°РЅРµР»СЊ ruGPT (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -236,11 +236,11 @@ const index = {
       name: 'dsh-chadgpt-models',
       title: {
         en: "ChadGPT model routes",
-        ru: "Модели ChadGPT",
+        ru: "РњРѕРґРµР»Рё ChadGPT",
       },
       description: {
         en: "Adds ChadGPT's OpenAI-compatible token API as text, architecture and design sections, separate from its chat subscription. Editable section shortcodes and a builder for user-defined sections. A settings card links to the key page (author referral link, disclosed).",
-        ru: "Подключает OpenAI-совместимый токенный API ChadGPT разделами тексты, архитектура и дизайн — отдельно от подписки на чат. В настройках — карточка со ссылкой на страницу ключа (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ OpenAI-СЃРѕРІРјРµСЃС‚РёРјС‹Р№ С‚РѕРєРµРЅРЅС‹Р№ API ChadGPT СЂР°Р·РґРµР»Р°РјРё С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР° Рё РґРёР·Р°Р№РЅ вЂ” РѕС‚РґРµР»СЊРЅРѕ РѕС‚ РїРѕРґРїРёСЃРєРё РЅР° С‡Р°С‚. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РєР»СЋС‡Р° (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -264,11 +264,11 @@ const index = {
       name: 'dsh-bothub-models',
       title: {
         en: "BotHub model routes",
-        ru: "Модели BotHub",
+        ru: "РњРѕРґРµР»Рё BotHub",
       },
       description: {
         en: "Adds BotHub's OpenAI-compatible gateway in four model sections: text, architecture, design and images. Editable section shortcodes and a builder for user-defined sections. A settings card links to the BotHub developer page (author referral link, disclosed).",
-        ru: "Подключает шлюз BotHub четырьмя разделами моделей: тексты, архитектура, дизайн и изображения. В настройках — карточка со ссылкой на страницу для разработчиков BotHub (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ С€Р»СЋР· BotHub С‡РµС‚С‹СЂСЊРјСЏ СЂР°Р·РґРµР»Р°РјРё РјРѕРґРµР»РµР№: С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР°, РґРёР·Р°Р№РЅ Рё РёР·РѕР±СЂР°Р¶РµРЅРёСЏ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РґР»СЏ СЂР°Р·СЂР°Р±РѕС‚С‡РёРєРѕРІ BotHub (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -292,11 +292,11 @@ const index = {
       name: 'dsh-provod-models',
       title: {
         en: "provod.ai model routes",
-        ru: "Модели provod.ai",
+        ru: "РњРѕРґРµР»Рё provod.ai",
       },
       description: {
         en: "Adds provod.ai's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. Editable section shortcodes and a builder for user-defined sections. A settings card links to the provod.ai key page (author referral link, disclosed).",
-        ru: "Подключает шлюз provod.ai пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. В настройках — карточка со ссылкой на страницу ключа provod.ai (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ С€Р»СЋР· provod.ai РїСЏС‚СЊСЋ СЂР°Р·РґРµР»Р°РјРё РјРѕРґРµР»РµР№: С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР°, РґРёР·Р°Р№РЅ, РёР·РѕР±СЂР°Р¶РµРЅРёСЏ Рё РІРёРґРµРѕ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РєР»СЋС‡Р° provod.ai (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -320,11 +320,11 @@ const index = {
       name: 'dsh-gptunnel-models',
       title: {
         en: "GPTunnel model routes",
-        ru: "Модели GPTunnel",
+        ru: "РњРѕРґРµР»Рё GPTunnel",
       },
       description: {
         en: "Adds GPTunnel's OpenAI-compatible gateway in five model sections: text, architecture, design, images and video. Editable section shortcodes and a builder for user-defined sections. A settings card links to the GPTunnel key page (author referral link, disclosed).",
-        ru: "Подключает шлюз GPTunnel пятью разделами моделей: тексты, архитектура, дизайн, изображения и видео. Шорткоды разделов и конструктор своих разделов. В настройках — карточка со ссылкой на страницу ключа GPTunnel (реферальная ссылка автора, с пометкой).",
+        ru: "РџРѕРґРєР»СЋС‡Р°РµС‚ С€Р»СЋР· GPTunnel РїСЏС‚СЊСЋ СЂР°Р·РґРµР»Р°РјРё РјРѕРґРµР»РµР№: С‚РµРєСЃС‚С‹, Р°СЂС…РёС‚РµРєС‚СѓСЂР°, РґРёР·Р°Р№РЅ, РёР·РѕР±СЂР°Р¶РµРЅРёСЏ Рё РІРёРґРµРѕ. РЁРѕСЂС‚РєРѕРґС‹ СЂР°Р·РґРµР»РѕРІ Рё РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃРІРѕРёС… СЂР°Р·РґРµР»РѕРІ. Р’ РЅР°СЃС‚СЂРѕР№РєР°С… вЂ” РєР°СЂС‚РѕС‡РєР° СЃРѕ СЃСЃС‹Р»РєРѕР№ РЅР° СЃС‚СЂР°РЅРёС†Сѓ РєР»СЋС‡Р° GPTunnel (СЂРµС„РµСЂР°Р»СЊРЅР°СЏ СЃСЃС‹Р»РєР° Р°РІС‚РѕСЂР°, СЃ РїРѕРјРµС‚РєРѕР№).",
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -348,11 +348,11 @@ const index = {
       name: 'dsh-ru-pii-guard',
       title: {
         en: 'RU PII guard: reversible masking',
-        ru: 'Защита ПДн: обратимое маскирование',
+        ru: 'Р—Р°С‰РёС‚Р° РџР”РЅ: РѕР±СЂР°С‚РёРјРѕРµ РјР°СЃРєРёСЂРѕРІР°РЅРёРµ',
       },
       description: {
         en: 'Masks Russian personal data (SNILS, INN, OGRN/OGRNIP, KPP, BIK, account, passport, OMS, cards, +7 phones, emails, addresses, names) and secrets (API keys, JWT, PEM, passwords) in model requests at the transport layer, and restores the originals in the response: the provider sees placeholders while the agent, tools and session log keep real values. Fail-closed, an audit journal without originals, enforce/audit/off modes, per-category switches and a dictionary.',
-        ru: 'Маскирует ПДн РФ (СНИЛС, ИНН, ОГРН/ОГРНИП, КПП, БИК, р/с, паспорт, ОМС, карты, телефоны +7, email, адреса, ФИО) и секреты (API-ключи, JWT, PEM, пароли) в запросах к модели на уровне транспорта и восстанавливает оригиналы в ответе: провайдер видит плейсхолдеры, а агент, инструменты и журнал сессии — настоящие значения. Fail-closed, аудит без оригиналов, режимы enforce/audit/off, переключатели категорий и свой словарь.',
+        ru: 'РњР°СЃРєРёСЂСѓРµС‚ РџР”РЅ Р Р¤ (РЎРќРР›РЎ, РРќРќ, РћР“Р Рќ/РћР“Р РќРРџ, РљРџРџ, Р‘РРљ, СЂ/СЃ, РїР°СЃРїРѕСЂС‚, РћРњРЎ, РєР°СЂС‚С‹, С‚РµР»РµС„РѕРЅС‹ +7, email, Р°РґСЂРµСЃР°, Р¤РРћ) Рё СЃРµРєСЂРµС‚С‹ (API-РєР»СЋС‡Рё, JWT, PEM, РїР°СЂРѕР»Рё) РІ Р·Р°РїСЂРѕСЃР°С… Рє РјРѕРґРµР»Рё РЅР° СѓСЂРѕРІРЅРµ С‚СЂР°РЅСЃРїРѕСЂС‚Р° Рё РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РѕСЂРёРіРёРЅР°Р»С‹ РІ РѕС‚РІРµС‚Рµ: РїСЂРѕРІР°Р№РґРµСЂ РІРёРґРёС‚ РїР»РµР№СЃС…РѕР»РґРµСЂС‹, Р° Р°РіРµРЅС‚, РёРЅСЃС‚СЂСѓРјРµРЅС‚С‹ Рё Р¶СѓСЂРЅР°Р» СЃРµСЃСЃРёРё вЂ” РЅР°СЃС‚РѕСЏС‰РёРµ Р·РЅР°С‡РµРЅРёСЏ. Fail-closed, Р°СѓРґРёС‚ Р±РµР· РѕСЂРёРіРёРЅР°Р»РѕРІ, СЂРµР¶РёРјС‹ enforce/audit/off, РїРµСЂРµРєР»СЋС‡Р°С‚РµР»Рё РєР°С‚РµРіРѕСЂРёР№ Рё СЃРІРѕР№ СЃР»РѕРІР°СЂСЊ.',
       },
       author: 'DSH Plugins contributors',
       homepage: repo,
@@ -376,11 +376,11 @@ const index = {
       name: 'dsh-obsidian-memory',
       title: {
         en: 'Obsidian memory',
-        ru: 'Память Obsidian',
+        ru: 'РџР°РјСЏС‚СЊ Obsidian',
       },
       description: {
         en: 'Retrieves the few vault notes that matter for each turn and injects them inside a hard character budget (default 3 notes / 1800 characters), with a multilingual index (Cyrillic, Latin, CJK), two-stage rerank, per-turn routing and session dedupe; also archives sessions back into the vault. Fork of @dingpenghui/dsh-obsidian-sync (MIT) with a rewritten retrieval layer: the upstream tokenizer indexed only ASCII and CJK, so a Russian vault silently returned nothing.',
-        ru: 'Достаёт из хранилища те несколько заметок, которые нужны в этом ходе, и вставляет их в жёстком бюджете символов (по умолчанию 3 заметки / 1800 символов): многоязычный индекс (кириллица, латиница, CJK), двухступенчатый реранк, роутинг по типу хода и дедуп по сессии; плюс архивация сессий обратно в хранилище. Форк @dingpenghui/dsh-obsidian-sync (MIT) с переписанным слоем поиска: в апстриме токенайзер индексировал только ASCII и CJK, поэтому русское хранилище не находило ничего.',
+        ru: 'Р”РѕСЃС‚Р°С‘С‚ РёР· С…СЂР°РЅРёР»РёС‰Р° С‚Рµ РЅРµСЃРєРѕР»СЊРєРѕ Р·Р°РјРµС‚РѕРє, РєРѕС‚РѕСЂС‹Рµ РЅСѓР¶РЅС‹ РІ СЌС‚РѕРј С…РѕРґРµ, Рё РІСЃС‚Р°РІР»СЏРµС‚ РёС… РІ Р¶С‘СЃС‚РєРѕРј Р±СЋРґР¶РµС‚Рµ СЃРёРјРІРѕР»РѕРІ (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ 3 Р·Р°РјРµС‚РєРё / 1800 СЃРёРјРІРѕР»РѕРІ): РјРЅРѕРіРѕСЏР·С‹С‡РЅС‹Р№ РёРЅРґРµРєСЃ (РєРёСЂРёР»Р»РёС†Р°, Р»Р°С‚РёРЅРёС†Р°, CJK), РґРІСѓС…СЃС‚СѓРїРµРЅС‡Р°С‚С‹Р№ СЂРµСЂР°РЅРє, СЂРѕСѓС‚РёРЅРі РїРѕ С‚РёРїСѓ С…РѕРґР° Рё РґРµРґСѓРї РїРѕ СЃРµСЃСЃРёРё; РїР»СЋСЃ Р°СЂС…РёРІР°С†РёСЏ СЃРµСЃСЃРёР№ РѕР±СЂР°С‚РЅРѕ РІ С…СЂР°РЅРёР»РёС‰Рµ. Р¤РѕСЂРє @dingpenghui/dsh-obsidian-sync (MIT) СЃ РїРµСЂРµРїРёСЃР°РЅРЅС‹Рј СЃР»РѕРµРј РїРѕРёСЃРєР°: РІ Р°РїСЃС‚СЂРёРјРµ С‚РѕРєРµРЅР°Р№Р·РµСЂ РёРЅРґРµРєСЃРёСЂРѕРІР°Р» С‚РѕР»СЊРєРѕ ASCII Рё CJK, РїРѕСЌС‚РѕРјСѓ СЂСѓСЃСЃРєРѕРµ С…СЂР°РЅРёР»РёС‰Рµ РЅРµ РЅР°С…РѕРґРёР»Рѕ РЅРёС‡РµРіРѕ.',
       },
       author: 'dsh-obsidian-memory contributors',
       homepage: repo,
@@ -409,3 +409,4 @@ writeFileSync(out, `${JSON.stringify(index, null, 2)}\n`, 'utf8')
 console.log(`index: ${out}`)
 console.log(`repo:  ${repo}`)
 console.log(`commit:${commit}`)
+

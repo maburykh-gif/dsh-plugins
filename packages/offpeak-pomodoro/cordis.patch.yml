@@ -1,0 +1,10 @@
+# dsh-offpeak-pomodoro: bundle-патч, вставляющий плагин в профиль.
+# Хостовая половина считает тарифы DeepSeek, ведёт Pomodoro и придерживает
+# шаги агента на agent/pre-step; браузерная рисует крупную карточку в слоте
+# conversation.composer.dock рядом с полем ввода.
+
+- insert:
+    - id: offpeak-pomodoro
+      name: 'dsh-offpeak-pomodoro'
+      config:
+        guardOnStart: false

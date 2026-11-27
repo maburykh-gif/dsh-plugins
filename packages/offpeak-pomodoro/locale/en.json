@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek off-peak clock and Pomodoro",
+    "description": "Shows whether DeepSeek off-peak prices are active right now, counts down to the next tariff change, runs Pomodoro work/break phases and can pause the agent during peak hours until prices drop again."
+  }
+}
