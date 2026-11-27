@@ -19,6 +19,36 @@ window.__ModuleLoader__.load({
 		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		let react = require("react");
 
+		/** Кастомная подсказка при наведении/фокусе: title в webview не срабатывает. */
+		function Tooltip(props) {
+			const [open, setOpen] = react.useState(false);
+			return react.createElement("span", {
+				style: { position: "relative", display: "inline-flex" },
+				onMouseEnter: () => setOpen(true),
+				onMouseLeave: () => setOpen(false),
+				onFocus: () => setOpen(true),
+				onBlur: () => setOpen(false),
+				tabIndex: 0,
+				"aria-label": props.text,
+			},
+				props.children,
+				open && react.createElement("span", {
+					role: "tooltip",
+					style: {
+						position: "absolute", top: "100%", left: 0, marginTop: "6px",
+						width: "340px", maxWidth: "70vw", zIndex: 1000,
+						padding: "8px 10px", borderRadius: "8px",
+						border: "1px solid color-mix(in srgb, currentColor 25%, transparent)",
+						background: "var(--dsw-specific-menu, rgba(24,24,28,0.97))",
+						color: "inherit", fontSize: "12px", lineHeight: 1.45,
+						whiteSpace: "normal", boxShadow: "0 8px 28px rgba(0,0,0,0.28)",
+					}
+				}, props.text)
+			);
+		}
+
+		const KEY_WARNING = "Ключ сохраняется в защищённом хранилище креденшелов профиля (DSH_HOME/.credentials.yaml), а не в cordis.patch.yml этого плагина, поэтому в контекст модели он не попадает. Но это файл на диске: при полном доступе к файловой системе агент теоретически может его прочитать — не вставляйте ключи в чат. Альтернативы: 1) переменная окружения HUB_API_KEY перед запуском DSH; 2) ввод на странице «Модели» (Настройки → Модели); 3) вручную в DSH_HOME/.credentials.yaml, раздел refs.";
+
 		const HUB = "GenAPI";
 		const SLUG = "genapi";
 		const ENV = "GENAPI_API_KEY";
@@ -118,6 +148,10 @@ window.__ModuleLoader__.load({
 			const [codes, setCodes] = react.useState({});
 			const [customs, setCustoms] = react.useState([]);
 			const [draft, setDraft] = react.useState({ name: "", code: "", model: "", context: "", max: "", image: false });
+			const [keyInfo, setKeyInfo] = react.useState({});
+			const [keyDraft, setKeyDraft] = react.useState("");
+			const [keyBusy, setKeyBusy] = react.useState(false);
+			const [keyMessage, setKeyMessage] = react.useState("");
 
 			const reload = react.useCallback(async () => {
 				try {
@@ -167,6 +201,60 @@ window.__ModuleLoader__.load({
 			}, [ctx]);
 
 			react.useEffect(() => { reload(); }, [reload]);
+
+			const loadKey = react.useCallback(async () => {
+				try {
+					const response = await ctx.remote.credentials.describe([ENV]);
+					if (response && response.ok === true) {
+						setKeyInfo((response.value && response.value[ENV]) || {});
+					} else {
+						setKeyMessage("Ошибка: " + (response && response.error ? response.error.message : "не удалось получить статус ключа"));
+					}
+				} catch (cause) {
+					setKeyMessage("Ошибка: " + String(cause));
+				}
+			}, [ctx]);
+
+			react.useEffect(() => { loadKey(); }, [loadKey]);
+
+			const saveKey = async () => {
+				const value = keyDraft.trim();
+				if (value.length === 0) return;
+				setKeyBusy(true);
+				setKeyMessage("");
+				try {
+					const response = await ctx.remote.credentials.set(ENV, value);
+					if (response && response.ok === true) {
+						setKeyDraft("");
+						setKeyMessage("Ключ сохранён: " + ENV);
+						await loadKey();
+					} else {
+						setKeyMessage("Ошибка: " + (response && response.error ? response.error.message : "не удалось сохранить"));
+					}
+				} catch (cause) {
+					setKeyMessage("Ошибка: " + String(cause));
+				} finally {
+					setKeyBusy(false);
+				}
+			};
+
+			const removeKey = async () => {
+				setKeyBusy(true);
+				setKeyMessage("");
+				try {
+					const response = await ctx.remote.credentials.unset(ENV);
+					if (response && response.ok === true) {
+						setKeyMessage("Ключ удалён: " + ENV);
+						await loadKey();
+					} else {
+						setKeyMessage("Ошибка: " + (response && response.error ? response.error.message : "не удалось удалить"));
+					}
+				} catch (cause) {
+					setKeyMessage("Ошибка: " + String(cause));
+				} finally {
+					setKeyBusy(false);
+				}
+			};
 
 			const applyOps = async (ops, successMessage) => {
 				if (view === null) return;
@@ -237,13 +325,29 @@ window.__ModuleLoader__.load({
 				react.createElement("p", { style: paragraph },
 					"Ключ создаётся в панели " + HUB + " и хранится в хранилище учётных данных профиля как " + ENV + " — в файлах плагина ключа нет."
 				),
+				react.createElement("h3", { style: subheading }, "API-ключ " + HUB),
+				react.createElement("div", { style: row },
+					react.createElement("span", { style: chip }, ENV),
+					react.createElement("input", {
+						style: input,
+						type: "password",
+						autoComplete: "new-password",
+						placeholder: keyInfo.configured ? (keyInfo.masked || "ключ сохранён") : "API-ключ",
+						value: keyDraft,
+						onChange: (event) => setKeyDraft(event.target.value),
+						onKeyDown: (event) => { if (event.key === "Enter") saveKey(); },
+					}),
+					react.createElement("button", { style: button, disabled: keyBusy || keyDraft.trim().length === 0, onClick: saveKey }, "Сохранить"),
+					keyInfo.configured && react.createElement("button", { style: buttonDanger, disabled: keyBusy, onClick: removeKey }, "Удалить"),
+					react.createElement("span", { style: chip }, keyInfo.configured ? "задан" : "не задан"),
+					react.createElement(Tooltip, { text: KEY_WARNING }, "?"),
+					react.createElement("a", { style: link, href: KEY_URL, target: "_blank", rel: "noopener noreferrer" }, "где взять ключ")
+				),
+				keyMessage.length > 0 && react.createElement("p", { style: keyMessage.indexOf("Ошибка") === 0 ? error : ok }, keyMessage),
+				react.createElement("div", { style: divider }),
 				react.createElement("div", { style: linkRow },
 					react.createElement("a", { style: link, href: REFERRAL_URL, target: "_blank", rel: "noopener noreferrer" }, "Открыть панель " + HUB),
-					react.createElement("span", {
-						style: question,
-						title: "Если хотите помочь разработчику плагина — зарегистрируйтесь по этой ссылке. Для вас цена не меняется.",
-						"aria-label": "Если хотите помочь разработчику плагина"
-					}, "?"),
+					react.createElement(Tooltip, { text: "Реферальная ссылка автора: вам цена та же, автор получает бонус от сервиса." }, "?"),
 					react.createElement("span", { style: chip }, "ключ: " + ENV)
 				),
 				react.createElement("p", { style: note },
@@ -356,7 +460,7 @@ window.__ModuleLoader__.load({
 		/** Plugin name shown in diagnostics. */
 		const name = "genapi-models";
 		/** Settings slot plus the Host remote that reads and writes the provider list. */
-		const inject = ["slots", "remote", "remote.settings"];
+		const inject = ["slots", "remote", "remote.settings", "remote.credentials"];
 
 		/**
 		 * Register the GenAPI settings section.

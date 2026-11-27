@@ -78,6 +78,16 @@ lists providers there keeps theirs — this bundle never overwrites a user confi
 
 BotHub не публикует max output tokens в OpenAI-каталоге; значения выставлены консервативно (131 072). Медиа-раздел — каталог: чат DSH умеет только текстовые диалоги, картинки генерируются отдельным скриптом.
 
+## API key
+
+The "API key" field in this card stores the value in the profile credential store
+(`DSH_HOME/.credentials.yaml`), not in the plugin's `cordis.patch.yml`, so the value never enters
+the model context. The store is a file on disk: with full filesystem access an agent could in
+principle read it, so do not paste keys into chat.
+
+Alternatives: a `HUB_API_KEY` environment variable before starting DSH; the Models page
+(Settings → Models); or editing `DSH_HOME/.credentials.yaml`, section `refs`.
+
 ## License
 
 MIT.
