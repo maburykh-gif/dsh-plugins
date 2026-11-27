@@ -1,15 +1,35 @@
 # AITunnel model routes
 
 Bundle for DeepSeek Harness that adds **AITunnel** (`https://api.aitunnel.ru/v1`, OpenAI-compatible)
-to the model picker as five sections instead of one long list:
+to the model picker as five sections instead of one long list. Every section carries its own
+shortcode in the model name (`[text]`, `[arh]`, `[design]`, `[img]`, `[video]`), and the
+settings card lets you edit these shortcodes and build your own sections from any model of the
+gateway:
 
-| Section | Purpose |
-|---|---|
-| API для текстов | articles, copywriting, SEO, analysis |
-| API для архитектора | architecture, hard refactors, bug hunts |
-| API для дизайна | layout, UI/UX, design systems, HTML/CSS |
-| API для изображений | image generation (catalog; generation runs outside chat) |
-| API для видео | video generation (catalog; generation runs outside chat) |
+| Section | Shortcode | Purpose |
+|---|---|---|
+| AITunnel · тексты | `[text]` | articles, copywriting, SEO, analysis |
+| AITunnel · архитектор | `[arh]` | architecture, hard refactors, bug hunts |
+| AITunnel · дизайн | `[design]` | layout, UI/UX, design systems, HTML/CSS |
+| AITunnel · изображения | `[img]` | image generation (catalog; generation runs outside chat) |
+| AITunnel · видео | `[video]` | video generation (catalog; generation runs outside chat) |
+
+## Шорткоды и свои разделы
+
+В **Настройки → AITunnel** есть три блока:
+
+- **Ссылка на ключ** — страница ключа AITunnel, реферальная ссылка автора (с дисклеймером) и
+  нейтральная документация.
+- **Шорткоды разделов** — для каждого встроенного раздела можно задать свой короткий тег;
+  он показывается в названии модели в селекторе, например `AITunnel · тексты [text]`.
+  Кнопка «Сохранить шорткоды» пишет изменения в слой настроек `llm-pi-ai` профиля.
+- **Свои разделы** — выберите любую модель шлюза из списка, задайте имя раздела, шорткод,
+  контекст, максимальную длину ответа и признак приёма картинок; раздел создаётся как обычный
+  OpenAI-совместимый маршрут `aitunnel-custom-<код>` и появляется в селекторе моделей.
+  Ненужный раздел удаляется кнопкой «Удалить».
+
+Всё, что делает карточка, происходит только после явного клика: автопереходов, попапов,
+таймеров и фоновых запросов нет.
 
 ## Install
 

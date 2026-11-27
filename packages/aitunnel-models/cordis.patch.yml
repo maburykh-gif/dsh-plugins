@@ -12,7 +12,7 @@
   config:
     providers:
       aitunnel:
-        displayName: API для текстов
+        displayName: "AITunnel · тексты [text]"
         api: openai-completions
         baseURL: https://api.aitunnel.ru/v1/
         apiKeyEnv: AITUNNEL_API_KEY
@@ -59,7 +59,7 @@
             input: [text]
 
       aitunnel-architect:
-        displayName: API для архитектора
+        displayName: "AITunnel · архитектор [arh]"
         api: openai-completions
         baseURL: https://api.aitunnel.ru/v1/
         apiKeyEnv: AITUNNEL_API_KEY
@@ -81,7 +81,7 @@
             input: [text, image]
 
       aitunnel-design:
-        displayName: API для дизайна
+        displayName: "AITunnel · дизайн [design]"
         api: openai-completions
         baseURL: https://api.aitunnel.ru/v1/
         apiKeyEnv: AITUNNEL_API_KEY
@@ -103,7 +103,7 @@
             input: [text, image]
 
       aitunnel-image:
-        displayName: API для изображений
+        displayName: "AITunnel · изображения [img]"
         api: openai-completions
         baseURL: https://api.aitunnel.ru/v1/
         apiKeyEnv: AITUNNEL_API_KEY
@@ -119,7 +119,7 @@
             input: [text]
 
       aitunnel-video:
-        displayName: API для видео
+        displayName: "AITunnel · видео [video]"
         api: openai-completions
         baseURL: https://api.aitunnel.ru/v1/
         apiKeyEnv: AITUNNEL_API_KEY
@@ -134,9 +134,9 @@
             name: Kling 3.0 Pro
             input: [text]
 
-# Клиентская половина: раздел «AITunnel» в настройках — ссылка на страницу
-# ключа и реферальная ссылка автора. Запросы, ключи и маршруты не меняет;
-# без этой строки пакет остаётся чисто декларативным бандлом.
+# Клиентская половина: раздел «AITunnel» в настройках — ссылка на ключ и реферальная ссылка,
+# шорткоды разделов и конструктор своих разделов. Без этой строки пакет остаётся
+# чисто декларативным бандлом.
 - insert:
     - id: aitunnel-models
       name: 'dsh-aitunnel-models'
