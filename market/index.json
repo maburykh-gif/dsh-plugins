@@ -39,6 +39,12 @@
           "en": "Security and privacy",
           "ru": "Безопасность и приватность"
         }
+      },
+      "knowledge": {
+        "title": {
+          "en": "Memory and knowledge",
+          "ru": "Память и знания"
+        }
       }
     },
     "labels": {
@@ -91,11 +97,11 @@
       "versions": [
         {
           "version": "1.2.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/aitunnel-models"
           },
           "engines": {}
@@ -136,11 +142,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/textru-unique"
           },
           "engines": {}
@@ -182,11 +188,11 @@
       "versions": [
         {
           "version": "0.1.8-ru.1",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/pause-ru"
           },
           "engines": {}
@@ -227,11 +233,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/polza-models"
           },
           "engines": {}
@@ -273,11 +279,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/genapi-models"
           },
           "engines": {}
@@ -319,11 +325,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/rugpt-models"
           },
           "engines": {}
@@ -365,11 +371,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/chadgpt-models"
           },
           "engines": {}
@@ -411,11 +417,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/bothub-models"
           },
           "engines": {}
@@ -457,11 +463,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/provod-models"
           },
           "engines": {}
@@ -502,11 +508,11 @@
       "versions": [
         {
           "version": "1.1.2",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/gptunnel-models"
           },
           "engines": {}
@@ -549,12 +555,60 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795782598,
+          "publishTimestamp": 1795787733,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "932bceb2ef5c826144ae6261b9ba31f254dedfb6",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
             "path": "packages/pii-guard"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "dsh-obsidian-memory",
+      "title": {
+        "en": "Obsidian memory",
+        "ru": "Память Obsidian"
+      },
+      "description": {
+        "en": "Retrieves the few vault notes that matter for each turn and injects them inside a hard character budget (default 3 notes / 1800 characters), with a multilingual index (Cyrillic, Latin, CJK), two-stage rerank, per-turn routing and session dedupe; also archives sessions back into the vault. Fork of @dingpenghui/dsh-obsidian-sync (MIT) with a rewritten retrieval layer: the upstream tokenizer indexed only ASCII and CJK, so a Russian vault silently returned nothing.",
+        "ru": "Достаёт из хранилища те несколько заметок, которые нужны в этом ходе, и вставляет их в жёстком бюджете символов (по умолчанию 3 заметки / 1800 символов): многоязычный индекс (кириллица, латиница, CJK), двухступенчатый реранк, роутинг по типу хода и дедуп по сессии; плюс архивация сессий обратно в хранилище. Форк @dingpenghui/dsh-obsidian-sync (MIT) с переписанным слоем поиска: в апстриме токенайзер индексировал только ASCII и CJK, поэтому русское хранилище не находило ничего."
+      },
+      "author": "dsh-obsidian-memory contributors",
+      "homepage": "https://github.com/maburykh-gif/dsh-plugins",
+      "repository": {
+        "url": "https://github.com/maburykh-gif/dsh-plugins",
+        "directory": "packages/obsidian-memory"
+      },
+      "metadata": {
+        "category": "knowledge",
+        "keywords": [
+          "obsidian",
+          "memory",
+          "rag",
+          "knowledge-base",
+          "vault",
+          "sync",
+          "rerank",
+          "multilingual",
+          "fork"
+        ],
+        "labels": [
+          "russian"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1795787733,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/maburykh-gif/dsh-plugins",
+            "commit": "3e3b39e023ced7a53c17f3ef4f70309065e64ad4",
+            "path": "packages/obsidian-memory"
           },
           "engines": {}
         }
