@@ -80,13 +80,7 @@ BotHub не публикует max output tokens в OpenAI-каталоге; з�
 
 ## License
 
-Source-available, not open source. The plugin may be installed and used, but
-forks and derivative works are not permitted: in particular, forks for the AI
-hubs already implemented in this repository, and ports or reworks that target
-other AI hubs, model providers or gateways. See [LICENSE](./LICENSE).
-
-Note: versions published before this license remain available under the license
-they were published with (MIT).
+MIT.
 
 ---
 
