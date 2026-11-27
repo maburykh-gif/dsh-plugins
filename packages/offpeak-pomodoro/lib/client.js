@@ -1,9 +1,13 @@
 /**
  * dsh-offpeak-pomodoro — browser half.
  *
- * Компактная полоса под composer (слот conversation.composer.dock), на всю
- * ширину чата и не выше 6% высоты окна: тариф DeepSeek сейчас, понятный
- * отсчёт до смены тарифа (с днями и датой), Pomodoro и страж пиковых цен.
+ * Компактная строка в доке под composer (слот conversation.composer.dock).
+ * Док — flex-строка внутри карточки composer, рядом с ним DSH рисует
+ * ContextMeter, поэтому плагин занимает flex:1 и обрезает длинный текст,
+ * а не растягивается на 100vw. Высота ограничена 6vh.
+ *
+ * Показывает: тариф DeepSeek сейчас, понятный отсчёт до смены тарифа
+ * (с днями и датой), Pomodoro и страж пиковых цен.
  */
 window.__ModuleLoader__.load({
   id: "dsh-offpeak-pomodoro",
@@ -20,49 +24,43 @@ window.__ModuleLoader__.load({
     const BLUE = "#2563eb";
     const VIOLET = "#7c3aed";
 
+    /** Строка дока: не 100vw, а flex-элемент; длинное обрезается, метка справа остаётся. */
     const bar = {
-      width: "100vw",
-      maxWidth: "100vw",
-      marginLeft: "calc(50% - 50vw)",
-      marginRight: "calc(50% - 50vw)",
+      flex: "1 1 auto",
+      minWidth: 0,
       boxSizing: "border-box",
       maxHeight: "6vh",
-      minHeight: 0,
       display: "flex",
       alignItems: "center",
       gap: "10px",
-      padding: "2px 10px",
       overflow: "hidden",
       whiteSpace: "nowrap",
-      flexWrap: "nowrap",
-      fontSize: "12px",
-      lineHeight: 1.35,
+      fontSize: "11.5px",
+      lineHeight: 1.3,
       fontFamily: "inherit",
       color: "inherit",
-      borderTop: "1px solid color-mix(in srgb, currentColor 14%, transparent)",
-      background: "color-mix(in srgb, currentColor 3%, transparent)",
     };
-    const group = { display: "flex", alignItems: "baseline", gap: "6px", minWidth: 0, overflow: "hidden" };
-    const statusText = { fontWeight: 700, fontSize: "12px", letterSpacing: "0.02em" };
-    const clockText = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 700, fontSize: "13px", fontVariantNumeric: "tabular-nums" };
+    const shrinkable = { display: "flex", alignItems: "baseline", gap: "6px", minWidth: 0, overflow: "hidden" };
+    const fixed = { flex: "0 0 auto" };
+    const statusText = { ...fixed, fontWeight: 700, fontSize: "11.5px", letterSpacing: "0.02em" };
+    const clockText = { ...fixed, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 700, fontSize: "12px", fontVariantNumeric: "tabular-nums" };
     const muted = { fontSize: "11px", opacity: 0.62 };
-    const mutedStrong = { fontSize: "11.5px", opacity: 0.8 };
-    const divider = { width: "1px", alignSelf: "stretch", margin: "3px 0", background: "color-mix(in srgb, currentColor 18%, transparent)", flex: "0 0 1px" };
-    const spacer = { flex: "1 1 auto", minWidth: "4px" };
+    const mutedEllipsis = { ...muted, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
+    const divider = { ...fixed, width: "1px", alignSelf: "stretch", margin: "3px 0", background: "color-mix(in srgb, currentColor 18%, transparent)" };
     const button = {
+      ...fixed,
       fontSize: "11px",
       fontWeight: 600,
       lineHeight: 1.2,
-      padding: "2px 8px",
+      padding: "1px 7px",
       borderRadius: "6px",
-      border: "1px solid color-mix(in srgb, currentColor 30%, transparent)",
+      border: "1px solid color-mix(in srgb, currentColor 28%, transparent)",
       background: "transparent",
       color: "inherit",
       cursor: "pointer",
-      flex: "0 0 auto",
     };
-    const pill = (color) => ({ ...mutedStrong, color, fontWeight: 700, flex: "0 0 auto" });
     const guardButton = (color) => ({ ...button, color, borderColor: color, fontWeight: 700 });
+    const pill = (color) => ({ ...fixed, fontSize: "11px", color, fontWeight: 700 });
 
     function two(value) {
       return String(value).padStart(2, "0");
@@ -89,14 +87,7 @@ window.__ModuleLoader__.load({
         return new Date(timestamp).toLocaleString();
       }
     }
-    function localTime(timestamp) {
-      try {
-        return new Date(timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      } catch {
-        return "—";
-      }
-    }
-    const PHASE_LABEL = { work: "Фокус", short: "Короткий перерыв", long: "Длинный перерыв" };
+    const PHASE_LABEL = { work: "Фокус", short: "Перерыв", long: "Длинный перерыв" };
     const PHASE_COLOR = { work: GREEN, short: BLUE, long: VIOLET };
 
     async function callRpc(rpc, method, payload) {
@@ -157,7 +148,7 @@ window.__ModuleLoader__.load({
 
       if (status === null) {
         return react.createElement("div", { style: bar },
-          react.createElement("span", { style: statusText }, "DeepSeek · тариф и Pomodoro"),
+          react.createElement("span", { style: statusText }, "DeepSeek"),
           react.createElement("span", { style: muted }, failure.length > 0 ? failure : "загружаю…")
         );
       }
@@ -173,22 +164,19 @@ window.__ModuleLoader__.load({
 
       const children = [
         react.createElement("span", { style: { ...statusText, color: priceColor }, title: peak ? "Сейчас пиковый тариф DeepSeek" : "Сейчас низкий тариф DeepSeek, −50%" },
-          peak ? "ПИКОВЫЕ ЦЕНЫ" : "НИЗКИЕ ЦЕНЫ · −50%"
+          peak ? "ПИКОВЫЕ ЦЕНЫ" : "НИЗКИЕ ЦЕНЫ −50%"
         ),
-        react.createElement("span", { style: group, title: peak ? "До перехода на низкие цены" : "До начала пиковых цен" },
+        react.createElement("span", { style: shrinkable, title: peak ? "До перехода на низкие цены" : "До начала пиковых цен" },
           react.createElement("span", { style: clockText }, countdown(price.secondsToChange)),
-          react.createElement("span", { style: muted }, "до " + whenLabel(price.nextChangeAt))
+          react.createElement("span", { style: mutedEllipsis }, "до " + whenLabel(price.nextChangeAt))
         ),
         react.createElement("span", { style: divider }),
-        react.createElement("span", { style: group, title: "Pomodoro" },
-          react.createElement("span", { style: { ...mutedStrong, color: phaseColor, fontWeight: 700 } }, PHASE_LABEL[pomodoro.phase] ?? pomodoro.phase),
-          react.createElement("span", { style: clockText }, shortClock(pomodoro.remainingSec)),
-          react.createElement("span", { style: muted }, `цикл ${pomodoro.cycle}/${pomodoro.cycles}`)
+        react.createElement("span", { style: { ...fixed, color: phaseColor, fontWeight: 700 }, title: "Pomodoro: " + (PHASE_LABEL[pomodoro.phase] ?? pomodoro.phase) + ", цикл " + pomodoro.cycle + "/" + pomodoro.cycles },
+          (PHASE_LABEL[pomodoro.phase] ?? pomodoro.phase) + " " + shortClock(pomodoro.remainingSec)
         ),
         react.createElement("button", { style: button, disabled: busy, title: pomodoro.running ? "Пауза Pomodoro" : "Старт Pomodoro", onClick: () => act("pomodoro", { action: pomodoro.running ? "pause" : "start" }) },
           pomodoro.running ? "⏸" : "▶"
         ),
-        react.createElement("button", { style: button, disabled: busy, title: "Пропустить фазу", onClick: () => act("pomodoro", { action: "skip" }) }, "⏭"),
         react.createElement("button", { style: button, disabled: busy, title: "Сбросить Pomodoro", onClick: () => act("pomodoro", { action: "reset" }) }, "↺"),
         react.createElement("span", { style: divider }),
         react.createElement("button", {
@@ -200,15 +188,12 @@ window.__ModuleLoader__.load({
       ];
 
       if (paused) {
-        children.push(react.createElement("span", { style: pill(AMBER), title: "Агент придержан стражем" }, "⏸ ПАУЗА — ждём низких цен"));
-        children.push(react.createElement("button", { style: button, disabled: busy, onClick: () => act("override", { minutes: 15 }) }, "Работать 15 мин"));
-      } else {
-        children.push(react.createElement("span", { style: spacer }));
-        children.push(react.createElement("span", { style: muted, title: "Пик: 01:00–04:00 и 06:00–10:00 UTC, пн–пт, кроме праздников КНР" }, price.currentWindow ? ("пик " + price.currentWindow) : ""));
+        children.push(react.createElement("span", { style: pill(AMBER), title: "Агент придержан стражем" }, "⏸ ПАУЗА"));
+        children.push(react.createElement("button", { style: button, disabled: busy, onClick: () => act("override", { minutes: 15 }) }, "15 мин"));
+      } else if (overrideLeft > 0) {
+        children.push(react.createElement("span", { style: pill(AMBER) }, `разрешено ${shortClock(overrideLeft)}`));
       }
-      if (overrideLeft > 0) children.push(react.createElement("span", { style: pill(AMBER) }, `разрешено ${shortClock(overrideLeft)}`));
       if (failure.length > 0) children.push(react.createElement("span", { style: pill(RED) }, failure));
-      children.push(react.createElement("span", { style: muted, title: "Обновлено" }, localTime(fetchedAt)));
 
       return react.createElement("div", { style: bar }, children);
     }

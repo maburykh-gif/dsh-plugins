@@ -1,6 +1,6 @@
 {
   "name": "dsh-offpeak-pomodoro",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "main": "lib/index.js",
   "description": "DeepSeek off-peak price clock and Pomodoro panel next to the chat: shows whether prices are low right now, counts down to the next tariff change, runs work/break phases and can pause the agent during peak hours until prices drop again",
