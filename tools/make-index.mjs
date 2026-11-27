@@ -55,6 +55,7 @@ const index = {
       ui: { title: { en: 'Interface and usability', ru: 'Интерфейс и удобство' } },
       performance: { title: { en: 'Performance', ru: 'Производительность' } },
       security: { title: { en: 'Security and privacy', ru: 'Безопасность и приватность' } },
+      knowledge: { title: { en: 'Memory and knowledge', ru: 'Память и знания' } },
     },
     labels: {
       'needs-api-key': { title: { en: 'Needs an API key', ru: 'Нужен ключ API' } },
@@ -367,6 +368,34 @@ const index = {
           version: packageVersion('packages/pii-guard'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/pii-guard' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: 'dsh-obsidian-memory',
+      title: {
+        en: 'Obsidian memory',
+        ru: 'Память Obsidian',
+      },
+      description: {
+        en: 'Retrieves the few vault notes that matter for each turn and injects them inside a hard character budget (default 3 notes / 1800 characters), with a multilingual index (Cyrillic, Latin, CJK), two-stage rerank, per-turn routing and session dedupe; also archives sessions back into the vault. Fork of @dingpenghui/dsh-obsidian-sync (MIT) with a rewritten retrieval layer: the upstream tokenizer indexed only ASCII and CJK, so a Russian vault silently returned nothing.',
+        ru: 'Достаёт из хранилища те несколько заметок, которые нужны в этом ходе, и вставляет их в жёстком бюджете символов (по умолчанию 3 заметки / 1800 символов): многоязычный индекс (кириллица, латиница, CJK), двухступенчатый реранк, роутинг по типу хода и дедуп по сессии; плюс архивация сессий обратно в хранилище. Форк @dingpenghui/dsh-obsidian-sync (MIT) с переписанным слоем поиска: в апстриме токенайзер индексировал только ASCII и CJK, поэтому русское хранилище не находило ничего.',
+      },
+      author: 'dsh-obsidian-memory contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/obsidian-memory' },
+      metadata: {
+        category: 'knowledge',
+        keywords: ['obsidian', 'memory', 'rag', 'knowledge-base', 'vault', 'sync', 'rerank', 'multilingual', 'fork'],
+        labels: ['russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/obsidian-memory'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/obsidian-memory' },
           engines: {},
         },
       ],

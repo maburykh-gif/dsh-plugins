@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Obsidian memory",
+    "description": "Per-turn vault memory: multilingual index, two-stage rerank, route gating and a hard context budget. Also archives sessions back into the vault.",
+    "detail": "docs/DETAIL.md"
+  }
+}

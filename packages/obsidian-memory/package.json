@@ -1,0 +1,152 @@
+{
+    "name":  "dsh-obsidian-memory",
+    "version":  "1.0.0",
+    "description":  "DSH Obsidian memory: per-turn retrieval and injection of the relevant vault notes (multilingual lexical index + rerank + routing), on-demand search tools, and idempotent session archiving back into the vault.",
+    "type":  "module",
+    "main":  "./lib/index.js",
+    "exports":  {
+                    ".":  {
+                              "default":  "./lib/index.js"
+                          },
+                    "./client":  {
+                                     "default":  "./lib/client.js"
+                                 },
+                    "./core":  {
+                                   "default":  "./lib/core.js"
+                               },
+                    "./locale/*.json":  "./locale/*.json",
+                    "./icon":  "./icon.svg",
+                    "./src/*":  "./src/*",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "lib",
+                  "src",
+                  "locale",
+                  "docs",
+                  "icon.svg",
+                  "cordis.patch.yml",
+                  "README.md",
+                  "LICENSE",
+                  "NOTICE"
+              ],
+    "engines":  {
+                    "dsh":  "\u003e=0.2.0-rc.1 \u003c0.3.0-0"
+                },
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           },
+                "client":  {
+                               "inject":  [
+                                              "@deepseek-ai/dsh-client-locale",
+                                              "@deepseek-ai/dsh-client-ui-primitives",
+                                              "@deepseek-ai/dsh-client-ui-renderer",
+                                              "@deepseek-ai/dsh-client-ui-settings",
+                                              "@deepseek-ai/dsh-client-ui-slots",
+                                              "@deepseek-ai/dsh-client-ui-plugin-manager",
+                                              "@deepseek-ai/dsh-client-store"
+                                          ],
+                               "platform":  "web"
+                           }
+            },
+    "scripts":  {
+                    "build":  "tsdown",
+                    "dev":  "tsdown --watch",
+                    "typecheck":  "tsc -p tsconfig.json",
+                    "test":  "node --test test/*.test.mjs"
+                },
+    "dependencies":  {
+
+                     },
+    "peerDependencies":  {
+                             "@deepseek-ai/cordis":  "^4.0.2",
+                             "@deepseek-ai/dsh-client-store":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-client-ui-plugin-manager":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-client-ui-primitives":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-client-ui-settings":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-client-ui-slots":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-fs":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-llm":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-sandbox":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-session":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-system-prompt":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-tools":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/dsh-util-values":  "\u003e=0.2.0-rc.1",
+                             "@deepseek-ai/schemastery":  "^3.18.4",
+                             "react":  "^18.2.0"
+                         },
+    "peerDependenciesMeta":  {
+                                 "@deepseek-ai/cordis":  {
+                                                             "optional":  true
+                                                         },
+                                 "@deepseek-ai/dsh-client-store":  {
+                                                                       "optional":  true
+                                                                   },
+                                 "@deepseek-ai/dsh-client-ui-plugin-manager":  {
+                                                                                   "optional":  true
+                                                                               },
+                                 "@deepseek-ai/dsh-client-ui-primitives":  {
+                                                                               "optional":  true
+                                                                           },
+                                 "@deepseek-ai/dsh-client-ui-settings":  {
+                                                                             "optional":  true
+                                                                         },
+                                 "@deepseek-ai/dsh-client-ui-slots":  {
+                                                                          "optional":  true
+                                                                      },
+                                 "@deepseek-ai/dsh-fs":  {
+                                                             "optional":  true
+                                                         },
+                                 "@deepseek-ai/dsh-llm":  {
+                                                              "optional":  true
+                                                          },
+                                 "@deepseek-ai/dsh-sandbox":  {
+                                                                  "optional":  true
+                                                              },
+                                 "@deepseek-ai/dsh-session":  {
+                                                                  "optional":  true
+                                                              },
+                                 "@deepseek-ai/dsh-system-prompt":  {
+                                                                        "optional":  true
+                                                                    },
+                                 "@deepseek-ai/dsh-tools":  {
+                                                                "optional":  true
+                                                            },
+                                 "@deepseek-ai/dsh-util-values":  {
+                                                                      "optional":  true
+                                                                  },
+                                 "@deepseek-ai/schemastery":  {
+                                                                  "optional":  true
+                                                              },
+                                 "react":  {
+                                               "optional":  true
+                                           }
+                             },
+    "devDependencies":  {
+                            "tsdown":  "^0.22.14"
+                        },
+    "keywords":  [
+                     "dsh",
+                     "deepseek-harness",
+                     "obsidian",
+                     "memory",
+                     "rag",
+                     "knowledge-base",
+                     "sync",
+                     "cordis",
+                     "para",
+                     "multilingual"
+                 ],
+    "author":  "dsh-obsidian-memory contributors",
+    "license":  "MIT",
+    "publishConfig":  {
+                          "access":  "public"
+                      },
+    "homepage":  "https://github.com/maburykh-gif/dsh-plugins",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/maburykh-gif/dsh-plugins.git",
+                       "directory":  "packages/obsidian-memory"
+                   }
+}

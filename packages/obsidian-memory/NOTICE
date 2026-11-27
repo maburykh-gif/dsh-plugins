@@ -1,0 +1,23 @@
+# NOTICE
+
+dsh-obsidian-memory is derived from **@dingpenghui/dsh-obsidian-sync** v4.0.0
+(MIT, https://github.com/Dingpenghui-good/dsh-obsidian-sync), Copyright (c)
+Dingpenghui-good. The original provided the DSH plugin wiring, the session
+archiving path and the per-turn injection hook.
+
+This fork changes the retrieval layer:
+
+- Unicode-aware tokenizer with a light stemmer (Cyrillic, Latin, Greek, CJK)
+  instead of ASCII+CJK-only tokens, and soft ASCII trigrams with a low weight;
+- query-coverage scoring instead of plain token accumulation;
+- configurable distilled-tier prefixes instead of hard-coded PARA/Chinese paths;
+- a deterministic second-stage reranker plus an opt-in LLM reranker;
+- per-turn routing (skip continuation and code-only turns) and session-wide
+  deduplication of injected notes;
+- character/note counters and a "memory was mentioned" usage heuristic;
+- English/Russian injection instruction, and the display metadata, icon and
+  documentation required by the DSH plugin manager.
+
+Files kept close to the original: session archiving, distillation writer,
+tools (`obsidian_search`, `obsidian_brief`, `obsidian_read_note`,
+`obsidian_sync_session`), the client settings form.

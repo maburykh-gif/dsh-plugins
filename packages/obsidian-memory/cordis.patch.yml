@@ -1,0 +1,35 @@
+# dsh-obsidian-memory bundle patch.
+#
+# The row id IS the settings namespace: the settings framework keys every
+# descriptor by the entry id and the client addresses the form through
+# `configForms.get('dsh-obsidian-memory')`.
+#
+# A bundle patch replaces the WHOLE config of its target row, so every key the
+# row owns must be restated here. Keep this file ASCII-only.
+- insert:
+    - id: dsh-obsidian-memory
+      name: 'dsh-obsidian-memory'
+      config:
+        vaultPath: 'E:/dsh-workspace/obsidian-vault'
+        searchEnabled: true
+        indexRefreshMs: 60000
+        brainRetrieval: true
+        brainRetrievalTopK: 3
+        brainRetrievalMaxChars: 1800
+        brainRetrievalMinScore: 2.5
+        brainRetrievalTimeoutMs: 1500
+        brainAutoUpdate: false
+        brainMemoryProvider: ''
+        brainMemoryModel: ''
+        brainMemoryApiKeyEnv: ''
+        brainMemoryMaxCalls: 20
+        brainPinnedBudget: 2
+        brainAutoCommit: false
+        brainLogCapBytes: 200000
+        brainDistilledPrefixes: '02-Projects,03-Areas,05-Resources,06-Brain,Projects,Areas,Resources,Brain'
+        brainPreferencePath: '03-Areas/preferences.md'
+        brainRerankMode: heuristic
+        brainRouteSkip: true
+        brainSessionDedupe: true
+        brainInstructionLocale: en
+        brainReviewRituals: false
