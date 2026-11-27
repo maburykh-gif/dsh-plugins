@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // make-index.mjs вЂ” СЃРѕР±РёСЂР°РµС‚ market/index.json (С„РѕСЂРјР°С‚ 1) РґР»СЏ С‡РµС‚С‹СЂС‘С… РїР»Р°РіРёРЅРѕРІ.
 //
 //   node tools/make-index.mjs --repo https://gitlab.com/group/repo --commit <40-hex>
@@ -396,6 +396,34 @@ const index = {
           version: packageVersion('packages/obsidian-memory'),
           publishTimestamp: now,
           source: { type: 'git', url: repo, commit, path: 'packages/obsidian-memory' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: 'dsh-offpeak-pomodoro',
+      title: {
+        en: 'DeepSeek off-peak clock and Pomodoro',
+        ru: 'Тариф DeepSeek и Pomodoro',
+      },
+      description: {
+        en: 'A large card next to the chat shows whether DeepSeek off-peak prices are active right now, counts down to the next tariff change, runs Pomodoro work/break phases and can pause the agent during peak hours, resuming it automatically when prices drop again.',
+        ru: 'Крупная карточка рядом с чатом показывает, работают ли сейчас низкие цены DeepSeek, отсчитывает время до смены тарифа, ведёт фазы Pomodoro с перерывами и умеет ставить агента на паузу в пиковые часы, автоматически возобновляя работу при низких ценах.',
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/offpeak-pomodoro' },
+      metadata: {
+        category: 'ui',
+        keywords: ['deepseek', 'off-peak', 'pricing', 'pomodoro', 'timer', 'productivity', 'pause'],
+        labels: ['russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/offpeak-pomodoro'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/offpeak-pomodoro' },
           engines: {},
         },
       ],
