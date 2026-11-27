@@ -21,8 +21,10 @@ window.__ModuleLoader__.load({
     const VIOLET = "#7c3aed";
 
     const bar = {
-      width: "100%",
-      maxWidth: "none",
+      width: "100vw",
+      maxWidth: "100vw",
+      marginLeft: "calc(50% - 50vw)",
+      marginRight: "calc(50% - 50vw)",
       boxSizing: "border-box",
       maxHeight: "6vh",
       minHeight: 0,
