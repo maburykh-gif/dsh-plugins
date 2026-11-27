@@ -1,6 +1,6 @@
 {
   "name": "dsh-ai-hubs-models",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "One bundle for eight OpenAI-compatible AI hubs in DeepSeek Harness (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel): routes on the shared llm-pi-ai instance, model sections, slash-command shortcodes and a settings card with the hub key pages",
   "type": "module",
   "main": "lib/index.js",
