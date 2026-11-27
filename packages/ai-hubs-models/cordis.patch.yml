@@ -1,1108 +1,1349 @@
-# AI Hubs — один дополнительный экземпляр llm-pi-ai со всеми хабами и слот
-# для пользовательских разделов. Существующий llm-pi-ai не патчится: DSH
-# заменяет config целиком, поэтому отдельный инстанс — единственный способ
-# не затирать чужие провайдеры.
+# AI Hubs — один общий экземпляр llm-pi-ai со всеми восемью хабами.
+# Отдельные экземпляры llm-pi-ai в DSH 0.2.2-rc.5 конфликтуют: каждый регистрирует
+# весь встроенный каталог провайдеров. Поэтому здесь один экземпляр: маршруты всех
+# хабов как providers общей строки llm-pi-ai, плюс строка плагина с командами.
+# Ключи не хранятся здесь: apiKeyEnv ссылается на хранилище учётных данных профиля.
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      aitunnel:
+        displayName: AITunnel · тексты [text]
+        api: openai-completions
+        baseURL: https://api.aitunnel.ru/v1/
+        apiKeyEnv: AITUNNEL_API_KEY
+        models:
+          - id: claude-sonnet-5.5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-sonnet-5
+            name: Claude Sonnet 5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-sonnet-4.6
+            name: Claude Sonnet 4.6
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-sonnet-4.5
+            name: Claude Sonnet 4.5
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-6.1-terra
+            name: GPT-6.1 Terra
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3.8-flash
+            name: Gemini 3.8 Flash
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 256000
+            maxTokens: 64000
+            input:
+              - text
+      aitunnel-architect:
+        displayName: AITunnel · архитектор [arh]
+        api: openai-completions
+        baseURL: https://api.aitunnel.ru/v1/
+        apiKeyEnv: AITUNNEL_API_KEY
+        models:
+          - id: gpt-6.1-sol-pro
+            name: GPT-6.1 Sol Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-argon
+            name: Gemini 4 Argon
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+      aitunnel-design:
+        displayName: AITunnel · дизайн [design]
+        api: openai-completions
+        baseURL: https://api.aitunnel.ru/v1/
+        apiKeyEnv: AITUNNEL_API_KEY
+        models:
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-6.1-sol
+            name: GPT-6.1 Sol
+            contextWindow: 400000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3.1-pro-preview
+            name: Gemini 3.1 Pro
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+      aitunnel-image:
+        displayName: AITunnel · изображения [img]
+        api: openai-completions
+        baseURL: https://api.aitunnel.ru/v1/
+        apiKeyEnv: AITUNNEL_API_KEY
+        models:
+          - id: flux.2-pro
+            name: FLUX 2 Pro
+            input:
+              - text
+          - id: gpt-image-2.5-sunburst
+            name: GPT-Image 2.5 Sunburst
+            input:
+              - text
+          - id: seedream-5-0-pro
+            name: Seedream 5 Pro
+            input:
+              - text
+      aitunnel-video:
+        displayName: AITunnel · видео [video]
+        api: openai-completions
+        baseURL: https://api.aitunnel.ru/v1/
+        apiKeyEnv: AITUNNEL_API_KEY
+        models:
+          - id: veo-3.1-fast
+            name: Veo 3.1 Fast
+            input:
+              - text
+          - id: veo-3.1
+            name: Veo 3.1
+            input:
+              - text
+          - id: kling-v3.0-pro
+            name: Kling 3.0 Pro
+            input:
+              - text
+      polza-text:
+        displayName: Polza · тексты [text]
+        api: openai-completions
+        baseURL: https://polza.ai/api/v1/
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: anthropic/claude-sonnet-5.5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: openai/gpt-6.2-astra
+            name: GPT-6.2 Astra
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: google/gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek/deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: qwen/qwen4-max
+            name: Qwen4 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: moonshotai/kimi-k3
+            name: Kimi K3
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: x-ai/grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      polza-architect:
+        displayName: Polza · архитектор [arh]
+        api: openai-completions
+        baseURL: https://polza.ai/api/v1/
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: openai/gpt-6.2-sol-pro
+            name: GPT-6.2 Sol Pro
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: anthropic/claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: google/gemini-4-carbon
+            name: Gemini 4 Carbon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek/deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: z-ai/glm-5.3
+            name: GLM 5.3
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+      polza-design:
+        displayName: Polza · дизайн [design]
+        api: openai-completions
+        baseURL: https://polza.ai/api/v1/
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: anthropic/claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: openai/gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: google/gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: qwen/qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: x-ai/grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      polza-image:
+        displayName: Polza · изображения [img]
+        api: openai-completions
+        baseURL: https://polza.ai/api/v1/
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: black-forest-labs/flux-3-image
+            name: FLUX 3 Image
+            input:
+              - text
+          - id: openai/gpt-image-2.6-sunburst
+            name: GPT Image 2.6 Sunburst
+            input:
+              - text
+          - id: google/gemini-nano-banana-2.1
+            name: Nano Banana 2.1
+            input:
+              - text
+          - id: bytedance/seedream-5-5
+            name: Seedream 5.5
+            input:
+              - text
+          - id: qwen/image-3-pro
+            name: Qwen Image 3 Pro
+            input:
+              - text
+      polza-video:
+        displayName: Polza · видео [video]
+        api: openai-completions
+        baseURL: https://polza.ai/api/v1/
+        apiKeyEnv: POLZA_AI_API_KEY
+        models:
+          - id: kling-4.0/video
+            name: Kling 4.0
+            input:
+              - text
+          - id: google/gemini-omni-1.2-flash
+            name: Gemini Omni 1.2 Flash
+            input:
+              - text
+          - id: kling-4.0/flash-video
+            name: Kling 4.0 Flash
+            input:
+              - text
+          - id: bytedance/seedance-2-5
+            name: Seedance 2.5
+            input:
+              - text
+          - id: alibaba/wan-3.0
+            name: Wan 3.0
+            input:
+              - text
+      genapi-text:
+        displayName: GenAPI · тексты [text]
+        api: openai-completions
+        baseURL: https://proxy.gen-api.ru/v1/
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: claude-sonnet-5-5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-5-6-luna
+            name: GPT-5.6 Luna
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3-8-flash
+            name: Gemini 3.8 Flash
+            contextWindow: 1000000
+            maxTokens: 65000
+            input:
+              - text
+              - image
+          - id: deepseek-v4-flash
+            name: DeepSeek V4 Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: qwen-3-8-max
+            name: Qwen 3.8 Max
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: grok-4-7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: kimi-k3
+            name: Kimi K3
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      genapi-architect:
+        displayName: GenAPI · архитектор [arh]
+        api: openai-completions
+        baseURL: https://proxy.gen-api.ru/v1/
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: gpt-5-6-sol-pro
+            name: GPT-5.6 Sol Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-opus-5-5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: gpt-5.4
+            name: GPT-5.4
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3-1-pro
+            name: Gemini 3.1 Pro
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+      genapi-design:
+        displayName: GenAPI · дизайн [design]
+        api: openai-completions
+        baseURL: https://proxy.gen-api.ru/v1/
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: claude-opus-5-5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3-8-flash
+            name: Gemini 3.8 Flash
+            contextWindow: 1000000
+            maxTokens: 65000
+            input:
+              - text
+              - image
+          - id: qwen-3-8-max
+            name: Qwen 3.8 Max
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: gpt-5.4
+            name: GPT-5.4
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: grok-4-7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      genapi-image:
+        displayName: GenAPI · изображения [img]
+        api: openai-completions
+        baseURL: https://proxy.gen-api.ru/v1/
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: flux-2
+            name: Flux 2
+            input:
+              - text
+          - id: nano-banana-2
+            name: Nano Banana 2
+            input:
+              - text
+          - id: qwen-image-3
+            name: Qwen Image 3
+            input:
+              - text
+          - id: seedream-v4-5
+            name: Seedream 4.5
+            input:
+              - text
+          - id: imagen-4
+            name: Imagen 4
+            input:
+              - text
+      genapi-video:
+        displayName: GenAPI · видео [video]
+        api: openai-completions
+        baseURL: https://proxy.gen-api.ru/v1/
+        apiKeyEnv: GENAPI_API_KEY
+        models:
+          - id: kling-video-v3
+            name: Kling Video V3
+            input:
+              - text
+          - id: seedance-2-5
+            name: Seedance 2.5
+            input:
+              - text
+          - id: runway-gen4
+            name: Runway Gen-4
+            input:
+              - text
+          - id: minimax-h3-max
+            name: MiniMax H3 Max
+            input:
+              - text
+          - id: luma-dream-machine-ray-2
+            name: Luma Dream Machine Ray 2
+            input:
+              - text
+      rugpt-text:
+        displayName: ruGPT · тексты [text]
+        api: openai-completions
+        baseURL: https://rugpt.io/api/openai/v1/
+        apiKeyEnv: RUGPT_API_KEY
+        models:
+          - id: gpt-6.2-astra
+            name: GPT-6.2 Astra
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-sonnet-5-5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3.6-flash
+            name: Gemini 3.6 Flash
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek-chat
+            name: DeepSeek Chat
+            contextWindow: 128000
+            maxTokens: 16384
+            input:
+              - text
+      rugpt-architect:
+        displayName: ruGPT · архитектор [arh]
+        api: openai-completions
+        baseURL: https://rugpt.io/api/openai/v1/
+        apiKeyEnv: RUGPT_API_KEY
+        models:
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-6.1-terra
+            name: GPT-6.1 Terra
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-opus-5-5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: deepseek-reasoner
+            name: DeepSeek Reasoner
+            contextWindow: 128000
+            maxTokens: 32768
+            input:
+              - text
+      rugpt-design:
+        displayName: ruGPT · дизайн [design]
+        api: openai-completions
+        baseURL: https://rugpt.io/api/openai/v1/
+        apiKeyEnv: RUGPT_API_KEY
+        models:
+          - id: claude-opus-5-5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-carbon
+            name: Gemini 4 Carbon
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gemini-3.1-pro
+            name: Gemini 3.1 Pro
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      chadgpt-text:
+        displayName: ChadGPT · тексты [text]
+        api: openai-completions
+        baseURL: https://chadgpt.ru/api/v1/
+        apiKeyEnv: CHADGPT_API_KEY
+        models:
+          - id: gpt-6.2-astra
+            name: GPT-6.2 Astra
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-5.5-sonnet
+            name: Claude 5.5 Sonnet
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: kimi-k3
+            name: Kimi K3
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      chadgpt-architect:
+        displayName: ChadGPT · архитектор [arh]
+        api: openai-completions
+        baseURL: https://chadgpt.ru/api/v1/
+        apiKeyEnv: CHADGPT_API_KEY
+        models:
+          - id: gpt-6.2-sol-pro
+            name: GPT-6.2 Sol Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-5.5-opus
+            name: Claude 5.5 Opus
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-carbon
+            name: Gemini 4 Carbon
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.3-flash
+            name: GLM 5.3 Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+      chadgpt-design:
+        displayName: ChadGPT · дизайн [design]
+        api: openai-completions
+        baseURL: https://chadgpt.ru/api/v1/
+        apiKeyEnv: CHADGPT_API_KEY
+        models:
+          - id: claude-5.5-opus
+            name: Claude 5.5 Opus
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      bothub-text:
+        displayName: BotHub · тексты [text]
+        api: openai-completions
+        baseURL: https://openai.bothub.chat/v1/
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: claude-sonnet-5.5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gpt-6.2-astra
+            name: GPT-6.2 Astra
+            contextWindow: 1050000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gpt-5.6-luna
+            name: GPT-5.6 Luna
+            contextWindow: 1050000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      bothub-architect:
+        displayName: BotHub · архитектор [arh]
+        api: openai-completions
+        baseURL: https://openai.bothub.chat/v1/
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: gpt-6.2-sol-pro
+            name: GPT-6.2 Sol Pro
+            contextWindow: 1050000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gemini-4-carbon
+            name: Gemini 4 Carbon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: gpt-5.4-pro
+            name: GPT-5.4 Pro
+            contextWindow: 1050000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      bothub-design:
+        displayName: BotHub · дизайн [design]
+        api: openai-completions
+        baseURL: https://openai.bothub.chat/v1/
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1050000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      bothub-image:
+        displayName: BotHub · изображения [img]
+        api: openai-completions
+        baseURL: https://openai.bothub.chat/v1/
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: flux-2-max
+            name: FLUX 2 Max
+            input:
+              - text
+          - id: gpt-image-2.6
+            name: GPT Image 2.6
+            input:
+              - text
+          - id: gemini-nano-banana-2.1
+            name: Nano Banana 2.1
+            input:
+              - text
+          - id: qwen-image-3-pro
+            name: Qwen Image 3 Pro
+            input:
+              - text
+          - id: seedream-5-0-pro
+            name: Seedream 5.0 Pro
+            input:
+              - text
+      bothub-video:
+        displayName: BotHub · видео [video]
+        api: openai-completions
+        baseURL: https://openai.bothub.chat/v1/
+        apiKeyEnv: BOTHUB_API_KEY
+        models:
+          - id: veo-3.1
+            name: Veo 3.1
+            input:
+              - text
+          - id: veo-3.1-fast
+            name: Veo 3.1 Fast
+            input:
+              - text
+          - id: kling-v3-video
+            name: Kling V3 Video
+            input:
+              - text
+          - id: seedance-2.5
+            name: Seedance 2.5
+            input:
+              - text
+          - id: wan-3.0
+            name: Wan 3.0
+            input:
+              - text
+          - id: grok-imagine-video-1.5
+            name: Grok Imagine Video 1.5
+            input:
+              - text
+      provod-text:
+        displayName: provod · тексты [text]
+        api: openai-completions
+        baseURL: https://api.provod.ai/v1/
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: gpt-5.5
+            name: GPT-5.5
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-sonnet-5.5
+            name: Claude Sonnet 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: qwen4-max
+            name: Qwen4 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      provod-architect:
+        displayName: provod · архитектор [arh]
+        api: openai-completions
+        baseURL: https://api.provod.ai/v1/
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: gpt-5.5-pro
+            name: GPT-5.5 Pro
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-carbon
+            name: Gemini 4 Carbon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.3
+            name: GLM 5.3
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+      provod-design:
+        displayName: provod · дизайн [design]
+        api: openai-completions
+        baseURL: https://api.provod.ai/v1/
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-5.5
+            name: GPT-5.5
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: Gemini 4 Neon
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: qwen4-max
+            name: Qwen4 Max
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      provod-image:
+        displayName: provod · изображения [img]
+        api: openai-completions
+        baseURL: https://api.provod.ai/v1/
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: black-forest-labs/flux-3-image
+            name: FLUX 3 Image
+            input:
+              - text
+          - id: gpt-image-2.5-sunburst
+            name: GPT Image 2.5 Sunburst
+            input:
+              - text
+          - id: gpt-image-2.5-flare
+            name: GPT Image 2.5 Flare
+            input:
+              - text
+          - id: gemini-3.1-flash-image
+            name: Nano Banana 2
+            input:
+              - text
+          - id: qwen/qwen-image-3-pro
+            name: Qwen Image 3 Pro
+            input:
+              - text
+      provod-video:
+        displayName: provod · видео [video]
+        api: openai-completions
+        baseURL: https://api.provod.ai/v1/
+        apiKeyEnv: PROVOD_API_KEY
+        models:
+          - id: veo-3.1
+            name: Veo 3.1
+            input:
+              - text
+          - id: veo-3.1-fast
+            name: Veo 3.1 Fast
+            input:
+              - text
+          - id: kling-v3.0-pro
+            name: Kling Video 3.0 Pro
+            input:
+              - text
+          - id: seedance-2.5
+            name: Seedance 2.5
+            input:
+              - text
+          - id: wan-3.0
+            name: Wan 3.0
+            input:
+              - text
+      gptunnel-text:
+        displayName: GPTunnel · тексты [text]
+        api: openai-completions
+        baseURL: https://gptunnel.ru/v1/
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: gpt-6.2-astra
+            name: GPT-6.2 Astra
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-5.5-sonnet
+            name: Claude 5.5 Sonnet
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-3.8-flash
+            name: Gemini 3.8 Flash
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: deepseek-v4-flash
+            name: DeepSeek V4 Flash
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: kimi-k3
+            name: Kimi K3
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+      gptunnel-architect:
+        displayName: GPTunnel · архитектор [arh]
+        api: openai-completions
+        baseURL: https://gptunnel.ru/v1/
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: gpt-6.2-sol
+            name: GPT-6.2 Sol
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: claude-opus-5.5
+            name: Claude Opus 5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gemini-4-carbon
+            name: Gemini 4 Carbon
+            contextWindow: 1048576
+            maxTokens: 32768
+            input:
+              - text
+              - image
+          - id: deepseek-v4-pro
+            name: DeepSeek V4 Pro
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.3
+            name: GLM 5.3
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+      gptunnel-design:
+        displayName: GPTunnel · дизайн [design]
+        api: openai-completions
+        baseURL: https://gptunnel.ru/v1/
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: claude-5.5-sonnet
+            name: Claude 5.5 Sonnet
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: gpt-4o
+            name: GPT-4o
+            contextWindow: 128000
+            maxTokens: 4096
+            input:
+              - text
+              - image
+          - id: gemini-3.8-flash
+            name: Gemini 3.8 Flash
+            contextWindow: 1048576
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: deepseek-v4-flash-vision
+            name: DeepSeek V4 Flash Vision
+            contextWindow: 1048576
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: qwen3.8-max
+            name: Qwen3.8 Max
+            contextWindow: 1000000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+          - id: grok-4.7
+            name: Grok 4.7
+            contextWindow: 500000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+      gptunnel-image:
+        displayName: GPTunnel · изображения [img]
+        api: openai-completions
+        baseURL: https://gptunnel.ru/v1/
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: flux-3-image
+            name: FLUX 3 Image
+            input:
+              - text
+          - id: gpt-image-2.6-sunburst
+            name: GPT Image 2.6 Sunburst
+            input:
+              - text
+          - id: google-imagen-4
+            name: Google Imagen 4
+            input:
+              - text
+          - id: nano-banana-2-1
+            name: Nano Banana 2.1
+            input:
+              - text
+          - id: seedream-5.5
+            name: Seedream 5.5
+            input:
+              - text
+      gptunnel-video:
+        displayName: GPTunnel · видео [video]
+        api: openai-completions
+        baseURL: https://gptunnel.ru/v1/
+        apiKeyEnv: GPTUNNEL_API_KEY
+        models:
+          - id: glabs-veo-3-1-fast
+            name: Veo 3.1 Fast
+            input:
+              - text
+          - id: kling-v2-1-master
+            name: Kling 2.1 Master
+            input:
+              - text
+          - id: seedance-2-5
+            name: Seedance 2.5
+            input:
+              - text
+          - id: wan-3.0
+            name: Wan 3.0
+            input:
+              - text
+          - id: gemini-omni-1.2-flash
+            name: Gemini Omni 1.2 Flash
+            input:
+              - text
 - insert:
-    - id: ai-hubs-pi-ai
-      name: '@deepseek-ai/dsh-llm-pi-ai'
-      config:
-        providers:
-          polza:
-            displayName: 'Polza · тексты'
-            api: openai-completions
-            baseURL: https://api.polza.ai/api/v1
-            apiKeyEnv: POLZA_API_KEY
-            models:
-              - id: anthropic/claude-haiku-5.5
-                name: 'Anthropic: Claude Haiku 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: openai/gpt-oss-120b
-                name: 'OpenAI: gpt-oss-120b'
-                contextWindow: 128000
-                maxTokens: 32768
-                input: [text, image]
-              - id: google/gemini-4-neon
-                name: 'Google: Gemini 4 Neon'
-                contextWindow: 1048576
-                maxTokens: 943718
-                input: [text, image]
-              - id: deepseek/deepseek-v4.1-flash-1017
-                name: 'DeepSeek: DeepSeek V4.1 Flash 1017'
-                contextWindow: 1048576
-                maxTokens: 384000
-                input: [text, image]
-              - id: qwen/qwen-plus-2025-07-28
-                name: 'Qwen: Qwen Plus 0728'
-                contextWindow: 1000000
-                maxTokens: 32768
-                input: [text, image]
-              - id: x-ai/grok-4.7
-                name: 'SpaceXAI: Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 450000
-                input: [text, image]
-              - id: z-ai/glm-5.3-prime
-                name: 'Z.ai: GLM 5.3 Prime'
-                contextWindow: 1000000
-                maxTokens: 131072
-                input: [text, image]
-              - id: moonshotai/kimi-k3.1-pro
-                name: 'MoonshotAI: Kimi K3.1 Pro'
-                contextWindow: 1048576
-                maxTokens: 943718
-                input: [text, image]
-              - id: mistralai/mistral-small-2603
-                name: 'Mistral: Mistral Small 4'
-                contextWindow: 262144
-                maxTokens: 209715
-                input: [text, image]
-              - id: ai-sage/gigachat3-10b-a1.8b
-                name: 'GigaChat3 10B A1.8B'
-                contextWindow: 262144
-                maxTokens: 32000
-                input: [text, image]
-              - id: yandex/aliceai-llm
-                name: 'Alice AI LLM'
-                contextWindow: 32000
-                maxTokens: 32000
-                input: [text, image]
-              - id: minimax/minimax-m3.1-flash
-                name: 'MiniMax: MiniMax M3.1 Flash'
-                contextWindow: 1048576
-                maxTokens: 131072
-                input: [text, image]
-          polza-architect:
-            displayName: 'Polza · архитектор'
-            api: openai-completions
-            baseURL: https://api.polza.ai/api/v1
-            apiKeyEnv: POLZA_API_KEY
-            models:
-              - id: anthropic/claude-sonnet-5.5
-                name: 'Anthropic: Claude Sonnet 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: openai/gpt-5.6-luna-pro
-                name: 'OpenAI: GPT-5.6 Luna Pro'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: google/gemini-3.1-pro-preview-customtools
-                name: 'Google: Gemini 3.1 Pro Preview Custom Tools'
-                contextWindow: 1048576
-                maxTokens: 65536
-                input: [text, image]
-              - id: deepseek/deepseek-v4-pro-0813
-                name: 'DeepSeek: DeepSeek V4 Pro 0813'
-                contextWindow: 1048576
-                maxTokens: 393216
-                input: [text, image]
-              - id: qwen/qwen4-max
-                name: 'Qwen: Qwen4 Max'
-                contextWindow: 1000000
-                maxTokens: 131072
-                input: [text, image]
-              - id: x-ai/grok-4.7
-                name: 'SpaceXAI: Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 450000
-                input: [text, image]
-              - id: z-ai/glm-5.3-prime
-                name: 'Z.ai: GLM 5.3 Prime'
-                contextWindow: 1000000
-                maxTokens: 131072
-                input: [text, image]
-          polza-design:
-            displayName: 'Polza · дизайн'
-            api: openai-completions
-            baseURL: https://api.polza.ai/api/v1
-            apiKeyEnv: POLZA_API_KEY
-            models:
-              - id: anthropic/claude-haiku-5.5
-                name: 'Anthropic: Claude Haiku 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: openai/gpt-5.6-luna-pro
-                name: 'OpenAI: GPT-5.6 Luna Pro'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: google/gemini-3.8-flash
-                name: 'Google: Gemini 3.8 Flash'
-                contextWindow: 1048576
-                maxTokens: 65536
-                input: [text, image]
-              - id: qwen/qwen3.8-omni-flash
-                name: 'Qwen: Qwen3.8 Omni Flash'
-                contextWindow: 1000000
-                maxTokens: 131072
-                input: [text, image]
-              - id: x-ai/grok-4.7
-                name: 'SpaceXAI: Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 450000
-                input: [text, image]
-              - id: z-ai/glm-4.6v
-                name: 'Z.AI: GLM 4.6V'
-                contextWindow: 131072
-                maxTokens: 32768
-                input: [text, image]
-              - id: anthropic/claude-sonnet-5.5
-                name: 'Anthropic: Claude Sonnet 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-          polza-image:
-            displayName: 'Polza · изображения'
-            api: openai-completions
-            baseURL: https://api.polza.ai/api/v1
-            apiKeyEnv: POLZA_API_KEY
-            models:
-              - id: openai/gpt-5.4-image-2
-                name: 'OpenAI: GPT-5.4 Image 2'
-                contextWindow: 272000
-                maxTokens: 32000
-                input: [text]
-              - id: google/gemini-3.1-flash-lite-image
-                name: 'Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)'
-                contextWindow: 65536
-                maxTokens: 32000
-                input: [text]
-              - id: qwen/image-3
-                name: 'Qwen Image 3'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: grok-imagine-image-2-0/text-to-image
-                name: 'Grok Image 2.0'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: yandex/yandex-art
-                name: 'YandexArt'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: bytedance/seedream-5-5
-                name: 'Seedream 5.5'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: openai/gpt-5-image-mini
-                name: 'OpenAI: GPT-5 Image Mini'
-                contextWindow: 400000
-                maxTokens: 128000
-                input: [text]
-              - id: google/gemini-3.1-flash-image
-                name: 'Google: Nano Banana 2 (Gemini 3.1 Flash Image)'
-                contextWindow: 131072
-                maxTokens: 32768
-                input: [text]
-          polza-video:
-            displayName: 'Polza · видео'
-            api: openai-completions
-            baseURL: https://api.polza.ai/api/v1
-            apiKeyEnv: POLZA_API_KEY
-            models:
-              - id: google/gemini-omni-1.2-flash
-                name: 'Gemini Omni 1.2 Flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: grok-imagine-video-1-5
-                name: 'Grok Imagine Video 1.5 Preview'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: minimax/hailuo-3-max
-                name: 'MiniMax: H3 Max'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: kling-4.0/video
-                name: 'Kling 4.0'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: google/gemini-omni-1.1-flash
-                name: 'Gemini Omni 1.1 Flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: kling-4.0/flash-video
-                name: 'Kling 4.0 Flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: gemini-omni-video
-                name: 'Gemini Omni Video'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: alibaba/wan-3.0-prime
-                name: 'Alibaba: Wan 3.0 Prime'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-          genapi:
-            displayName: 'GenAPI · тексты'
-            api: openai-completions
-            baseURL: https://proxy.gen-api.ru/v1
-            apiKeyEnv: GENAPI_API_KEY
-            models:
-              - id: claude-fable-5.2
-                name: 'claude-fable-5.2'
-                contextWindow: 256000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-oss-120b
-                name: 'gpt-oss-120b'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-4-argon
-                name: 'gemini-4-argon'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: deepseek-v4-1-flash
-                name: 'deepseek-v4-1-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: qwen-4-max
-                name: 'qwen-4-max'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: grok-4.1-fast-reasoning
-                name: 'grok-4.1-fast-reasoning'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5-3
-                name: 'glm-5-3'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: kimi-k3-1-pro
-                name: 'kimi-k3-1-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: minimax-m3-1-flash
-                name: 'minimax-m3-1-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: multilingual-e5-large
-                name: 'multilingual-e5-large'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: claude-fable-5.1
-                name: 'claude-fable-5.1'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-6-2-astra
-                name: 'gpt-6-2-astra'
-                contextWindow: 256000
-                maxTokens: 128000
-                input: [text, image]
-          genapi-architect:
-            displayName: 'GenAPI · архитектор'
-            api: openai-completions
-            baseURL: https://proxy.gen-api.ru/v1
-            apiKeyEnv: GENAPI_API_KEY
-            models:
-              - id: claude-sonnet-5-5
-                name: 'claude-sonnet-5-5'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-5.4-pro
-                name: 'gpt-5.4-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-3-1-pro
-                name: 'gemini-3-1-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: deepseek-v4-pro
-                name: 'deepseek-v4-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: qwen-4-max
-                name: 'qwen-4-max'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: grok-4.1-fast-reasoning
-                name: 'grok-4.1-fast-reasoning'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5-3
-                name: 'glm-5-3'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          genapi-design:
-            displayName: 'GenAPI · дизайн'
-            api: openai-completions
-            baseURL: https://proxy.gen-api.ru/v1
-            apiKeyEnv: GENAPI_API_KEY
-            models:
-              - id: claude-fable-5.2
-                name: 'claude-fable-5.2'
-                contextWindow: 256000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.4-pro
-                name: 'gpt-5.4-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-3.5-flash
-                name: 'gemini-3.5-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: grok-4.1-fast-reasoning
-                name: 'grok-4.1-fast-reasoning'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: claude-fable-5.1
-                name: 'claude-fable-5.1'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-5.4
-                name: 'gpt-5.4'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-3-8-flash
-                name: 'gemini-3-8-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          genapi-image:
-            displayName: 'GenAPI · изображения'
-            api: openai-completions
-            baseURL: https://proxy.gen-api.ru/v1
-            apiKeyEnv: GENAPI_API_KEY
-            models:
-              - id: grok-imagine-image
-                name: 'grok-imagine-image'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: nano-banana-2
-                name: 'nano-banana-2'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: nano-banana-pro
-                name: 'nano-banana-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-          chadgpt:
-            displayName: 'ChadGPT · тексты'
-            api: openai-completions
-            baseURL: https://chadgpt.ru/api/v1
-            apiKeyEnv: CHADGPT_API_KEY
-            models:
-              - id: claude-5.5-opus
-                name: 'claude-5.5-opus'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-6.2-astra
-                name: 'gpt-6.2-astra'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-4-argon
-                name: 'gemini-4-argon'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: deepseek-v4.1-flash
-                name: 'deepseek-v4.1-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: qwen3.8-max
-                name: 'qwen3.8-max'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'grok-4.7'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5.3-flash
-                name: 'glm-5.3-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: kimi-k3.1-pro
-                name: 'kimi-k3.1-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: claude-5.5-sonnet
-                name: 'claude-5.5-sonnet'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-6.2-sol
-                name: 'gpt-6.2-sol'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-4-carbon
-                name: 'gemini-4-carbon'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: deepseek-v4-flash
-                name: 'deepseek-v4-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          chadgpt-architect:
-            displayName: 'ChadGPT · архитектор'
-            api: openai-completions
-            baseURL: https://chadgpt.ru/api/v1
-            apiKeyEnv: CHADGPT_API_KEY
-            models:
-              - id: claude-5.5-opus
-                name: 'claude-5.5-opus'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-5.6-sol
-                name: 'gpt-5.6-sol'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-3.1-pro-preview
-                name: 'gemini-3.1-pro-preview'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: deepseek-v4-pro
-                name: 'deepseek-v4-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: qwen3.8-max
-                name: 'qwen3.8-max'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'grok-4.7'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5.3-flash
-                name: 'glm-5.3-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          chadgpt-design:
-            displayName: 'ChadGPT · дизайн'
-            api: openai-completions
-            baseURL: https://chadgpt.ru/api/v1
-            apiKeyEnv: CHADGPT_API_KEY
-            models:
-              - id: claude-5.5-opus
-                name: 'claude-5.5-opus'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-5.6-sol
-                name: 'gpt-5.6-sol'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-3.8-flash
-                name: 'gemini-3.8-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'grok-4.7'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: claude-5.5-sonnet
-                name: 'claude-5.5-sonnet'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gpt-5.6-sol-pro
-                name: 'gpt-5.6-sol-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-3.7-flash
-                name: 'gemini-3.7-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          bothub:
-            displayName: 'BotHub · тексты'
-            api: openai-completions
-            baseURL: https://bothub.chat/api/v2/openai/v1
-            apiKeyEnv: BOTHUB_API_KEY
-            models:
-              - id: claude-haiku-5.5
-                name: 'claude-haiku-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-oss-120b
-                name: 'gpt-oss-120b'
-                contextWindow: 131072
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-4-argon
-                name: 'gemini-4-argon'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: deepseek-v4.1-flash-1017
-                name: 'deepseek-v4.1-flash-1017'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: qwen4-max
-                name: 'qwen4-max'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'grok-4.7'
-                contextWindow: 500000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5.3
-                name: 'glm-5.3'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: kimi-k3.1-pro
-                name: 'kimi-k3.1-pro'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: mistral-small-2603
-                name: 'mistral-small-2603'
-                contextWindow: 262144
-                maxTokens: 32000
-                input: [text, image]
-              - id: minimax-m3.1-flash
-                name: 'minimax-m3.1-flash'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: ripple-65b-preview
-                name: 'ripple-65b-preview'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: claude-opus-5.5
-                name: 'claude-opus-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-          bothub-architect:
-            displayName: 'BotHub · архитектор'
-            api: openai-completions
-            baseURL: https://bothub.chat/api/v2/openai/v1
-            apiKeyEnv: BOTHUB_API_KEY
-            models:
-              - id: claude-opus-5.5
-                name: 'claude-opus-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-luna
-                name: 'gpt-5.6-luna'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.1-pro-preview
-                name: 'gemini-3.1-pro-preview'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: deepseek-v4-pro-0813
-                name: 'deepseek-v4-pro-0813'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: qwen4-max
-                name: 'qwen4-max'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'grok-4.7'
-                contextWindow: 500000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5.3
-                name: 'glm-5.3'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-          bothub-design:
-            displayName: 'BotHub · дизайн'
-            api: openai-completions
-            baseURL: https://bothub.chat/api/v2/openai/v1
-            apiKeyEnv: BOTHUB_API_KEY
-            models:
-              - id: claude-haiku-5.5
-                name: 'claude-haiku-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-luna
-                name: 'gpt-5.6-luna'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.8-flash
-                name: 'gemini-3.8-flash'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: qwen3.8-omni-flash
-                name: 'qwen3.8-omni-flash'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'grok-4.7'
-                contextWindow: 500000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-4.6v
-                name: 'glm-4.6v'
-                contextWindow: 131072
-                maxTokens: 32000
-                input: [text, image]
-              - id: nemotron-3-nano-omni-30b-a3b-reasoning:free
-                name: 'nemotron-3-nano-omni-30b-a3b-reasoning:free'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          bothub-image:
-            displayName: 'BotHub · изображения'
-            api: openai-completions
-            baseURL: https://bothub.chat/api/v2/openai/v1
-            apiKeyEnv: BOTHUB_API_KEY
-            models:
-              - id: gpt-image-2.6
-                name: 'gpt-image-2.6'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: gemini-3.1-flash-image
-                name: 'gemini-3.1-flash-image'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: qwen-image-3
-                name: 'qwen-image-3'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: grok-imagine-image-2.0
-                name: 'grok-imagine-image-2.0'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: seedream-5-0-flash
-                name: 'seedream-5-0-flash'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: gpt-image-2.5
-                name: 'gpt-image-2.5'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: gemini-3.1-flash-image-preview
-                name: 'gemini-3.1-flash-image-preview'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: qwen-image-3-pro
-                name: 'qwen-image-3-pro'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-          bothub-video:
-            displayName: 'BotHub · видео'
-            api: openai-completions
-            baseURL: https://bothub.chat/api/v2/openai/v1
-            apiKeyEnv: BOTHUB_API_KEY
-            models:
-              - id: grok-imagine-video-1.5
-                name: 'grok-imagine-video-1.5'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: veo-3.1
-                name: 'veo-3.1'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: grok-imagine-video
-                name: 'grok-imagine-video'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: veo-3.1-fast
-                name: 'veo-3.1-fast'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: veo-3.1-lite
-                name: 'veo-3.1-lite'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: wan-3.0
-                name: 'wan-3.0'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: wan-3.0-prime
-                name: 'wan-3.0-prime'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-              - id: seedance-2.5
-                name: 'seedance-2.5'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text]
-          provod:
-            displayName: 'provod.ai · тексты'
-            api: openai-completions
-            baseURL: https://api.provod.ai/v1
-            apiKeyEnv: PROVOD_API_KEY
-            models:
-              - id: claude-haiku-5.5
-                name: 'Claude Haiku 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-oss-120b
-                name: 'GPT-OSS 120B'
-                contextWindow: 131072
-                maxTokens: 32000
-                input: [text, image]
-              - id: gemini-4-argon
-                name: 'Gemini 4 Argon'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: deepseek-v4.1-flash-1017
-                name: 'DeepSeek V4.1 Flash 1017'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: qwen4-max
-                name: 'Qwen4 Max'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5.4
-                name: 'GLM 5.4'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-              - id: kimi-k3.1-pro
-                name: 'Kimi K3.1 Pro'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: mistral-small-2603
-                name: 'Mistral Small 4'
-                contextWindow: 262144
-                maxTokens: 32000
-                input: [text, image]
-              - id: minimax-m3.1-flash
-                name: 'MiniMax M3.1 Flash'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: devstral-2512
-                name: 'Devstral 2 2512'
-                contextWindow: 262144
-                maxTokens: 32000
-                input: [text, image]
-              - id: claude-opus-5.5
-                name: 'Claude Opus 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-          provod-architect:
-            displayName: 'provod.ai · архитектор'
-            api: openai-completions
-            baseURL: https://api.provod.ai/v1
-            apiKeyEnv: PROVOD_API_KEY
-            models:
-              - id: claude-opus-5.5
-                name: 'Claude Opus 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-luna
-                name: 'GPT-5.6 Luna'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.1-pro-preview
-                name: 'Gemini 3.1 Pro Preview'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: deepseek-v4-pro-0813
-                name: 'DeepSeek V4 Pro 0813'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: qwen4-max
-                name: 'Qwen4 Max'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-5.4
-                name: 'GLM 5.4'
-                contextWindow: 256000
-                maxTokens: 32000
-                input: [text, image]
-          provod-design:
-            displayName: 'provod.ai · дизайн'
-            api: openai-completions
-            baseURL: https://api.provod.ai/v1
-            apiKeyEnv: PROVOD_API_KEY
-            models:
-              - id: claude-haiku-5.5
-                name: 'Claude Haiku 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-luna
-                name: 'GPT-5.6 Luna'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.8-flash
-                name: 'Gemini 3.8 Flash'
-                contextWindow: 1048576
-                maxTokens: 128000
-                input: [text, image]
-              - id: qwen3.8-omni-flash
-                name: 'Qwen3.8 Omni Flash'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 32000
-                input: [text, image]
-              - id: glm-4.6v
-                name: 'GLM 4.6V'
-                contextWindow: 131072
-                maxTokens: 32000
-                input: [text, image]
-              - id: claude-opus-5.5
-                name: 'Claude Opus 5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-          gptunnel:
-            displayName: 'GPTunnel · тексты'
-            api: openai-completions
-            baseURL: https://gptunnel.ru/v1
-            apiKeyEnv: GPTUNNEL_API_KEY
-            models:
-              - id: claude-opus-5.5
-                name: 'Claude Opus-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-oss-120b
-                name: 'GPT OSS 120B'
-                contextWindow: 131000
-                maxTokens: 32768
-                input: [text, image]
-              - id: gemini-4-neon
-                name: 'Gemini 4 Neon'
-                contextWindow: 1048576
-                maxTokens: 65536
-                input: [text, image]
-              - id: deepseek-v4.1-flash
-                name: 'DeepSeek V4.1 Flash'
-                contextWindow: 1048576
-                maxTokens: 384000
-                input: [text, image]
-              - id: qwen4-max
-                name: 'Qwen 4 Max'
-                contextWindow: 1000000
-                maxTokens: 64000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 500000
-                input: [text, image]
-              - id: glm-5.3
-                name: 'Z.ai: GLM 5.3'
-                contextWindow: 1048576
-                maxTokens: 131072
-                input: [text, image]
-              - id: kimi-k3.1-pro
-                name: 'Kimi K3.1 Pro'
-                contextWindow: 1048576
-                maxTokens: 131072
-                input: [text, image]
-              - id: mistral-large-2512
-                name: 'Mistral Large-2512'
-                contextWindow: 262144
-                maxTokens: 262144
-                input: [text, image]
-              - id: gigachat-2-max
-                name: 'GigaChat 2 Max'
-                contextWindow: 128000
-                maxTokens: 32768
-                input: [text, image]
-              - id: minimax-m3.1-flash
-                name: 'MiniMax 3.1 Flash'
-                contextWindow: 1000000
-                maxTokens: 64000
-                input: [text, image]
-              - id: nemotron-70b
-                name: 'Nemotron 70b'
-                contextWindow: 131072
-                maxTokens: 131072
-                input: [text, image]
-          gptunnel-architect:
-            displayName: 'GPTunnel · архитектор'
-            api: openai-completions
-            baseURL: https://gptunnel.ru/v1
-            apiKeyEnv: GPTUNNEL_API_KEY
-            models:
-              - id: claude-opus-5.5
-                name: 'Claude Opus-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-luna
-                name: 'GPT 5.6 Luna'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.1-pro
-                name: 'Gemini 3.1 Pro'
-                contextWindow: 1048576
-                maxTokens: 65535
-                input: [text, image]
-              - id: deepseek-v4-pro
-                name: 'DeepSeek V4 Pro'
-                contextWindow: 1048576
-                maxTokens: 384000
-                input: [text, image]
-              - id: qwen4-max
-                name: 'Qwen 4 Max'
-                contextWindow: 1000000
-                maxTokens: 64000
-                input: [text, image]
-              - id: grok-4.7
-                name: 'Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 500000
-                input: [text, image]
-              - id: glm-5.3
-                name: 'Z.ai: GLM 5.3'
-                contextWindow: 1048576
-                maxTokens: 131072
-                input: [text, image]
-          gptunnel-design:
-            displayName: 'GPTunnel · дизайн'
-            api: openai-completions
-            baseURL: https://gptunnel.ru/v1
-            apiKeyEnv: GPTUNNEL_API_KEY
-            models:
-              - id: claude-opus-5.5
-                name: 'Claude Opus-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-luna
-                name: 'GPT 5.6 Luna'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.8-flash
-                name: 'Gemini 3.8 Flash'
-                contextWindow: 1048576
-                maxTokens: 65536
-                input: [text, image]
-              - id: grok-4.7
-                name: 'Grok 4.7'
-                contextWindow: 500000
-                maxTokens: 500000
-                input: [text, image]
-              - id: claude-5.5-sonnet
-                name: 'Claude Sonnet-5.5'
-                contextWindow: 1000000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gpt-5.6-terra
-                name: 'GPT 5.6 Terra'
-                contextWindow: 1050000
-                maxTokens: 128000
-                input: [text, image]
-              - id: gemini-3.7-flash
-                name: 'Gemini 3.7 Flash'
-                contextWindow: 1048576
-                maxTokens: 65536
-                input: [text, image]
-    - id: ai-hubs-custom
-      name: '@deepseek-ai/dsh-llm-pi-ai'
-      config:
-        providers: {}
     - id: ai-hubs-models
-      name: 'dsh-ai-hubs-models'
+      name: dsh-ai-hubs-models
+      config:
+        extra: ''

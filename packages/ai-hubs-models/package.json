@@ -1,16 +1,24 @@
 {
   "name": "dsh-ai-hubs-models",
-  "version": "1.0.0",
-  "description": "Seven AI API hubs for DeepSeek Harness: Polza, GenAPI, ChadGPT, BotHub, provod.ai, GPTunnel and ruGPT as model-picker sections, with a settings card (key + referral links) and slash-command shortcodes",
+  "version": "1.1.0",
+  "description": "One bundle for eight OpenAI-compatible AI hubs in DeepSeek Harness (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel): routes on the shared llm-pi-ai instance, model sections, slash-command shortcodes and a settings card with the hub key pages",
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
   "keywords": [
     "dsh-plugin",
+    "ai-hubs",
+    "aitunnel",
+    "polza",
+    "genapi",
+    "rugpt",
+    "chadgpt",
+    "bothub",
+    "provod",
+    "gptunnel",
     "llm",
     "models",
     "openai-compatible",
-    "providers",
     "shortcodes"
   ],
   "exports": {

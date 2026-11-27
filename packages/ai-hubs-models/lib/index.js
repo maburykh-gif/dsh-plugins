@@ -1,10 +1,11 @@
 /**
  * AI Hubs: shortcode commands that switch the current session to a hub section.
  *
- * The bundle already declares every section as a pi-ai route; this half only
- * registers slash commands (no model message is created). A user-defined
- * section goes into the `ai-hubs-custom` adapter row in the profile patch; its
- * shortcode is added through the `extra` config, one `tag=provider/model` per line.
+ * The bundle declares every section as a provider on the shared `llm-pi-ai`
+ * instance; this half only registers slash commands (no model message is
+ * created). A user-defined section is added as a provider in the profile's
+ * `llm-pi-ai` row; its shortcode goes into the `extra` config, one
+ * `tag=provider/model` per line.
  *
  * @module dsh-ai-hubs-models
  */
