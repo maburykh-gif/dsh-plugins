@@ -1,10 +1,10 @@
 {
   "name": "dsh-aitunnel-models",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "AITunnel model routes for DeepSeek Harness: an OpenAI-compatible gateway in 5 sections, editable shortcodes, user-defined custom sections, plus a settings card with the AITunnel key page (author referral link, disclosed)",
   "type": "module",
   "main": "lib/index.js",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "dsh-plugin",
     "aitunnel",

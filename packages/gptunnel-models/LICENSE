@@ -1,21 +1,41 @@
-MIT License
+AI Hubs Plugins License v1.0
+Copyright (c) 2026 maburykh-gif (SEO Fortuna). All rights reserved.
 
-Copyright (c) 2026 maburykh-gif
+This license applies to the versions of the software that include it.
+Versions published earlier remain available under the license they were
+published with.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Permission to use
+   You may install, run and use this software with DeepSeek Harness, free of
+   charge, for personal or internal business purposes.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Restrictions
+   Without the prior written permission of the copyright holder, you may not:
+   a) publish, distribute, sublicense or otherwise make available to third
+      parties any copy, fork, modification or derivative work of this software;
+   b) create, publish or distribute a fork or derivative work that supports,
+      exposes, re-implements or repackages the AI hubs / model providers that
+      the copyright holder has already implemented in this repository
+      (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel
+      and the AI Hubs bundle), under any name or account;
+   c) adapt, port, rework or rebrand this software (or a fork of it) to
+      support other AI hubs, model providers or gateways.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. No trademark rights
+   No right to use the names "SEO Fortuna", "DSH Plugins" or the plugin names
+   as trademarks is granted except for factual reference.
+
+4. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+5. Termination
+   Any use that violates this license terminates the granted permission
+   automatically. Sections 3 and 4 survive termination.
+
+Contact for permissions: see the repository owner's profile (maburykh-gif).
