@@ -96,12 +96,12 @@
       },
       "versions": [
         {
-          "version": "1.2.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.2.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/aitunnel-models"
           },
           "engines": {}
@@ -142,11 +142,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1795794857,
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/textru-unique"
           },
           "engines": {}
@@ -188,11 +188,11 @@
       "versions": [
         {
           "version": "0.1.8-ru.1",
-          "publishTimestamp": 1795794857,
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/pause-ru"
           },
           "engines": {}
@@ -232,12 +232,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/polza-models"
           },
           "engines": {}
@@ -278,12 +278,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/genapi-models"
           },
           "engines": {}
@@ -324,12 +324,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/rugpt-models"
           },
           "engines": {}
@@ -370,12 +370,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/chadgpt-models"
           },
           "engines": {}
@@ -416,12 +416,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/bothub-models"
           },
           "engines": {}
@@ -462,12 +462,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/provod-models"
           },
           "engines": {}
@@ -507,12 +507,12 @@
       },
       "versions": [
         {
-          "version": "1.1.2",
-          "publishTimestamp": 1795794857,
+          "version": "1.1.3",
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/gptunnel-models"
           },
           "engines": {}
@@ -555,11 +555,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795794857,
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/pii-guard"
           },
           "engines": {}
@@ -603,11 +603,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1795794857,
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/obsidian-memory"
           },
           "engines": {}
@@ -649,11 +649,11 @@
       "versions": [
         {
           "version": "0.1.2",
-          "publishTimestamp": 1795794857,
+          "publishTimestamp": 1795806379,
           "source": {
             "type": "git",
             "url": "https://github.com/maburykh-gif/dsh-plugins",
-            "commit": "32dbd52efd7b53f354f088b8e553233633417201",
+            "commit": "c6735ceadac2c910f62df8031f82be77001ea343",
             "path": "packages/offpeak-pomodoro"
           },
           "engines": {}
