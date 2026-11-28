@@ -15,7 +15,7 @@ window.__ModuleLoader__.load({
 		let react = require("react");
 
 		const ENV = "TEXT_RU_KEY";
-		const KEY_URL = "https://text.ru/api/";
+		const KEY_URL = "https://text.ru";
 
 		const wrap = { display: "flex", flexDirection: "column", gap: "12px", padding: "16px", maxWidth: "760px", lineHeight: 1.5 };
 		const heading = { fontSize: "15px", fontWeight: 600, margin: 0 };
