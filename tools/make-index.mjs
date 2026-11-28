@@ -456,34 +456,6 @@ const index = {
         },
       ],
     },
-    {
-      name: 'dsh-tool-turbo',
-      title: {
-        en: 'Tool-turbo: reasoning effort per tool round',
-        ru: 'Tool-turbo: усилие размышления под задачу',
-      },
-      description: {
-        en: 'Port of dsh-tool-turbo: picks reasoningEffort for the current tool round, so cheap deterministic steps run at low effort and heavy ones at high effort, saving tokens without hand-switching models.',
-        ru: 'Порт dsh-tool-turbo: подбирает reasoningEffort под текущий раунд инструментов — дешёвые детерминированные шаги идут на низком усилии, тяжёлые на высоком, экономя токены без ручного переключения моделей.',
-      },
-      author: 'Electricitysheep (upstream); порт — DSH Plugins contributors',
-      homepage: repo,
-      repository: { url: repo, directory: 'packages/tool-turbo' },
-      metadata: {
-        category: 'performance',
-        keywords: ['tool', 'reasoning', 'effort', 'tokens', 'port'],
-        labels: ['russian'],
-        sortKeys: {},
-      },
-      versions: [
-        {
-          version: packageVersion('packages/tool-turbo'),
-          publishTimestamp: now,
-          source: { type: 'git', url: repo, commit, path: 'packages/tool-turbo' },
-          engines: {},
-        },
-      ],
-    },
   ],
 }
 
