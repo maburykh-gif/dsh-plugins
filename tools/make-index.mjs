@@ -428,6 +428,62 @@ const index = {
         },
       ],
     },
+    {
+      name: 'dsh-ai-hubs-models',
+      title: {
+        en: 'AI Hubs: eight hubs in one bundle',
+        ru: 'AI Hubs: восемь хабов одним бандлом',
+      },
+      description: {
+        en: 'One bundle for eight OpenAI-compatible hubs (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel): 36 model routes on the shared llm-pi-ai row, a settings card with API key fields backed by the credential store, a default-hub choice, a task → model → shortcode binding editor, user-defined bindings and slash-command shortcodes.',
+        ru: 'Один бандл для восьми OpenAI-совместимых хабов (AITunnel, Polza.ai, GenAPI, ruGPT, ChadGPT, BotHub, provod.ai, GPTunnel): 36 маршрутов моделей в общей строке llm-pi-ai, карточка настроек с полями API-ключей в хранилище креденшелов, выбор хаба по умолчанию, редактор связок «задача → модель → шорткод», свои связки и slash-команды.',
+      },
+      author: 'DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/ai-hubs-models' },
+      metadata: {
+        category: 'ai',
+        keywords: ['ai-hubs', 'aitunnel', 'polza', 'genapi', 'rugpt', 'chadgpt', 'bothub', 'provod', 'gptunnel', 'openai-compatible', 'shortcodes'],
+        labels: ['russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/ai-hubs-models'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/ai-hubs-models' },
+          engines: {},
+        },
+      ],
+    },
+    {
+      name: 'dsh-tool-turbo',
+      title: {
+        en: 'Tool-turbo: reasoning effort per tool round',
+        ru: 'Tool-turbo: усилие размышления под задачу',
+      },
+      description: {
+        en: 'Port of dsh-tool-turbo: picks reasoningEffort for the current tool round, so cheap deterministic steps run at low effort and heavy ones at high effort, saving tokens without hand-switching models.',
+        ru: 'Порт dsh-tool-turbo: подбирает reasoningEffort под текущий раунд инструментов — дешёвые детерминированные шаги идут на низком усилии, тяжёлые на высоком, экономя токены без ручного переключения моделей.',
+      },
+      author: 'Electricitysheep (upstream); порт — DSH Plugins contributors',
+      homepage: repo,
+      repository: { url: repo, directory: 'packages/tool-turbo' },
+      metadata: {
+        category: 'performance',
+        keywords: ['tool', 'reasoning', 'effort', 'tokens', 'port'],
+        labels: ['russian'],
+        sortKeys: {},
+      },
+      versions: [
+        {
+          version: packageVersion('packages/tool-turbo'),
+          publishTimestamp: now,
+          source: { type: 'git', url: repo, commit, path: 'packages/tool-turbo' },
+          engines: {},
+        },
+      ],
+    },
   ],
 }
 
