@@ -7,6 +7,8 @@ character budget, and the same plugin archives sessions back into the vault.
 The design goal is the opposite of "put the vault in the prompt": memory is a
 retrieval problem with a budget, not a dumping problem.
 
+> **Совместимость:** в DSH 0.2.2-rc.5 пакет `@deepseek-ai/dsh-client-ui-primitives` отсутствует, поэтому кастомная страница настроек плагина отключена. Хостовая часть (память, поиск, архивация) работает; `vaultPath` и остальные параметры задаются в `cordis.patch.yml` профиля (строка `dsh-obsidian-memory`).
+
 ## Why this exists
 
 A naive Obsidian integration fails in two directions:
