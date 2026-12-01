@@ -111,6 +111,20 @@ https://raw.githubusercontent.com/<user>/<repo>/main/market/index.json
   (проверено пользователем).
 - `market/index.json` проходит `tools/validate-index.mjs` (правила формата 1).
 
+## Статистика
+
+Еженедельный срез скачиваний npm и GitHub-traffic лежит в `stats/`:
+
+- `stats/npm-downloads.csv` — дата, пакет, версия, скачивания за неделю и за месяц;
+- `stats/github-traffic.csv` — звёзды, форки, просмотры и клоны за 14 дней.
+
+Срез снимает `tools/stats.mjs` (локально: `GITHUB_TOKEN=... node tools/stats.mjs`), а
+GitHub Actions workflow `.github/workflows/stats.yml` запускает его по понедельникам в 06:00 UTC
+(09:00 МСК) и коммитит обновлённые CSV.
+
+Важно: это **скачивания npm**, а не уникальные установки. Установки из git-маркета в них не входят;
+косвенная оценка таких установок — `clones` из GitHub-traffic.
+
 ## Лицензия
 
 MIT — см. `LICENSE` в каждом пакете. `pause-ru` сохраняет copyright апстрима
