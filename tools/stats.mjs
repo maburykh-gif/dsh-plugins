@@ -102,8 +102,8 @@ for (const pkg of packages) {
     fetchJson(`https://api.npmjs.org/downloads/point/last-week/${pkg.name}`),
     fetchJson(`https://api.npmjs.org/downloads/point/last-month/${pkg.name}`),
   ])
-  if (!week.data || week.data.error) console.warn(`[npm] ${pkg.name}: нет данных за неделю (${week.error || week.data.error})`)
-  if (!month.data || month.data.error) console.warn(`[npm] ${pkg.name}: нет данных за месяц (${month.error || month.data.error})`)
+  if (!week.data || week.data.error) console.warn(`[npm] ${pkg.name}: нет данных за неделю (${week.error || week.data?.error || week.status})`)
+  if (!month.data || month.data.error) console.warn(`[npm] ${pkg.name}: нет данных за месяц (${month.error || month.data?.error || month.status})`)
   await new Promise((resolve) => setTimeout(resolve, 250))
   npmRows.push({
     date,
