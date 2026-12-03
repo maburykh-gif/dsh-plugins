@@ -1,7 +1,6 @@
 {
   "name": "dsh-incognito-mode",
   "version": "1.1.1",
-  "private": true,
   "type": "module",
   "description": "Incognito toggle for DeepSeek Harness: while on, new conversations keep their session log in process memory and stay out of the DSH workspace index instead of being written to the DSH home directory.",
   "author": "DSH Plugins contributors",
