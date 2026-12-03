@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Incognito mode",
+    "description": "Adds an incognito toggle to the composer tool row. While it is on, a new conversation's session log is kept in process memory instead of being written to the DSH home directory, so nothing about that conversation remains on local disk after the process exits. Existing conversations are untouched, and the toggle state itself is saved in the profile.",
+    "detail": "docs/DETAIL.md"
+  }
+}

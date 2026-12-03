@@ -1,0 +1,7 @@
+# Bundle patch: inserts the incognito-mode plugin row into the profile.
+# The row id is also the settings namespace used by the composer toggle.
+- insert:
+    - id: incognito-mode
+      name: 'dsh-incognito-mode'
+      config:
+        enabled: false

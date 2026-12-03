@@ -1,0 +1,65 @@
+{
+  "name": "dsh-incognito-mode",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Incognito toggle for DeepSeek Harness: while on, new conversations keep their session log in process memory and stay out of the DSH workspace index instead of being written to the DSH home directory.",
+  "author": "DSH Plugins contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/maburykh-gif/dsh-plugins/tree/main/packages/incognito-mode",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maburykh-gif/dsh-plugins.git",
+    "directory": "packages/incognito-mode"
+  },
+  "keywords": [
+    "incognito",
+    "privacy",
+    "private-mode",
+    "session-log",
+    "no-trace",
+    "local-storage",
+    "security"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.2.2-rc.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0",
+    "@deepseek-ai/dsh": "^0.2.2-rc.1",
+    "@deepseek-ai/schemastery": ">=3.18.0",
+    "react": "^18.2.0"
+  }
+}
