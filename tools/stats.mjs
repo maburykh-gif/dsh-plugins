@@ -60,7 +60,7 @@ function mergeCsv(file, header, rows) {
   const path = join(outDir, file)
   const headerLine = header.join(',')
   const existing = existsSync(path)
-    ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trimEnd().split('\n')
+    ? readFileSync(path, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trimEnd().split('\n')
     : []
   const lines = existing.length > 0 ? existing : [headerLine]
   if (lines[0] !== headerLine) throw new Error(`${file}: unexpected header ${JSON.stringify(lines[0])}`)
