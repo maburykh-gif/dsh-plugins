@@ -116,6 +116,19 @@ https://raw.githubusercontent.com/<user>/<repo>/main/market/index.json
   ошибкой (проверено в живом интерфейсе).
 - `market/index.json` проходит `tools/validate-index.mjs` (правила формата 1).
 
+## Совместимость с DSH
+
+Каждый плагин объявляет `engines.dsh`; текущие версии поддерживают DSH `0.2.2-rc.5` и `0.3.0-rc.x`.
+Проверка:
+
+```sh
+node tools/check-dsh-compat.mjs
+```
+
+Скрипт сравнивает требования плагинов с актуальной версией `@deepseek-ai/dsh` из npm. GitHub Actions
+`.github/workflows/compat.yml` запускает проверку по понедельникам в 06:30 UTC (09:30 МСК) и при
+несовместимости создаёт/обновляет issue «[compat] Требуется обновить плагины…».
+
 ## Статистика
 
 Еженедельный срез скачиваний npm и GitHub-traffic лежит в `stats/`:

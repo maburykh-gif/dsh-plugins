@@ -1,0 +1,14 @@
+{
+  "name": "dsh-plugins-market",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Market index, statistics and compatibility tooling for maburykh-gif/dsh-plugins",
+  "scripts": {
+    "stats": "node tools/stats.mjs",
+    "compat": "node tools/check-dsh-compat.mjs"
+  },
+  "dependencies": {
+    "semver": "^7.7.2"
+  }
+}
