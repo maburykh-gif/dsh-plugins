@@ -26,7 +26,7 @@ function arg(name, fallback) {
 }
 const wantIssue = args.includes('--issue')
 const repo = process.env.GITHUB_REPOSITORY || 'maburykh-gif/dsh-plugins'
-const auth = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
+const auth = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || process.env.GHTOK || ''
 
 async function fetchJson(url, options = {}, attempts = 3) {
   let lastError
