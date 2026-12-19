@@ -77,6 +77,20 @@ class PayloadTooLargeError extends Error {}
 
 function mountRpcChannel(ctx, channel, handler) {
   ctx.inject(["connection", "webServer"], (scope) => {
+    // DSH 0.3+: Connection owns authenticated RPC channels. `connection.rpc.handle`
+    // replaces the 0.2.x recipe of registering a raw webServer prefix route and
+    // calling connection.requestRejection (removed in 0.3.0).
+    const rpc = scope.connection && scope.connection.rpc;
+    if (rpc && typeof rpc.handle === "function") {
+      rpc.handle(channel, async (method, payload, signal, peer) => {
+        if (peer && peer.principal && peer.principal.kind !== "owner") {
+          return rpcError("owner access required");
+        }
+        return await handler(method, payload, signal);
+      });
+      return;
+    }
+    // DSH 0.2.x compatibility.
     scope.effect(() => scope.webServer.register({
       kind: "prefix",
       path: channel,

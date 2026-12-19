@@ -1,6 +1,6 @@
 {
   "name": "dsh-pause-ru",
-  "version": "0.1.8-ru.2",
+  "version": "0.1.8-ru.3",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
