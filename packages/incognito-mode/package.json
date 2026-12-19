@@ -1,6 +1,6 @@
 {
   "name": "dsh-incognito-mode",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "module",
   "description": "Incognito toggle for DeepSeek Harness: while on, new conversations keep their session log in process memory and stay out of the DSH workspace index instead of being written to the DSH home directory.",
   "author": "DSH Plugins contributors",
@@ -47,18 +47,17 @@
       "platform": "web",
       "immediately": true,
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
   },
   "engines": {
-    "dsh": "^0.2.2-rc.1"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0",
-    "@deepseek-ai/dsh": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1",
     "@deepseek-ai/schemastery": ">=3.18.0",
-    "react": "^18.2.0"
+    "react": "^18.2.0 || ^19.3.1"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "dsh-textru-unique",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Text.ru uniqueness checks for DeepSeek Harness: submits text through the text.ru API, reports the score, sources and non-unique fragments",
   "type": "module",
   "license": "MIT",
@@ -48,9 +48,12 @@
     "url": "https://github.com/maburykh-gif/dsh-plugins/issues"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-api-remotes": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings": "^0.2.2-rc.1",
-    "react": "^18.2.0"
+    "@deepseek-ai/dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-api-remotes": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "react": "^18.2.0 || ^19.3.1"
+  },
+  "engines": {
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
   }
 }

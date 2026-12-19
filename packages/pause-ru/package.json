@@ -1,6 +1,6 @@
 {
   "name": "dsh-pause-ru",
-  "version": "0.1.8-ru.1",
+  "version": "0.1.8-ru.2",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -35,7 +35,7 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
@@ -57,18 +57,19 @@
   },
   "author": "betterer <upstream dsh-pause>; русская локализация — maburykh-gif",
   "engines": {
-    "node": ">=26.3.1"
+    "node": ">=26.3.1",
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0",
-    "@deepseek-ai/dsh": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-connection": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-conversation": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-llm": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.1 || ^0.3.0-rc.1",
     "@deepseek-ai/schemastery": ">=3.18.0",
-    "react": "^18.2.0"
+    "react": "^18.2.0 || ^19.3.1"
   },
   "homepage": "https://seofortuna.ru"
 }

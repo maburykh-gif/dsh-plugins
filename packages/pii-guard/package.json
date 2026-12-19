@@ -1,6 +1,6 @@
 {
   "name": "dsh-ru-pii-guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reversible masking of Russian personal data and secrets in DSH model requests: the provider sees placeholders, the agent, tools and session log keep real values.",
   "type": "module",
   "main": "./index.mjs",
@@ -28,7 +28,7 @@
   },
   "engines": {
     "node": ">=20.19.0",
-    "dsh": ">=0.2.2-rc.1 <0.4.0-0"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
   },
   "keywords": [
     "dsh",

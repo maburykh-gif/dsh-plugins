@@ -1,6 +1,6 @@
 {
   "name": "dsh-obsidian-memory",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "DSH Obsidian memory: per-turn retrieval and injection of the relevant vault notes (multilingual lexical index + rerank + routing), on-demand search tools, and idempotent session archiving back into the vault.",
   "type": "module",
   "main": "./lib/index.js",
@@ -28,7 +28,7 @@
     "NOTICE"
   ],
   "engines": {
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
   },
   "dsh": {
     "bundle": {
@@ -44,20 +44,20 @@
   "dependencies": {},
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-client-store": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-fs": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-sandbox": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-session": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-system-prompt": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1",
-    "@deepseek-ai/dsh-util-values": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-client-store": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-fs": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-sandbox": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-session": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-util-values": "^0.2.2-rc.1 || ^0.3.0-rc.1",
     "@deepseek-ai/schemastery": "^3.18.4",
-    "react": "^18.2.0"
+    "react": "^18.2.0 || ^19.3.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {

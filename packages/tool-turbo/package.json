@@ -1,6 +1,6 @@
 {
   "name": "dsh-tool-turbo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "main": "lib/index.js",
   "description": "Подбор reasoning effort под текущий раунд инструментов: дешёвые шаги идут на низком усилии, тяжёлые — на высоком. Порт dsh-tool-turbo на DSH 0.2.2 через штатный agent.model.select()",
@@ -38,11 +38,11 @@
   },
   "engines": {
     "node": ">=22.0.0",
-    "dsh": "^0.2.2-rc.1"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0",
-    "@deepseek-ai/dsh": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1",
     "@deepseek-ai/schemastery": ">=3.18.0"
   },
   "repository": {
