@@ -118,7 +118,7 @@ https://raw.githubusercontent.com/<user>/<repo>/main/market/index.json
 
 ## Совместимость с DSH
 
-Каждый плагин объявляет `engines.dsh`; текущие версии поддерживают DSH `0.2.2-rc.5` и `0.3.0-rc.x`.
+Каждый плагин объявляет `engines.dsh`; текущие версии поддерживают DSH `0.2.2-rc.5`, `0.3.0-rc.x` и `0.4.0-rc.x`.
 Проверка:
 
 ```sh

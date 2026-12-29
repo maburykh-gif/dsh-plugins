@@ -1,6 +1,6 @@
 {
   "name": "dsh-offpeak-pomodoro",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "type": "module",
   "main": "lib/index.js",
   "description": "DeepSeek off-peak price clock and Pomodoro panel next to the chat: shows whether prices are low right now, counts down to the next tariff change, runs work/break phases and can pause the agent during peak hours until prices drop again",
@@ -58,15 +58,15 @@
   "homepage": "https://seofortuna.ru",
   "engines": {
     "node": ">=22.0.0",
-    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0",
-    "@deepseek-ai/dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1",
-    "@deepseek-ai/dsh-client-connection": "^0.2.2-rc.1 || ^0.3.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-conversation": "^0.2.2-rc.1 || ^0.3.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.2-rc.1 || ^0.3.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.1 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh": "^0.2.2-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "^0.2.2-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.2.2-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.2-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
     "@deepseek-ai/schemastery": ">=3.18.0",
     "react": "^18.2.0 || ^19.3.1"
   }
